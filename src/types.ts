@@ -98,6 +98,17 @@ export interface DriverProfile {
   documents?: DriverDocuments
 }
 
+export type EcoTransactionType = 'earn' | 'redeem' | 'restore'
+
+export interface EcoTransaction {
+  id: string
+  type: EcoTransactionType
+  amount: number
+  note: string
+  at: number
+  rideId?: string
+}
+
 export interface User {
   id: string
   name: string
@@ -111,6 +122,9 @@ export interface User {
   driver?: DriverProfile
   wallet: Wallet
   co2Saved: number
+  /** Separate demo rewards; 1 credit can offset AED 1 of a ride payment. */
+  ecoCredits: number
+  ecoTransactions: EcoTransaction[]
   tripsTaken: number
   tripsGiven: number
   rating: number
@@ -130,6 +144,10 @@ export interface RideRequest {
   createdAt: number
   qrToken: string
   rated: boolean
+  /** Whether the rider opted to apply eco credits when the driver accepts. */
+  useEcoCredits?: boolean
+  /** Credits actually redeemed when the request was accepted. */
+  ecoCreditApplied?: number
   /** Ratings are stored separately so either participant can rate once. */
   riderRating?: number
   driverRating?: number
@@ -150,6 +168,9 @@ export interface Ride {
   prefs: Preferences
   car: Car
   status: RideStatus
+  /** Impact awarded when this ride was completed. */
+  co2Saved?: number
+  ecoCreditsAwarded?: number
   requests: RideRequest[]
   createdAt: number
 }
@@ -158,6 +179,15 @@ export interface Toast {
   id: string
   kind: 'success' | 'error' | 'info'
   message: string
+}
+
+export interface RideMessage {
+  id: string
+  rideId: string
+  senderId: string
+  senderName: string
+  text: string
+  at: number
 }
 
 /** What a rider submits when searching for / requesting a ride. */

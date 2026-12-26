@@ -12,10 +12,12 @@ import type {
   Toast,
   User,
   DriverDocuments,
+  RideMessage,
 } from './types'
 import {
   emptyWallet,
   estimatedCo2Saved,
+  estimatedEcoCredits,
   isValidEmail,
   makeId,
   money,
@@ -53,9 +55,48 @@ export interface CreateRideInput {
   prefs: Preferences
 }
 
+const round2 = (value: number): number => Math.round(value * 100) / 100
+
+/** Reverse both parts of a ride payment when an accepted request is cancelled. */
+const refundRideRequest = (user: User, ride: Ride, request: RideRequest, reason: 'request' | 'ride'): User => {
+  const appliedCredits = request.status === 'accepted' ? request.ecoCreditApplied || 0 : 0
+  const refund = request.status === 'accepted' ? round2(Math.max(0, requestTotal(ride, request) - appliedCredits)) : 0
+  const now = Date.now()
+  const walletTransactions = refund > 0
+    ? [{
+        id: makeId('tx'),
+        type: 'refund' as const,
+        amount: refund,
+        note: `Refund for cancelled ${reason}: ${ride.from.name} → ${ride.to.name}`,
+        at: now,
+      }, ...user.wallet.transactions]
+    : user.wallet.transactions
+  const ecoTransactions = appliedCredits > 0
+    ? [{
+        id: makeId('eco'),
+        type: 'restore' as const,
+        amount: appliedCredits,
+        note: `Eco credits restored for cancelled ${reason}: ${ride.from.name} → ${ride.to.name}`,
+        at: now,
+        rideId: ride.id,
+      }, ...(user.ecoTransactions || [])]
+    : user.ecoTransactions || []
+  return {
+    ...user,
+    wallet: {
+      ...user.wallet,
+      balance: round2(user.wallet.balance + refund),
+      transactions: walletTransactions,
+    },
+    ecoCredits: round2((user.ecoCredits || 0) + appliedCredits),
+    ecoTransactions,
+  }
+}
+
 export interface AppState {
   users: User[]
   rides: Ride[]
+  messages: RideMessage[]
   currentUserId: string | null
   toasts: Toast[]
   notify: (kind: Toast['kind'], message: string) => void
@@ -72,13 +113,14 @@ export interface AppState {
   setDefaultCard: (cardId: string) => ActionResult
   topUp: (amount: number, method: string) => ActionResult
   createRide: (input: CreateRideInput) => ActionResult
-  sendRequest: (rideId: string, seats?: number, prefs?: Preferences) => ActionResult
+  sendRequest: (rideId: string, seats?: number, prefs?: Preferences, useEcoCredits?: boolean) => ActionResult
   respondRequest: (rideId: string, requestId: string, accept: boolean) => ActionResult
   cancelRequest: (rideId: string, requestId: string) => ActionResult
   startRide: (rideId: string) => ActionResult
   verifyBoarding: (rideId: string, riderId: string, token: string) => ActionResult
   completeRide: (rideId: string) => ActionResult
   cancelRide: (rideId: string) => ActionResult
+  sendMessage: (rideId: string, text: string) => ActionResult
   rateRide: (rideId: string, requestId: string | undefined, rating: number) => ActionResult
 }
 
@@ -101,6 +143,7 @@ export const useAppStore = create<AppState>()(
       return {
         users: seed.users,
         rides: seed.rides,
+        messages: [],
         currentUserId: 'user-jen',
         toasts: [],
 
@@ -158,6 +201,8 @@ export const useAppStore = create<AppState>()(
               : undefined,
             wallet: emptyWallet(),
             co2Saved: 0,
+            ecoCredits: 0,
+            ecoTransactions: [],
             tripsTaken: 0,
             tripsGiven: 0,
             rating: 5,
@@ -171,7 +216,7 @@ export const useAppStore = create<AppState>()(
 
         resetDemo: () => {
           const fresh = createSeedData()
-          set({ users: fresh.users, rides: fresh.rides, currentUserId: 'user-jen', toasts: [] })
+          set({ users: fresh.users, rides: fresh.rides, messages: [], currentUserId: 'user-jen', toasts: [] })
         },
 
         updateProfile: (patch) => {
@@ -352,7 +397,7 @@ export const useAppStore = create<AppState>()(
           return succeed('Ride posted. Riders can now request a seat.')
         },
 
-        sendRequest: (rideId, seats, prefs) => {
+        sendRequest: (rideId, seats, prefs, useEcoCredits = false) => {
           const user = currentUser()
           const ride = get().rides.find((item) => item.id === rideId)
           if (!user || !ride) return fail('Ride not found.')
@@ -376,6 +421,8 @@ export const useAppStore = create<AppState>()(
             createdAt: Date.now(),
             qrToken: makeId('qr'),
             rated: false,
+            useEcoCredits: Boolean(useEcoCredits && (user.ecoCredits || 0) > 0),
+            ecoCreditApplied: 0,
           }
           set((state) => ({
             rides: state.rides.map((item) =>
@@ -411,14 +458,26 @@ export const useAppStore = create<AppState>()(
           if (!rider) return fail('Rider account not found.')
           const total = requestTotal(ride, request)
           if (ride.seatsLeft < request.seats) return fail('There are not enough seats left for this request.')
-          if (rider.wallet.balance < total) return fail(`${rider.name} needs ${money(total)} in their wallet. Ask them to top up before accepting.`)
-          const charge = {
+          const ecoCreditApplied = request.useEcoCredits ? round2(Math.min(rider.ecoCredits || 0, total)) : 0
+          const walletCharge = round2(Math.max(0, total - ecoCreditApplied))
+          if (rider.wallet.balance < walletCharge) {
+            return fail(`${rider.name} needs ${money(walletCharge)} in their wallet${ecoCreditApplied > 0 ? ` after ${ecoCreditApplied.toFixed(2)} eco credits` : ''}. Ask them to top up before accepting.`)
+          }
+          const charge = walletCharge > 0 ? {
             id: makeId('tx'),
             type: 'charge' as const,
-            amount: total,
+            amount: walletCharge,
             note: `Ride: ${ride.from.name} → ${ride.to.name}`,
             at: Date.now(),
-          }
+          } : null
+          const ecoTransaction = ecoCreditApplied > 0 ? {
+            id: makeId('eco'),
+            type: 'redeem' as const,
+            amount: ecoCreditApplied,
+            note: `Eco credits for ride: ${ride.from.name} → ${ride.to.name}`,
+            at: Date.now(),
+            rideId: ride.id,
+          } : null
           set((state) => ({
             users: state.users.map((item) =>
               item.id === rider.id
@@ -426,9 +485,11 @@ export const useAppStore = create<AppState>()(
                     ...item,
                     wallet: {
                       ...item.wallet,
-                      balance: Math.round((item.wallet.balance - total) * 100) / 100,
-                      transactions: [charge, ...item.wallet.transactions],
+                      balance: round2(item.wallet.balance - walletCharge),
+                      transactions: charge ? [charge, ...item.wallet.transactions] : item.wallet.transactions,
                     },
+                    ecoCredits: round2((item.ecoCredits || 0) - ecoCreditApplied),
+                    ecoTransactions: ecoTransaction ? [ecoTransaction, ...(item.ecoTransactions || [])] : item.ecoTransactions || [],
                   }
                 : item,
             ),
@@ -438,13 +499,14 @@ export const useAppStore = create<AppState>()(
                     ...item,
                     seatsLeft: item.seatsLeft - request.seats,
                     requests: item.requests.map((entry) =>
-                      entry.id === requestId ? { ...entry, status: 'accepted' as const } : entry,
+                      entry.id === requestId ? { ...entry, status: 'accepted' as const, ecoCreditApplied } : entry,
                     ),
                   }
                 : item,
             ),
           }))
-          return succeed(`${rider.name}'s request accepted. ${money(total)} charged to their wallet.`)
+          const paymentMessage = walletCharge > 0 ? `${money(walletCharge)} charged to their wallet` : 'No wallet payment required'
+          return succeed(`${rider.name}'s request accepted. ${paymentMessage}${ecoCreditApplied > 0 ? `; ${ecoCreditApplied.toFixed(2)} eco credits applied` : ''}.`)
         },
 
         cancelRequest: (rideId, requestId) => {
@@ -455,47 +517,28 @@ export const useAppStore = create<AppState>()(
           if (request.riderId !== user.id) return fail('You can only cancel your own request.')
           if (!['pending', 'accepted'].includes(request.status)) return fail('This request is already closed.')
           if (ride.status !== 'open') return fail('This ride has already started; contact the driver for help.')
-          const refund = request.status === 'accepted' ? requestTotal(ride, request) : 0
-          set((state) => {
-            const users = refund
-              ? state.users.map((item) =>
-                  item.id === user.id
-                    ? {
-                        ...item,
-                        wallet: {
-                          ...item.wallet,
-                          balance: Math.round((item.wallet.balance + refund) * 100) / 100,
-                          transactions: [
-                            {
-                              id: makeId('tx'),
-                              type: 'refund' as const,
-                              amount: refund,
-                              note: `Refund for cancelled request: ${ride.from.name} → ${ride.to.name}`,
-                              at: Date.now(),
-                            },
-                            ...item.wallet.transactions,
-                          ],
-                        },
-                      }
-                    : item,
-                )
-              : state.users
-            return {
-              users,
-              rides: state.rides.map((item) =>
-                item.id === rideId
-                  ? {
-                      ...item,
-                      seatsLeft: request.status === 'accepted' ? Math.min(item.seatsTotal, item.seatsLeft + request.seats) : item.seatsLeft,
-                      requests: item.requests.map((entry) =>
-                        entry.id === requestId ? { ...entry, status: 'cancelled' as const } : entry,
-                      ),
-                    }
-                  : item,
-              ),
-            }
-          })
-          return succeed(refund ? `Request cancelled and ${money(refund)} refunded.` : 'Request cancelled.')
+          const accepted = request.status === 'accepted'
+          const refund = accepted ? round2(Math.max(0, requestTotal(ride, request) - (request.ecoCreditApplied || 0))) : 0
+          const restoredCredits = accepted ? request.ecoCreditApplied || 0 : 0
+          set((state) => ({
+            users: accepted
+              ? state.users.map((item) => item.id === user.id ? refundRideRequest(item, ride, request, 'request') : item)
+              : state.users,
+            rides: state.rides.map((item) =>
+              item.id === rideId
+                ? {
+                    ...item,
+                    seatsLeft: accepted ? Math.min(item.seatsTotal, item.seatsLeft + request.seats) : item.seatsLeft,
+                    requests: item.requests.map((entry) =>
+                      entry.id === requestId ? { ...entry, status: 'cancelled' as const } : entry,
+                    ),
+                  }
+                : item,
+            ),
+          }))
+          return succeed(accepted
+            ? `Request cancelled${refund > 0 ? `; ${money(refund)} refunded` : ''}${restoredCredits > 0 ? `; ${restoredCredits.toFixed(2)} eco credits restored` : ''}.`
+            : 'Request cancelled.')
         },
 
         startRide: (rideId) => {
@@ -553,16 +596,35 @@ export const useAppStore = create<AppState>()(
           const notBoarded = participants.filter((request) => request.status !== 'boarded')
           if (notBoarded.length > 0) return fail(`Verify ${notBoarded.map((request) => request.riderName).join(', ')} before completing the ride.`)
           const co2 = estimatedCo2Saved(ride)
+          const credits = estimatedEcoCredits(ride)
+          const riderIds = new Set(participants.map((request) => request.riderId))
           set((state) => ({
             users: state.users.map((item) => {
-              const riderRequest = participants.find((request) => request.riderId === item.id)
-              if (riderRequest) return { ...item, co2Saved: Math.round((item.co2Saved + co2) * 100) / 100, tripsTaken: item.tripsTaken + 1 }
-              if (item.id === ride.driverId) return { ...item, tripsGiven: item.tripsGiven + 1 }
-              return item
+              const isRider = riderIds.has(item.id)
+              const isDriver = item.id === ride.driverId
+              if (!isRider && !isDriver) return item
+              const ecoTransaction = {
+                id: makeId('eco'),
+                type: 'earn' as const,
+                amount: credits,
+                note: `Carpool impact: ${ride.from.name} → ${ride.to.name}`,
+                at: Date.now(),
+                rideId: ride.id,
+              }
+              return {
+                ...item,
+                co2Saved: round2((item.co2Saved || 0) + co2),
+                ecoCredits: round2((item.ecoCredits || 0) + credits),
+                ecoTransactions: [ecoTransaction, ...(item.ecoTransactions || [])],
+                tripsTaken: item.tripsTaken + (isRider ? 1 : 0),
+                tripsGiven: item.tripsGiven + (isDriver ? 1 : 0),
+              }
             }),
-            rides: state.rides.map((item) => item.id === rideId ? { ...item, status: 'completed' as const } : item),
+            rides: state.rides.map((item) => item.id === rideId
+              ? { ...item, status: 'completed' as const, co2Saved: co2, ecoCreditsAwarded: credits }
+              : item),
           }))
-          return succeed(`Ride completed. Estimated CO₂ saved: ${co2.toFixed(2)} kg.`)
+          return succeed(`Ride completed. Each participant earned ${co2.toFixed(2)} kg CO₂ and ${credits.toFixed(2)} eco credits.`)
         },
 
         cancelRide: (rideId) => {
@@ -575,27 +637,8 @@ export const useAppStore = create<AppState>()(
           set((state) => {
             let users = state.users
             for (const request of accepted) {
-              const refund = requestTotal(ride, request)
               users = users.map((item) =>
-                item.id === request.riderId
-                  ? {
-                      ...item,
-                      wallet: {
-                        ...item.wallet,
-                        balance: Math.round((item.wallet.balance + refund) * 100) / 100,
-                        transactions: [
-                          {
-                            id: makeId('tx'),
-                            type: 'refund' as const,
-                            amount: refund,
-                            note: `Refund for cancelled ride: ${ride.from.name} → ${ride.to.name}`,
-                            at: Date.now(),
-                          },
-                          ...item.wallet.transactions,
-                        ],
-                      },
-                    }
-                  : item,
+                item.id === request.riderId ? refundRideRequest(item, ride, request, 'ride') : item,
               )
             }
             return {
@@ -614,7 +657,32 @@ export const useAppStore = create<AppState>()(
               ),
             }
           })
-          return succeed(accepted.length ? `Ride cancelled. ${accepted.length} rider refund(s) issued.` : 'Ride cancelled.')
+          return succeed(accepted.length ? 'Ride cancelled. Accepted rider payments and eco credits refunded.' : 'Ride cancelled.')
+        },
+
+        sendMessage: (rideId, text) => {
+          const user = currentUser()
+          const ride = get().rides.find((item) => item.id === rideId)
+          if (!user || !ride) return fail('Ride not found.')
+          if (!['open', 'started'].includes(ride.status)) return fail('Chat is available for upcoming or active rides.')
+          const hasAcceptedRider = ride.requests.some((request) => ['accepted', 'boarded'].includes(request.status))
+          if (!hasAcceptedRider) return fail('Chat becomes available after a rider is accepted.')
+          const isDriver = ride.driverId === user.id
+          const isRider = ride.requests.some((request) => request.riderId === user.id && ['accepted', 'boarded'].includes(request.status))
+          if (!isDriver && !isRider) return fail('You can chat only after your request is accepted.')
+          const messageText = text.trim()
+          if (!messageText) return fail('Write a message before sending.')
+          if (messageText.length > 500) return fail('Messages must be 500 characters or fewer.')
+          const message: RideMessage = {
+            id: makeId('message'),
+            rideId: ride.id,
+            senderId: user.id,
+            senderName: user.name,
+            text: messageText,
+            at: Date.now(),
+          }
+          set((state) => ({ messages: [...state.messages, message] }))
+          return { ok: true, message: 'Message sent.' }
         },
 
         rateRide: (rideId, requestId, rating) => {
@@ -670,11 +738,15 @@ export const useAppStore = create<AppState>()(
       partialize: (state) => ({
         users: state.users,
         rides: state.rides,
+        messages: state.messages,
         currentUserId: state.currentUserId,
       }),
       merge: (persisted, current) => {
         const saved = persisted as Partial<AppState>
-        return { ...current, ...saved, toasts: [] }
+        const users = saved.users
+          ? saved.users.map((user) => ({ ...user, ecoCredits: user.ecoCredits ?? 0, ecoTransactions: user.ecoTransactions ?? [] }))
+          : current.users
+        return { ...current, ...saved, users, messages: saved.messages || current.messages, toasts: [] }
       },
     },
   ),

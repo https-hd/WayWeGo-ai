@@ -1,7 +1,7 @@
 import { useAppStore, useCurrentUser } from '../store'
 import { navigate } from '../router'
 import { formatDate, formatTime, money } from '../utils'
-import { Avatar, Badge, Button, Card, EmptyState } from '../components/UI'
+import { Avatar, Badge, Button, EmptyState } from '../components/UI'
 import { Icon } from '../components/Icon'
 import { RideCard } from '../components/RideCard'
 
@@ -70,24 +70,21 @@ export function HomePage() {
       </section>
 
       <section className="grid grid-cols-2 gap-3">
-        <Card className="p-4">
-          <div className="flex items-center justify-between"><Icon name="users" className="text-amber-500" /><span className="text-2xl font-bold text-gray-900">{pendingForDriver.length}</span></div>
+        <button type="button" onClick={() => navigate('/requests')} aria-label="Review ride requests" className="rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-card transition hover:border-brand-300 hover:shadow-md">
+          <div className="flex items-center justify-between"><Icon name="users" className="text-amber-500" /><span className="text-2xl font-bold text-gray-900">{pendingForDriver.length}</span><Icon name="forward" size={17} className="text-gray-400" /></div>
           <p className="mt-2 text-sm font-semibold text-gray-800">Requests to review</p>
-          <button type="button" onClick={() => navigate('/requests')} className="mt-2 text-xs font-semibold text-brand-600">Review now →</button>
-        </Card>
-        <Card className="p-4">
-          <div className="flex items-center justify-between"><Icon name="clock" className="text-brand-500" /><span className="text-2xl font-bold text-gray-900">{myRequests.length}</span></div>
+        </button>
+        <button type="button" onClick={() => navigate('/requests')} aria-label="Track ride requests" className="rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-card transition hover:border-brand-300 hover:shadow-md">
+          <div className="flex items-center justify-between"><Icon name="clock" className="text-brand-500" /><span className="text-2xl font-bold text-gray-900">{myRequests.length}</span><Icon name="forward" size={17} className="text-gray-400" /></div>
           <p className="mt-2 text-sm font-semibold text-gray-800">Your requests</p>
-          <button type="button" onClick={() => navigate('/requests')} className="mt-2 text-xs font-semibold text-brand-600">Track them →</button>
-        </Card>
+        </button>
       </section>
 
-      <Card className="bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
-        <div className="flex items-start gap-3">
-          <span className="rounded-xl bg-white p-2 text-emerald-600"><Icon name="leaf" /></span>
-          <div><h2 className="font-bold text-emerald-900">Small trips. Real impact.</h2><p className="mt-1 text-xs leading-relaxed text-emerald-700">You’ve shared {user.tripsTaken} rides and saved an estimated {user.co2Saved.toFixed(1)} kg of CO₂. Estimates are based on distance.</p></div>
-        </div>
-      </Card>
+      <button type="button" onClick={() => navigate('/impact')} aria-label="View eco impact and rewards" className="flex w-full items-start gap-3 rounded-2xl border border-gray-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4 text-left shadow-card transition hover:border-emerald-300 hover:shadow-md">
+        <span className="rounded-xl bg-white p-2 text-emerald-600"><Icon name="leaf" /></span>
+        <span className="min-w-0 flex-1"><span className="block font-bold text-emerald-900">Small trips. Real impact.</span><span className="mt-1 block text-xs leading-relaxed text-emerald-700">You’ve saved an estimated {user.co2Saved.toFixed(1)} kg of CO₂ and have {(user.ecoCredits || 0).toFixed(1)} eco credits. Estimates are based on distance.</span></span>
+        <Icon name="forward" size={18} className="mt-1 shrink-0 text-emerald-600" />
+      </button>
       <p className="text-center text-[11px] text-gray-400">Next trip: {upcoming[0] ? `${formatDate(upcoming[0].date)} at ${formatTime(upcoming[0].time)}` : 'not scheduled'}</p>
     </div>
   )

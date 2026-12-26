@@ -23,6 +23,13 @@ const wallet = (balance: number, holder: string) => ({
   ],
 })
 
+const eco = (credits: number, holder: string): Pick<User, 'ecoCredits' | 'ecoTransactions'> => ({
+  ecoCredits: credits,
+  ecoTransactions: [
+    { id: `seed-eco-${holder}`, type: 'earn' as const, amount: credits, note: 'Demo carpool impact reward', at: Date.now() - 86400000 * 2 },
+  ],
+})
+
 export function createSeedData(): { users: User[]; rides: Ride[] } {
   const tomorrow = addDays(todayISO(), 1)
   const today = todayISO()
@@ -44,6 +51,7 @@ export function createSeedData(): { users: User[]; rides: Ride[] } {
       driver: { car: car('Nissan', 'Sunny', 'White', 'D 12345', 4), driverPrefs: jenPrefs, rating: 4.9, verified: true },
       wallet: wallet(80.75, 'Jen Waldorf'),
       co2Saved: 4.8,
+      ...eco(4.8, 'Jen Waldorf'),
       tripsTaken: 12,
       tripsGiven: 8,
       rating: 4.9,
@@ -62,6 +70,7 @@ export function createSeedData(): { users: User[]; rides: Ride[] } {
       driver: { car: car('Nissan', 'Sunny', 'Silver', 'S 88221', 4), driverPrefs: tamaraPrefs, rating: 4.8, verified: true },
       wallet: wallet(120, 'Tamara Sharon'),
       co2Saved: 2.1,
+      ...eco(2.1, 'Tamara Sharon'),
       tripsTaken: 5,
       tripsGiven: 3,
       rating: 4.8,
@@ -80,6 +89,7 @@ export function createSeedData(): { users: User[]; rides: Ride[] } {
       driver: { car: car('GMC', 'Yukon', 'Black', 'A 90210', 6), driverPrefs: ahmedPrefs, rating: 4.7, verified: true },
       wallet: wallet(95, 'Ahmed Ali'),
       co2Saved: 7.4,
+      ...eco(7.4, 'Ahmed Ali'),
       tripsTaken: 18,
       tripsGiven: 11,
       rating: 4.7,
@@ -98,6 +108,7 @@ export function createSeedData(): { users: User[]; rides: Ride[] } {
       driver: { car: car('Mercedes', 'V250', 'Grey', 'M 33445', 6), driverPrefs: preferencesWith(), rating: 4.6, verified: false },
       wallet: wallet(60, 'Muhammad Faris'),
       co2Saved: 1.2,
+      ...eco(1.2, 'Muhammad Faris'),
       tripsTaken: 2,
       tripsGiven: 1,
       rating: 4.6,

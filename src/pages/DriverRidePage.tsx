@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useAppStore, useCurrentUser } from '../store'
 import { navigate } from '../router'
-import { formatDate, formatTime, makeBoardingPayload, money, parseBoardingPayload, preferenceLabels, requestTotal } from '../utils'
+import { estimatedCo2Saved, estimatedEcoCredits, formatDate, formatTime, makeBoardingPayload, money, parseBoardingPayload, preferenceLabels, requestTotal } from '../utils'
 import { Avatar, Badge, Button, Card, EmptyState, Field, Modal, PageHeader, RatingInput, RouteMap, StatusBadge, TextInput } from '../components/UI'
 import { Icon } from '../components/Icon'
 import { QRScanner } from '../components/QRCode'
+import { RideChat } from '../components/RideChat'
 
 export function DriverRidePage({ rideId }: { rideId: string }) {
   const user = useCurrentUser()
@@ -81,13 +82,15 @@ export function DriverRidePage({ rideId }: { rideId: string }) {
           </Card>
         )}
 
-        {ride.status === 'completed' && <Card className="border-emerald-200 bg-emerald-50/50"><div className="flex items-center gap-2 text-emerald-800"><Icon name="check" /><h3 className="font-bold">Trip completed</h3></div><p className="mt-1 text-sm text-emerald-700">The ride is complete. Rate your riders below to help other drivers.</p></Card>}
+        {ride.status === 'completed' && <Card className="border-emerald-200 bg-emerald-50/50"><div className="flex items-center gap-2 text-emerald-800"><Icon name="check" /><h3 className="font-bold">Trip completed</h3></div><p className="mt-1 text-sm text-emerald-700">The ride is complete. Rate your riders below to help other drivers.</p><p className="mt-3 rounded-xl bg-white p-3 text-xs font-medium text-emerald-700">Your impact: +{(ride.co2Saved ?? estimatedCo2Saved(ride)).toFixed(2)} kg CO₂ · +{(ride.ecoCreditsAwarded ?? estimatedEcoCredits(ride)).toFixed(2)} eco credits</p></Card>}
+
+        <RideChat ride={ride} />
 
         <section>
           <div className="mb-3 flex items-center justify-between"><h2 className="text-base font-bold text-gray-900">Requests</h2><Badge tone={pending.length ? 'amber' : 'gray'}>{pending.length} pending</Badge></div>
           {ride.requests.length === 0 ? <EmptyState icon="users" title="No requests yet" description="Riders will appear here after they request a seat." /> : <div className="space-y-3">{ride.requests.map((request) => {
             const prefs = preferenceLabels.filter((item) => item.key === 'noSmoking' ? request.prefs.noSmoking : Boolean(request.prefs[item.key])).slice(0, 4)
-            return <Card key={request.id} className="p-4"><div className="flex items-start gap-3"><Avatar name={request.riderName} /><div className="min-w-0 flex-1"><div className="flex items-center justify-between gap-2"><p className="font-semibold text-gray-900">{request.riderName}</p><StatusBadge status={request.status} /></div><p className="mt-1 text-xs text-gray-500">{request.seats} seat{request.seats > 1 ? 's' : ''} · {money(requestTotal(ride, request))}</p><div className="mt-2 flex gap-1">{prefs.map((item) => <span key={item.key} title={item.label} className="rounded bg-gray-100 px-1.5 py-1 text-xs text-gray-600">{item.icon}</span>)}</div></div></div>{request.status === 'pending' && <div className="mt-3 flex gap-2"><Button variant="danger" className="flex-1" onClick={() => respondRequest(ride.id, request.id, false)}>Decline</Button><Button className="flex-1" onClick={() => respondRequest(ride.id, request.id, true)}>Accept · {money(requestTotal(ride, request))}</Button></div>}{ride.status === 'completed' && ['accepted', 'boarded'].includes(request.status) && request.driverRating === undefined && <Button variant="secondary" full className="mt-3" onClick={() => openRating(request.id)}>Rate {request.riderName}</Button>}{request.driverRating !== undefined && <p className="mt-3 text-xs text-emerald-700">You rated this rider {request.driverRating}/5.</p>}</Card>
+            return <Card key={request.id} className="p-4"><div className="flex items-start gap-3"><Avatar name={request.riderName} /><div className="min-w-0 flex-1"><div className="flex items-center justify-between gap-2"><p className="font-semibold text-gray-900">{request.riderName}</p><StatusBadge status={request.status} /></div><p className="mt-1 text-xs text-gray-500">{request.seats} seat{request.seats > 1 ? 's' : ''} · {money(requestTotal(ride, request))}</p>{request.ecoCreditApplied ? <p className="mt-1 text-xs font-medium text-emerald-700">{request.ecoCreditApplied.toFixed(2)} eco credits applied</p> : null}<div className="mt-2 flex gap-1">{prefs.map((item) => <span key={item.key} title={item.label} className="rounded bg-gray-100 px-1.5 py-1 text-xs text-gray-600">{item.icon}</span>)}</div></div></div>{request.status === 'pending' && <div className="mt-3 flex gap-2"><Button variant="danger" className="flex-1" onClick={() => respondRequest(ride.id, request.id, false)}>Decline</Button><Button className="flex-1" onClick={() => respondRequest(ride.id, request.id, true)}>Accept · {money(requestTotal(ride, request))}</Button></div>}{ride.status === 'completed' && ['accepted', 'boarded'].includes(request.status) && request.driverRating === undefined && <Button variant="secondary" full className="mt-3" onClick={() => openRating(request.id)}>Rate {request.riderName}</Button>}{request.driverRating !== undefined && <p className="mt-3 text-xs text-emerald-700">You rated this rider {request.driverRating}/5.</p>}</Card>
           })}</div>}
         </section>
       </div>

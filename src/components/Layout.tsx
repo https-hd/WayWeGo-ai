@@ -8,22 +8,24 @@ const navItems = [
   { label: 'Home', icon: 'home', to: '/' },
   { label: 'Ride', icon: 'search', to: '/rider/search' },
   { label: 'Drive', icon: 'car', to: '/driver/rides' },
-  { label: 'Requests', icon: 'users', to: '/requests' },
-  { label: 'Profile', icon: 'user', to: '/profile' },
 ]
 
 export function AppShell({ path, children }: { path: string; children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const user = useCurrentUser()
   const logout = useAppStore((state) => state.logout)
-  const notify = useAppStore((state) => state.notify)
   if (!user) return null
 
   const go = (to: string) => {
     setMenuOpen(false)
     navigate(to)
   }
-  const isActive = (to: string) => to === '/' ? path === '/' : path.startsWith(to)
+  const isActive = (to: string) => {
+    if (to === '/') return path === '/'
+    if (to === '/rider/search') return path.startsWith('/rider/')
+    if (to === '/driver/rides') return path.startsWith('/driver/')
+    return path.startsWith(to)
+  }
 
   return (
     <div className="min-h-screen bg-[#eef2f7]">
@@ -36,10 +38,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
               <span className="block text-[10px] font-medium uppercase tracking-widest text-teal-600">Go together, go greener</span>
             </span>
           </button>
-          <div className="flex items-center gap-1">
-            <button type="button" onClick={() => notify('info', 'You’re all caught up.')} className="rounded-full p-2 text-gray-500 hover:bg-gray-100" aria-label="Notifications"><Icon name="bell" /></button>
-            <button type="button" onClick={() => setMenuOpen(true)} className="rounded-full p-2 text-gray-600 hover:bg-gray-100" aria-label="Open menu"><Icon name="menu" /></button>
-          </div>
+          <button type="button" onClick={() => setMenuOpen(true)} className="rounded-full p-2 text-gray-600 hover:bg-gray-100" aria-label="Open menu"><Icon name="menu" /></button>
         </div>
         <main className="pb-24">{children}</main>
         <nav className="fixed bottom-0 left-1/2 z-30 flex w-full max-w-md -translate-x-1/2 items-start justify-around border-t border-gray-200 bg-white/95 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur" aria-label="Main navigation">
@@ -71,8 +70,10 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
             </div>
             <div className="space-y-1">
               {[
+                { label: 'Requests', icon: 'users', to: '/requests' },
                 { label: 'Account & profile', icon: 'user', to: '/profile' },
                 { label: 'Wallet & payments', icon: 'wallet', to: '/wallet' },
+                { label: 'Eco impact & rewards', icon: 'leaf', to: '/impact' },
                 { label: 'Ride preferences', icon: 'settings', to: '/preferences' },
                 { label: 'Settings', icon: 'settings', to: '/settings' },
               ].map((item) => (

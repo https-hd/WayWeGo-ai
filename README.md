@@ -27,18 +27,22 @@ The app opens with this account already loaded. You can log out and use **Explor
 - Driver registration with driving-licence and car-registration-card scan/upload, editable car details (including Emirate), and manual-entry fallback
 - Profile, car details, and separate rider/driver preferences
 - Ride search with route/date/time/seat matching and preference ranking
-- Ride matches, request sending, request tracking, and cancellation
+- Ride matches with seat/price/wallet review, explicit confirmation, **Request Sent** tracking, full-ride feedback, and cancellation
 - Driver ride posting, request accept/decline, seat accounting, and ride cancellation
+- Ride chat for drivers and accepted riders, with pending-rider and message validation
 - Wallet top-up, saved payment methods, default payment method, charges, refunds, and activity
 - Ride start, rider QR display, driver camera/manual QR verification, and completion
 - Post-ride ratings and estimated CO₂/trip statistics
+- Eco impact page with completed-carpool history, rider/driver CO₂ rewards, eco-credit activity, and optional eco-credit redemption on future ride payments
 - Local persistence, demo reset, validation, empty states, and toast feedback
 
 ## Notes
 
-This is a product prototype, not a production backend. Data is stored in the browser's `localStorage`; passwords and payments are demo-only and no real payment provider or map service is connected. QR camera scanning requires browser camera permission, with a manual code fallback and a demo QR helper.
+This is a product prototype, not a production backend. Data is stored in the browser's `localStorage`; passwords, payments, and ride chat are demo-only, and no real payment provider, map service, or real-time messaging service is connected. The bottom navigation keeps Home, Ride, and Drive; Requests and account tools are in the hamburger menu. QR camera scanning requires browser camera permission, with a manual code fallback and a demo QR helper.
 
 Driver document scanning is currently a demo flow: it supports camera/file upload and preview, plus a **Use demo scan** action that fills sample car details. It does not perform real OCR or government-document verification. Uploaded images are previewed locally and are not uploaded to a server.
+
+Eco rewards are demo-only: estimated CO₂ saved is route distance × `0.12` kg/km, rounded to two decimals. Each rider and driver participant earns `1` eco credit per estimated kg saved when a ride is completed. One credit offsets `AED 1` of a future ride payment; riders can opt in during booking review. Eco credits are separate from the payment wallet, and cancelling an accepted ride restores any credits used. Demo accounts include sample eco balances and activity.
 
 ## Checks
 
