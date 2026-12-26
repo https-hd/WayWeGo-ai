@@ -16,19 +16,24 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
   const [seats, setSeats] = useState(Math.max(1, Number(query.get('seats') || 1)))
   const [rating, setRating] = useState(5)
   const [rateOpen, setRateOpen] = useState(false)
+  const [reviewOpen, setReviewOpen] = useState(false)
   if (!user) return null
   if (!ride) return <div><PageHeader title="Ride not found" onBack={() => navigate('/')} /><div className="p-4"><EmptyState title="This ride is unavailable" description="It may have been removed or the link is no longer valid." action={<Button onClick={() => navigate('/rider/search')}>Find another ride</Button>} /></div></div>
 
   const request = ride.requests.find((item) => item.riderId === user.id && ['pending', 'accepted', 'boarded'].includes(item.status))
-  const canRequest = ride.status === 'open' && ride.driverId !== user.id && !request
+  const canRequest = ride.status === 'open' && ride.driverId !== user.id && !request && ride.seatsLeft > 0
   const selectedSeats = Math.min(Math.max(1, seats), Math.max(1, ride.seatsLeft))
   const payload = request ? makeBoardingPayload(ride.id, user.id, request.qrToken) : ''
-  const total = request ? requestTotal(ride, request) : ride.pricePerSeat * selectedSeats
+  const total = request ? requestTotal(ride, request) : Math.round(ride.pricePerSeat * selectedSeats * 100) / 100
+  const walletShortfall = Math.max(0, Math.round((total - user.wallet.balance) * 100) / 100)
   const preferences = preferenceLabels.filter((item) => item.key === 'noSmoking' ? ride.prefs.noSmoking : Boolean(ride.prefs[item.key]))
 
   const submitRequest = () => {
     const result = sendRequest(ride.id, selectedSeats, user.riderPrefs)
-    if (result.ok) setRateOpen(false)
+    if (result.ok) {
+      setReviewOpen(false)
+      setRateOpen(false)
+    }
   }
   const copyPayload = () => {
     if (navigator.clipboard) void navigator.clipboard.writeText(payload)
@@ -64,8 +69,8 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
 
         {request ? (
           <Card className="border-brand-200 bg-brand-50/40">
-            <div className="flex items-center justify-between"><div><p className="text-sm font-bold text-brand-900">Your request</p><p className="mt-1 text-xs text-brand-600">{request.seats} seat{request.seats > 1 ? 's' : ''} · {money(total)}</p></div><StatusBadge status={request.status} /></div>
-            {request.status === 'pending' && <p className="mt-3 text-sm leading-relaxed text-gray-600">Waiting for {ride.driverName} to accept. You’ll be charged only when the request is accepted.</p>}
+            <div className="flex items-center justify-between"><div><p className="text-sm font-bold text-brand-900">{request.status === 'pending' ? 'Request Sent' : 'Your request'}</p><p className="mt-1 text-xs text-brand-600">{request.seats} seat{request.seats > 1 ? 's' : ''} · {money(total)}</p></div><StatusBadge status={request.status} /></div>
+            {request.status === 'pending' && <p className="mt-3 text-sm leading-relaxed text-gray-600">Your request was sent to {ride.driverName}. Waiting for approval; you’ll be charged only when the request is accepted.</p>}
             {request.status === 'accepted' && <p className="mt-3 text-sm leading-relaxed text-gray-600">You’re confirmed! {money(total)} has been charged to your wallet. Show this QR code when the ride starts.</p>}
             {request.status === 'boarded' && <p className="mt-3 text-sm leading-relaxed text-emerald-700">You’re boarded. Enjoy the ride!</p>}
             {(request.status === 'accepted' || request.status === 'boarded') && (
@@ -83,11 +88,13 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
             <p className="mt-1 text-xs text-gray-500">Your preferences will be shared with the driver.</p>
             <div className="mt-4"><Field label="Number of seats"><SelectInput value={selectedSeats} onChange={(event) => setSeats(Number(event.target.value))}>{Array.from({ length: ride.seatsLeft }, (_, index) => index + 1).map((number) => <option key={number} value={number}>{number}</option>)}</SelectInput></Field></div>
             <div className="my-4 flex items-center justify-between rounded-xl bg-gray-50 p-3"><span className="text-sm text-gray-600">Total</span><span className="text-lg font-bold text-brand-700">{money(total)}</span></div>
-            <Button full onClick={submitRequest}>Send request</Button>
-            <p className="mt-2 text-center text-[11px] text-gray-400">Payment is charged after the driver accepts.</p>
+            <Button full onClick={() => setReviewOpen(true)}>Review request</Button>
+            <p className="mt-2 text-center text-[11px] text-gray-400">You’ll confirm the details before sending. Payment is charged after the driver accepts.</p>
           </Card>
         ) : ride.status === 'open' && ride.driverId === user.id ? (
           <Button full onClick={() => navigate(`/driver/ride/${ride.id}`)}>Manage this ride as driver</Button>
+        ) : ride.status === 'open' && ride.seatsLeft === 0 ? (
+          <Card className="text-center"><h3 className="font-bold text-gray-900">This ride is full</h3><p className="mt-1 text-sm text-gray-500">All seats have been booked. Choose another ride from your matches.</p><Button variant="secondary" full className="mt-4" onClick={() => navigate('/rider/matches')}>View other rides</Button></Card>
         ) : null}
 
         {ride.status === 'completed' && request && request.riderRating === undefined && (
@@ -95,6 +102,26 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
         )}
         {ride.status === 'completed' && request?.riderRating !== undefined && <Card className="text-center text-sm text-emerald-700"><Icon name="check" className="mr-1 inline" />You rated this ride {request.riderRating}/5. Thank you!</Card>}
       </div>
+
+      {reviewOpen && (
+        <Modal title="Review your request" onClose={() => setReviewOpen(false)}>
+          <p className="text-sm leading-relaxed text-gray-500">Check the ride details before sending your request to {ride.driverName}.</p>
+          <dl className="mt-4 space-y-3 rounded-xl bg-gray-50 p-4 text-sm">
+            <div className="flex justify-between gap-4"><dt className="text-gray-500">Route</dt><dd className="text-right font-medium text-gray-900">{ride.from.name} → {ride.to.name}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-gray-500">When</dt><dd className="text-right font-medium text-gray-900">{formatDate(ride.date)} · {formatTime(ride.time)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-gray-500">Seats</dt><dd className="font-medium text-gray-900">{selectedSeats}</dd></div>
+            <div className="flex justify-between gap-4 border-t border-gray-200 pt-3"><dt className="text-gray-500">Total</dt><dd className="font-bold text-brand-700">{money(total)}</dd></div>
+          </dl>
+          <div className="mt-3 rounded-xl border border-gray-200 p-4 text-sm">
+            <div className="flex justify-between gap-4"><span className="text-gray-500">Wallet balance</span><span className="font-medium text-gray-900">{money(user.wallet.balance)}</span></div>
+            {walletShortfall > 0 ? <p className="mt-2 text-xs leading-relaxed text-amber-700">You need {money(walletShortfall)} more before the driver can accept. You can top up now or later.</p> : <p className="mt-2 text-xs text-emerald-700">Your wallet has enough balance for this ride.</p>}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-gray-500"><span className="font-semibold text-gray-700">Preferences shared:</span> {preferenceSummary(user.riderPrefs)}</p>
+          <p className="mt-2 text-xs leading-relaxed text-gray-400">No payment is taken now. You’ll be charged only if the driver accepts.</p>
+          <Button full className="mt-4" onClick={submitRequest}>Confirm &amp; send request</Button>
+          {walletShortfall > 0 && <Button variant="secondary" full className="mt-2" onClick={() => { setReviewOpen(false); navigate('/wallet') }}>Top up wallet</Button>}
+        </Modal>
+      )}
 
       {rateOpen && request && (
         <Modal title="Rate your driver" onClose={() => setRateOpen(false)}>

@@ -27,7 +27,7 @@ The app opens with this account already loaded. You can log out and use **Explor
 - Driver registration with driving-licence and car-registration-card scan/upload, editable car details (including Emirate), and manual-entry fallback
 - Profile, car details, and separate rider/driver preferences
 - Ride search with route/date/time/seat matching and preference ranking
-- Ride matches, request sending, request tracking, and cancellation
+- Ride matches with seat/price/wallet review, explicit confirmation, **Request Sent** tracking, full-ride feedback, and cancellation
 - Driver ride posting, request accept/decline, seat accounting, and ride cancellation
 - Wallet top-up, saved payment methods, default payment method, charges, refunds, and activity
 - Ride start, rider QR display, driver camera/manual QR verification, and completion

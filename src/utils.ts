@@ -91,7 +91,7 @@ export const preferenceLabels: Array<{ key: keyof Preferences; label: string; ic
 
 export const preferenceSummary = (prefs: Preferences): string => {
   const labels = preferenceLabels
-    .filter((item) => item.key !== 'noSmoking' ? prefs[item.key] : true)
+    .filter((item) => Boolean(prefs[item.key]))
     .map((item) => item.label)
   if (prefs.gender !== 'any') labels.push(`Prefer ${prefs.gender}`)
   return labels.join(' · ') || 'No preferences selected'
@@ -119,7 +119,7 @@ export const rideDistance = (ride: Ride): number => {
 export const estimatedCo2Saved = (ride: Ride): number => rideDistance(ride) * 0.12
 
 export const requestTotal = (ride: Ride, request: RideRequest): number =>
-  ride.pricePerSeat * request.seats
+  Math.round(ride.pricePerSeat * request.seats * 100) / 100
 
 export const makeBoardingPayload = (rideId: string, riderId: string, token: string): string =>
   `waywego://board/${rideId}/${riderId}/${token}`
