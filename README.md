@@ -1,2 +1,48 @@
-# WayWeGo-ai
-Sustainable Carpooling App
+# WayWeGo
+
+Sustainable carpooling app for university students commuting between Dubai and Sharjah.
+
+This branch starts a local-first, mobile-friendly React + TypeScript implementation focused on UX and functionality. The visual system is intentionally lightweight and can be refined in a later design phase.
+
+## Run
+
+```bash
+npm install
+npm run dev -- --host 0.0.0.0
+```
+
+Open the Vite preview. The app is also available through the Arena live preview.
+
+## Demo account
+
+- Email: `jen@waywego.demo`
+- Password: `demo1234`
+
+The app opens with this account already loaded. You can log out and use **Explore the demo account**, or create a new local account.
+
+## Implemented flows
+
+- Guided account creation: role selection, account details, comfort preferences, review, and confirmation
+- Existing-account login with email/password; new accounts go straight home after **Registration Successful → OK**
+- Driver registration with driving-licence and car-registration-card scan/upload, editable car details (including Emirate), and manual-entry fallback
+- Profile, car details, and separate rider/driver preferences
+- Ride search with route/date/time/seat matching and preference ranking
+- Ride matches, request sending, request tracking, and cancellation
+- Driver ride posting, request accept/decline, seat accounting, and ride cancellation
+- Wallet top-up, saved payment methods, default payment method, charges, refunds, and activity
+- Ride start, rider QR display, driver camera/manual QR verification, and completion
+- Post-ride ratings and estimated CO₂/trip statistics
+- Local persistence, demo reset, validation, empty states, and toast feedback
+
+## Notes
+
+This is a product prototype, not a production backend. Data is stored in the browser's `localStorage`; passwords and payments are demo-only and no real payment provider or map service is connected. QR camera scanning requires browser camera permission, with a manual code fallback and a demo QR helper.
+
+Driver document scanning is currently a demo flow: it supports camera/file upload and preview, plus a **Use demo scan** action that fills sample car details. It does not perform real OCR or government-document verification. Uploaded images are previewed locally and are not uploaded to a server.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run build
+```

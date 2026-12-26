@@ -1,0 +1,171 @@
+export type Role = 'rider' | 'driver'
+export type Emirate =
+  | 'Dubai'
+  | 'Sharjah'
+  | 'Abu Dhabi'
+  | 'Ajman'
+  | 'Ras Al Khaimah'
+  | 'Umm Al Quwain'
+  | 'Fujairah'
+
+export interface LatLng {
+  lat: number
+  lng: number
+}
+
+export interface Place {
+  id: string
+  name: string
+  emirate: Emirate
+  ll: LatLng
+}
+
+export type GenderPref = 'any' | 'male' | 'female'
+
+/** Shared ride preferences used by both riders and drivers. */
+export interface Preferences {
+  music: boolean
+  noSmoking: boolean
+  petsAllowed: boolean
+  ac: boolean
+  chatOk: boolean
+  luggageSpace: boolean
+  gender: GenderPref
+  /** Additional comfort preferences shown during registration. */
+  eating?: boolean
+  reading?: boolean
+  sleeping?: boolean
+  socializing?: boolean
+}
+
+export interface Car {
+  make: string
+  model: string
+  color: string
+  plate: string
+  emirate: Emirate
+  seats: number
+  /** Optional fields captured from the registration-card scan. */
+  plateCode?: string
+  plateNumber?: string
+  year?: string
+}
+
+export type DocumentType = 'drivingLicence' | 'carRegistration'
+export type DocumentScanStatus = 'demo' | 'uploaded' | 'manual'
+
+export interface DocumentScan {
+  type: DocumentType
+  status: DocumentScanStatus
+  fileName?: string
+  scannedAt?: number
+}
+
+export interface DriverDocuments {
+  drivingLicence?: DocumentScan
+  carRegistration?: DocumentScan
+}
+
+export interface PaymentCard {
+  id: string
+  brand: 'visa' | 'mastercard' | 'applepay' | 'googlepay'
+  last4: string
+  holder: string
+  default: boolean
+}
+
+export type TxType = 'topup' | 'charge' | 'earn' | 'refund'
+
+export interface Transaction {
+  id: string
+  type: TxType
+  amount: number
+  note: string
+  at: number
+}
+
+export interface Wallet {
+  balance: number
+  cards: PaymentCard[]
+  transactions: Transaction[]
+}
+
+export interface DriverProfile {
+  car: Car
+  driverPrefs: Preferences
+  rating: number
+  verified: boolean
+  documents?: DriverDocuments
+}
+
+export interface User {
+  id: string
+  name: string
+  email: string
+  phone: string
+  password: string
+  university: string
+  emirate: Emirate
+  roles: Role[]
+  riderPrefs: Preferences
+  driver?: DriverProfile
+  wallet: Wallet
+  co2Saved: number
+  tripsTaken: number
+  tripsGiven: number
+  rating: number
+  createdAt: number
+}
+
+export type RideStatus = 'open' | 'started' | 'completed' | 'cancelled'
+export type RequestStatus = 'pending' | 'accepted' | 'declined' | 'boarded' | 'cancelled'
+
+export interface RideRequest {
+  id: string
+  riderId: string
+  riderName: string
+  seats: number
+  prefs: Preferences
+  status: RequestStatus
+  createdAt: number
+  qrToken: string
+  rated: boolean
+  /** Ratings are stored separately so either participant can rate once. */
+  riderRating?: number
+  driverRating?: number
+}
+
+export interface Ride {
+  id: string
+  driverId: string
+  driverName: string
+  driverRating: number
+  from: Place
+  to: Place
+  date: string // YYYY-MM-DD
+  time: string // HH:mm
+  seatsTotal: number
+  seatsLeft: number
+  pricePerSeat: number
+  prefs: Preferences
+  car: Car
+  status: RideStatus
+  requests: RideRequest[]
+  createdAt: number
+}
+
+export interface Toast {
+  id: string
+  kind: 'success' | 'error' | 'info'
+  message: string
+}
+
+/** What a rider submits when searching for / requesting a ride. */
+export interface RideSearch {
+  fromId: string
+  toId: string
+  date: string
+  time: string
+  seats: number
+  prefs: Preferences
+}
