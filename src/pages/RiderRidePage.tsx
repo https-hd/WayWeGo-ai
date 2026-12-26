@@ -5,6 +5,7 @@ import { estimatedCo2Saved, estimatedEcoCredits, formatDate, formatTime, makeBoa
 import { Avatar, Badge, Button, Card, EmptyState, Field, Modal, PageHeader, RatingInput, RouteMap, SelectInput, StatusBadge } from '../components/UI'
 import { Icon } from '../components/Icon'
 import { QRCodeImage } from '../components/QRCode'
+import { RideChat } from '../components/RideChat'
 
 export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSearchParams }) {
   const user = useCurrentUser()
@@ -104,6 +105,8 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
         ) : ride.status === 'open' && ride.seatsLeft === 0 ? (
           <Card className="text-center"><h3 className="font-bold text-gray-900">This ride is full</h3><p className="mt-1 text-sm text-gray-500">All seats have been booked. Choose another ride from your matches.</p><Button variant="secondary" full className="mt-4" onClick={() => navigate('/rider/matches')}>View other rides</Button></Card>
         ) : null}
+
+        <RideChat ride={ride} />
 
         {ride.status === 'completed' && request && request.riderRating === undefined && (
           <Card className="text-center"><h3 className="font-bold text-gray-900">How was your ride?</h3><p className="mt-1 text-xs text-gray-500">Rate {ride.driverName} to help the community.</p><div className="my-3"><RatingInput value={rating} onChange={setRating} /></div><Button full onClick={() => setRateOpen(true)}>Submit rating</Button></Card>

@@ -12,6 +12,7 @@ import type {
   Toast,
   User,
   DriverDocuments,
+  RideMessage,
 } from './types'
 import {
   emptyWallet,
@@ -95,6 +96,7 @@ const refundRideRequest = (user: User, ride: Ride, request: RideRequest, reason:
 export interface AppState {
   users: User[]
   rides: Ride[]
+  messages: RideMessage[]
   currentUserId: string | null
   toasts: Toast[]
   notify: (kind: Toast['kind'], message: string) => void
@@ -118,6 +120,7 @@ export interface AppState {
   verifyBoarding: (rideId: string, riderId: string, token: string) => ActionResult
   completeRide: (rideId: string) => ActionResult
   cancelRide: (rideId: string) => ActionResult
+  sendMessage: (rideId: string, text: string) => ActionResult
   rateRide: (rideId: string, requestId: string | undefined, rating: number) => ActionResult
 }
 
@@ -140,6 +143,7 @@ export const useAppStore = create<AppState>()(
       return {
         users: seed.users,
         rides: seed.rides,
+        messages: [],
         currentUserId: 'user-jen',
         toasts: [],
 
@@ -212,7 +216,7 @@ export const useAppStore = create<AppState>()(
 
         resetDemo: () => {
           const fresh = createSeedData()
-          set({ users: fresh.users, rides: fresh.rides, currentUserId: 'user-jen', toasts: [] })
+          set({ users: fresh.users, rides: fresh.rides, messages: [], currentUserId: 'user-jen', toasts: [] })
         },
 
         updateProfile: (patch) => {
@@ -656,6 +660,31 @@ export const useAppStore = create<AppState>()(
           return succeed(accepted.length ? 'Ride cancelled. Accepted rider payments and eco credits refunded.' : 'Ride cancelled.')
         },
 
+        sendMessage: (rideId, text) => {
+          const user = currentUser()
+          const ride = get().rides.find((item) => item.id === rideId)
+          if (!user || !ride) return fail('Ride not found.')
+          if (!['open', 'started'].includes(ride.status)) return fail('Chat is available for upcoming or active rides.')
+          const hasAcceptedRider = ride.requests.some((request) => ['accepted', 'boarded'].includes(request.status))
+          if (!hasAcceptedRider) return fail('Chat becomes available after a rider is accepted.')
+          const isDriver = ride.driverId === user.id
+          const isRider = ride.requests.some((request) => request.riderId === user.id && ['accepted', 'boarded'].includes(request.status))
+          if (!isDriver && !isRider) return fail('You can chat only after your request is accepted.')
+          const messageText = text.trim()
+          if (!messageText) return fail('Write a message before sending.')
+          if (messageText.length > 500) return fail('Messages must be 500 characters or fewer.')
+          const message: RideMessage = {
+            id: makeId('message'),
+            rideId: ride.id,
+            senderId: user.id,
+            senderName: user.name,
+            text: messageText,
+            at: Date.now(),
+          }
+          set((state) => ({ messages: [...state.messages, message] }))
+          return { ok: true, message: 'Message sent.' }
+        },
+
         rateRide: (rideId, requestId, rating) => {
           const user = currentUser()
           const ride = get().rides.find((item) => item.id === rideId)
@@ -709,6 +738,7 @@ export const useAppStore = create<AppState>()(
       partialize: (state) => ({
         users: state.users,
         rides: state.rides,
+        messages: state.messages,
         currentUserId: state.currentUserId,
       }),
       merge: (persisted, current) => {
@@ -716,7 +746,7 @@ export const useAppStore = create<AppState>()(
         const users = saved.users
           ? saved.users.map((user) => ({ ...user, ecoCredits: user.ecoCredits ?? 0, ecoTransactions: user.ecoTransactions ?? [] }))
           : current.users
-        return { ...current, ...saved, users, toasts: [] }
+        return { ...current, ...saved, users, messages: saved.messages || current.messages, toasts: [] }
       },
     },
   ),

@@ -181,6 +181,15 @@ export interface Toast {
   message: string
 }
 
+export interface RideMessage {
+  id: string
+  rideId: string
+  senderId: string
+  senderName: string
+  text: string
+  at: number
+}
+
 /** What a rider submits when searching for / requesting a ride. */
 export interface RideSearch {
   fromId: string

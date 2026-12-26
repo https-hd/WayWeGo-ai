@@ -5,6 +5,7 @@ import { estimatedCo2Saved, estimatedEcoCredits, formatDate, formatTime, makeBoa
 import { Avatar, Badge, Button, Card, EmptyState, Field, Modal, PageHeader, RatingInput, RouteMap, StatusBadge, TextInput } from '../components/UI'
 import { Icon } from '../components/Icon'
 import { QRScanner } from '../components/QRCode'
+import { RideChat } from '../components/RideChat'
 
 export function DriverRidePage({ rideId }: { rideId: string }) {
   const user = useCurrentUser()
@@ -82,6 +83,8 @@ export function DriverRidePage({ rideId }: { rideId: string }) {
         )}
 
         {ride.status === 'completed' && <Card className="border-emerald-200 bg-emerald-50/50"><div className="flex items-center gap-2 text-emerald-800"><Icon name="check" /><h3 className="font-bold">Trip completed</h3></div><p className="mt-1 text-sm text-emerald-700">The ride is complete. Rate your riders below to help other drivers.</p><p className="mt-3 rounded-xl bg-white p-3 text-xs font-medium text-emerald-700">Your impact: +{(ride.co2Saved ?? estimatedCo2Saved(ride)).toFixed(2)} kg CO₂ · +{(ride.ecoCreditsAwarded ?? estimatedEcoCredits(ride)).toFixed(2)} eco credits</p></Card>}
+
+        <RideChat ride={ride} />
 
         <section>
           <div className="mb-3 flex items-center justify-between"><h2 className="text-base font-bold text-gray-900">Requests</h2><Badge tone={pending.length ? 'amber' : 'gray'}>{pending.length} pending</Badge></div>
