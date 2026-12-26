@@ -115,8 +115,16 @@ export const rideDistance = (ride: Ride): number => {
   return distanceKm(from, to)
 }
 
-/** A transparent estimate, not a claim about a real vehicle's emissions. */
-export const estimatedCo2Saved = (ride: Ride): number => rideDistance(ride) * 0.12
+export const CO2_KG_PER_KM = 0.12
+export const ECO_CREDIT_KG_RATE = 1
+
+/** Transparent demo estimates, not claims about a real vehicle's emissions. */
+export const estimatedCo2Saved = (ride: Ride): number =>
+  Math.round(rideDistance(ride) * CO2_KG_PER_KM * 100) / 100
+
+/** Demo rewards: one eco credit per estimated kilogram of CO₂ saved. */
+export const estimatedEcoCredits = (ride: Ride): number =>
+  Math.round(estimatedCo2Saved(ride) * ECO_CREDIT_KG_RATE * 100) / 100
 
 export const requestTotal = (ride: Ride, request: RideRequest): number =>
   Math.round(ride.pricePerSeat * request.seats * 100) / 100

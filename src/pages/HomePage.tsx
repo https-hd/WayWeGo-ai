@@ -85,7 +85,7 @@ export function HomePage() {
       <Card className="bg-gradient-to-r from-emerald-50 to-teal-50 p-4">
         <div className="flex items-start gap-3">
           <span className="rounded-xl bg-white p-2 text-emerald-600"><Icon name="leaf" /></span>
-          <div><h2 className="font-bold text-emerald-900">Small trips. Real impact.</h2><p className="mt-1 text-xs leading-relaxed text-emerald-700">You’ve shared {user.tripsTaken} rides and saved an estimated {user.co2Saved.toFixed(1)} kg of CO₂. Estimates are based on distance.</p></div>
+          <div><h2 className="font-bold text-emerald-900">Small trips. Real impact.</h2><p className="mt-1 text-xs leading-relaxed text-emerald-700">You’ve saved an estimated {user.co2Saved.toFixed(1)} kg of CO₂ and have {(user.ecoCredits || 0).toFixed(1)} eco credits. Estimates are based on distance.</p><button type="button" onClick={() => navigate('/impact')} className="mt-3 text-xs font-semibold text-emerald-700">View eco impact & rewards →</button></div>
         </div>
       </Card>
       <p className="text-center text-[11px] text-gray-400">Next trip: {upcoming[0] ? `${formatDate(upcoming[0].date)} at ${formatTime(upcoming[0].time)}` : 'not scheduled'}</p>

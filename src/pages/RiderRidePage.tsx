@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useAppStore, useCurrentUser } from '../store'
 import { navigate } from '../router'
-import { formatDate, formatTime, makeBoardingPayload, money, preferenceLabels, preferenceSummary, requestTotal } from '../utils'
+import { estimatedCo2Saved, estimatedEcoCredits, formatDate, formatTime, makeBoardingPayload, money, preferenceLabels, preferenceSummary, requestTotal } from '../utils'
 import { Avatar, Badge, Button, Card, EmptyState, Field, Modal, PageHeader, RatingInput, RouteMap, SelectInput, StatusBadge } from '../components/UI'
 import { Icon } from '../components/Icon'
 import { QRCodeImage } from '../components/QRCode'
@@ -17,6 +17,7 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
   const [rating, setRating] = useState(5)
   const [rateOpen, setRateOpen] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
+  const [useEcoCredits, setUseEcoCredits] = useState(false)
   if (!user) return null
   if (!ride) return <div><PageHeader title="Ride not found" onBack={() => navigate('/')} /><div className="p-4"><EmptyState title="This ride is unavailable" description="It may have been removed or the link is no longer valid." action={<Button onClick={() => navigate('/rider/search')}>Find another ride</Button>} /></div></div>
 
@@ -25,11 +26,16 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
   const selectedSeats = Math.min(Math.max(1, seats), Math.max(1, ride.seatsLeft))
   const payload = request ? makeBoardingPayload(ride.id, user.id, request.qrToken) : ''
   const total = request ? requestTotal(ride, request) : Math.round(ride.pricePerSeat * selectedSeats * 100) / 100
-  const walletShortfall = Math.max(0, Math.round((total - user.wallet.balance) * 100) / 100)
+  const appliedEcoCredits = request?.ecoCreditApplied || 0
+  const availableEcoCredits = user.ecoCredits || 0
+  const walletCharge = request ? Math.round(Math.max(0, total - appliedEcoCredits) * 100) / 100 : total
+  const ecoCreditDiscount = !request && useEcoCredits ? Math.round(Math.min(availableEcoCredits, total) * 100) / 100 : 0
+  const walletDue = Math.round(Math.max(0, total - ecoCreditDiscount) * 100) / 100
+  const walletShortfall = Math.max(0, Math.round((walletDue - user.wallet.balance) * 100) / 100)
   const preferences = preferenceLabels.filter((item) => item.key === 'noSmoking' ? ride.prefs.noSmoking : Boolean(ride.prefs[item.key]))
 
   const submitRequest = () => {
-    const result = sendRequest(ride.id, selectedSeats, user.riderPrefs)
+    const result = sendRequest(ride.id, selectedSeats, user.riderPrefs, useEcoCredits)
     if (result.ok) {
       setReviewOpen(false)
       setRateOpen(false)
@@ -70,9 +76,11 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
         {request ? (
           <Card className="border-brand-200 bg-brand-50/40">
             <div className="flex items-center justify-between"><div><p className="text-sm font-bold text-brand-900">{request.status === 'pending' ? 'Request Sent' : 'Your request'}</p><p className="mt-1 text-xs text-brand-600">{request.seats} seat{request.seats > 1 ? 's' : ''} · {money(total)}</p></div><StatusBadge status={request.status} /></div>
-            {request.status === 'pending' && <p className="mt-3 text-sm leading-relaxed text-gray-600">Your request was sent to {ride.driverName}. Waiting for approval; you’ll be charged only when the request is accepted.</p>}
-            {request.status === 'accepted' && <p className="mt-3 text-sm leading-relaxed text-gray-600">You’re confirmed! {money(total)} has been charged to your wallet. Show this QR code when the ride starts.</p>}
+            {appliedEcoCredits > 0 && <p className="mt-2 text-xs font-medium text-emerald-700">{appliedEcoCredits.toFixed(2)} eco credits applied to this ride.</p>}
+            {request.status === 'pending' && <p className="mt-3 text-sm leading-relaxed text-gray-600">Your request was sent to {ride.driverName}. Waiting for approval; payment and any eco credits will be applied when the request is accepted.</p>}
+            {request.status === 'accepted' && <p className="mt-3 text-sm leading-relaxed text-gray-600">You’re confirmed! {money(walletCharge)} has been charged to your wallet{appliedEcoCredits > 0 ? ` and ${appliedEcoCredits.toFixed(2)} eco credits were applied` : ''}. Show this QR code when the ride starts.</p>}
             {request.status === 'boarded' && <p className="mt-3 text-sm leading-relaxed text-emerald-700">You’re boarded. Enjoy the ride!</p>}
+            {ride.status === 'completed' && <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-xs font-medium text-emerald-700">Your impact: +{(ride.co2Saved ?? estimatedCo2Saved(ride)).toFixed(2)} kg CO₂ · +{(ride.ecoCreditsAwarded ?? estimatedEcoCredits(ride)).toFixed(2)} eco credits</p>}
             {(request.status === 'accepted' || request.status === 'boarded') && (
               <div className="mt-4 rounded-2xl bg-white p-4 text-center shadow-card">
                 <div className="mx-auto w-fit rounded-xl border border-gray-200 p-2"><QRCodeImage value={payload} size={170} /></div>
@@ -112,9 +120,14 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
             <div className="flex justify-between gap-4"><dt className="text-gray-500">Seats</dt><dd className="font-medium text-gray-900">{selectedSeats}</dd></div>
             <div className="flex justify-between gap-4 border-t border-gray-200 pt-3"><dt className="text-gray-500">Total</dt><dd className="font-bold text-brand-700">{money(total)}</dd></div>
           </dl>
+          <label className={`mt-3 flex items-start gap-3 rounded-xl border p-4 text-sm ${availableEcoCredits > 0 ? 'border-emerald-200 bg-emerald-50/50' : 'border-gray-200 bg-gray-50'}`}>
+            <input type="checkbox" checked={useEcoCredits} disabled={availableEcoCredits <= 0} onChange={(event) => setUseEcoCredits(event.target.checked)} className="mt-0.5 h-4 w-4 accent-emerald-600" />
+            <span><span className="block font-semibold text-gray-800">Use eco credits</span><span className="mt-1 block text-xs leading-relaxed text-gray-500">{availableEcoCredits > 0 ? `${availableEcoCredits.toFixed(2)} credits available · up to ${money(Math.min(availableEcoCredits, total))} off this ride` : 'Complete a carpool to earn eco credits.'}</span></span>
+          </label>
           <div className="mt-3 rounded-xl border border-gray-200 p-4 text-sm">
-            <div className="flex justify-between gap-4"><span className="text-gray-500">Wallet balance</span><span className="font-medium text-gray-900">{money(user.wallet.balance)}</span></div>
-            {walletShortfall > 0 ? <p className="mt-2 text-xs leading-relaxed text-amber-700">You need {money(walletShortfall)} more before the driver can accept. You can top up now or later.</p> : <p className="mt-2 text-xs text-emerald-700">Your wallet has enough balance for this ride.</p>}
+            <div className="flex justify-between gap-4"><span className="text-gray-500">Wallet payment</span><span className="font-medium text-gray-900">{money(walletDue)}</span></div>
+            {ecoCreditDiscount > 0 && <p className="mt-2 text-xs text-emerald-700">{ecoCreditDiscount.toFixed(2)} eco credits cover {money(ecoCreditDiscount)} of the ride price.</p>}
+            {walletShortfall > 0 ? <p className="mt-2 text-xs leading-relaxed text-amber-700">You need {money(walletShortfall)} more before the driver can accept. You can top up now or later.</p> : <p className="mt-2 text-xs text-emerald-700">{walletDue === 0 ? 'Eco credits cover the full ride price.' : 'Your wallet has enough balance for the remaining payment.'}</p>}
           </div>
           <p className="mt-3 text-xs leading-relaxed text-gray-500"><span className="font-semibold text-gray-700">Preferences shared:</span> {preferenceSummary(user.riderPrefs)}</p>
           <p className="mt-2 text-xs leading-relaxed text-gray-400">No payment is taken now. You’ll be charged only if the driver accepts.</p>

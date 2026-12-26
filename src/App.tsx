@@ -16,6 +16,7 @@ import { ProfilePage } from './pages/ProfilePage'
 import { PreferencesPage } from './pages/PreferencesPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { RegistrationSuccessPage } from './pages/RegistrationSuccessPage'
+import { ImpactPage } from './pages/ImpactPage'
 
 function NotFound() {
   return <div><PageHeader title="Page not found" onBack={() => navigate('/')} /><div className="p-4"><EmptyState icon="search" title="We couldn’t find that screen" description="Use the home button to return to your WayWeGo dashboard." action={<Button onClick={() => navigate('/')}>Go home</Button>} /></div></div>
@@ -33,6 +34,7 @@ export default function App() {
   else if (path === '/rider/matches') content = <MatchesPage query={query} />
   else if (path === '/requests') content = <RequestsPage />
   else if (path === '/wallet') content = <WalletPage />
+  else if (path === '/impact') content = <ImpactPage />
   else if (path === '/profile') content = <ProfilePage />
   else if (path === '/preferences') content = <PreferencesPage />
   else if (path === '/settings') content = <SettingsPage />

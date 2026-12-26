@@ -73,6 +73,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
               {[
                 { label: 'Account & profile', icon: 'user', to: '/profile' },
                 { label: 'Wallet & payments', icon: 'wallet', to: '/wallet' },
+                { label: 'Eco impact & rewards', icon: 'leaf', to: '/impact' },
                 { label: 'Ride preferences', icon: 'settings', to: '/preferences' },
                 { label: 'Settings', icon: 'settings', to: '/settings' },
               ].map((item) => (
