@@ -44,6 +44,12 @@ Driver document scanning is currently a demo flow: it supports camera/file uploa
 
 Eco rewards are demo-only: estimated CO₂ saved is route distance × `0.12` kg/km, rounded to two decimals. Each rider and driver participant earns `1` eco credit per estimated kg saved when a ride is completed. One credit offsets `AED 1` of a future ride payment; riders can opt in during booking review. Eco credits are separate from the payment wallet, and cancelling an accepted ride restores any credits used. Demo accounts include sample eco balances and activity.
 
+## GitHub Pages
+
+The repository includes `.github/workflows/deploy.yml`, which runs `npm ci` and `npm run build`, then publishes `dist/` through GitHub Actions. Vite uses relative asset paths so the app works at the repository-level URL `/WayWeGo-ai/` as well as local previews.
+
+After merging deployment changes to `main`, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** (rather than the legacy `/` source). The workflow can also be started manually with **Run workflow**.
+
 ## Checks
 
 ```bash
