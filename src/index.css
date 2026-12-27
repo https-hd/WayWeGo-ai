@@ -292,8 +292,13 @@ html[data-theme='dark'] [class~='border-gray-100'] {
   to { transform: translateY(0); }
 }
 
-@keyframes splash-route-dash {
-  to { stroke-dashoffset: -120; }
+@keyframes splash-route-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes splash-pin-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 @keyframes splash-logo-stage {
@@ -306,11 +311,6 @@ html[data-theme='dark'] [class~='border-gray-100'] {
 @keyframes splash-logo-header {
   from { opacity: 0; transform: scale(0.7) rotate(-8deg); }
   to { opacity: 1; transform: scale(1) rotate(0); }
-}
-
-@keyframes splash-pin-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
 }
 
 @keyframes app-card-in {
@@ -344,6 +344,24 @@ html[data-theme='dark'] [class~='border-gray-100'] {
   animation: splash-button-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms backwards;
 }
 
+.splash-route-base {
+  opacity: 0.65;
+}
+
+.splash-route-progress {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splash-route-draw 3600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-route-pin {
+  animation: splash-pin-pulse 1.8s ease-in-out infinite;
+}
+
+.splash-route-pin-late {
+  animation-delay: 300ms;
+}
+
 .splash-logo-stage {
   opacity: 0;
   animation: splash-logo-stage 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -352,18 +370,6 @@ html[data-theme='dark'] [class~='border-gray-100'] {
 .splash-logo-header {
   display: inline-flex;
   animation: splash-logo-header 700ms cubic-bezier(0.22, 1, 0.36, 1) 850ms backwards;
-}
-
-.splash-route path {
-  animation: splash-route-dash 5s linear infinite;
-}
-
-.splash-pin {
-  animation: splash-pin-pulse 1.8s ease-in-out infinite;
-}
-
-.splash-pin + .splash-pin {
-  animation-delay: 300ms;
 }
 
 .splash-progress-bar {
@@ -393,17 +399,20 @@ main.page-transition .rounded-3xl {
   .splash-copy,
   .splash-button,
   .splash-logo-header,
-  .splash-route path,
-  .splash-pin,
+  .splash-route-progress,
+  .splash-route-pin,
   .splash-progress-bar,
   main.page-transition > *,
   main.page-transition .rounded-3xl {
     animation: none;
   }
 
-  .splash-logo-stage,
-  .splash-car {
+  .splash-logo-stage {
     display: none;
+  }
+
+  .splash-route-progress {
+    stroke-dashoffset: 0;
   }
 
   .splash-progress-bar {

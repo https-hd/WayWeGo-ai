@@ -24,6 +24,12 @@ export const PLACES: Place[] = [
   { id: 'p-majaz', name: 'Al Majaz', emirate: 'Sharjah', ll: { lat: 25.347, lng: 55.386 } },
   { id: 'p-uas', name: 'American University of Sharjah', emirate: 'Sharjah', ll: { lat: 25.302, lng: 55.417 } },
   { id: 'p-sharjah-city', name: 'Sharjah University City', emirate: 'Sharjah', ll: { lat: 25.365, lng: 55.393 } },
+  { id: 'p-abu-dhabi', name: 'Abu Dhabi City Centre', emirate: 'Abu Dhabi', ll: { lat: 24.4667, lng: 54.3667 } },
+  { id: 'p-al-ain', name: 'Al Ain City Centre', emirate: 'Abu Dhabi', ll: { lat: 24.1302, lng: 55.8023 } },
+  { id: 'p-ajman', name: 'Ajman City Centre', emirate: 'Ajman', ll: { lat: 25.4052, lng: 55.5136 } },
+  { id: 'p-rak', name: 'Ras Al Khaimah City Centre', emirate: 'Ras Al Khaimah', ll: { lat: 25.7895, lng: 55.9432 } },
+  { id: 'p-uaq', name: 'Umm Al Quwain City Centre', emirate: 'Umm Al Quwain', ll: { lat: 25.5947, lng: 55.5549 } },
+  { id: 'p-fujairah', name: 'Fujairah City Centre', emirate: 'Fujairah', ll: { lat: 25.1288, lng: 56.3265 } },
 ]
 
 export const getPlace = (id: string): Place | undefined => PLACES.find((place) => place.id === id)

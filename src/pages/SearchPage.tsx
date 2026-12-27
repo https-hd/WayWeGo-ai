@@ -10,7 +10,12 @@ import { EmojiIcon } from '../components/EmojiIcon'
 export function SearchPage() {
   const user = useCurrentUser()
   const savePreferences = useAppStore((state) => state.savePreferences)
-  const [fromId, setFromId] = useState('p-al-qusais')
+  const [fromId, setFromId] = useState(() => {
+    if (user?.emirate && user.emirate !== 'Dubai' && user.emirate !== 'Sharjah') {
+      return PLACES.find((place) => place.emirate === user.emirate)?.id || 'p-al-qusais'
+    }
+    return 'p-al-qusais'
+  })
   const [toId, setToId] = useState('p-dic')
   const [date, setDate] = useState(addDays(todayISO(), 1))
   const [time, setTime] = useState('09:00')
@@ -38,7 +43,7 @@ export function SearchPage() {
   }
   return (
     <div>
-      <PageHeader title="Find a ride" subtitle="Dubai & Sharjah student carpooling" onBack={() => navigate('/')} />
+      <PageHeader title="Find a ride" subtitle="Carpooling across all seven UAE emirates" onBack={() => navigate('/')} />
       <form onSubmit={submit} className="space-y-5 px-4 py-5">
         <Card className="space-y-4">
           <div className="relative space-y-3">

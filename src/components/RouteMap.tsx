@@ -34,12 +34,20 @@ const majorRoads: LatLngTuple[][] = [
 const placeLabels: { name: string; at: LatLngTuple; city?: boolean }[] = [
   { name: 'Dubai', at: [25.20, 55.27], city: true },
   { name: 'Sharjah', at: [25.35, 55.40], city: true },
+  { name: 'Abu Dhabi', at: [24.4667, 54.3667], city: true },
+  { name: 'Al Ain', at: [24.1302, 55.8023], city: true },
+  { name: 'Ajman', at: [25.4052, 55.5136], city: true },
+  { name: 'Ras Al Khaimah', at: [25.7895, 55.9432], city: true },
+  { name: 'Umm Al Quwain', at: [25.5947, 55.5549], city: true },
+  { name: 'Fujairah', at: [25.1288, 56.3265], city: true },
   { name: 'Dubai Marina', at: [25.0805, 55.1403] },
   { name: 'Dubai Internet City', at: [25.096, 55.178] },
   { name: 'Al Nahda', at: [25.25, 55.31] },
   { name: 'Al Qusais', at: [25.333, 55.421] },
   { name: 'JLT', at: [25.0655, 55.154] },
 ]
+
+const overviewLabels = new Set(['Abu Dhabi', 'Dubai', 'Al Ain', 'Fujairah'])
 
 function project(lat: number, lng: number, zoom: number): [number, number] {
   const scale = TILE_SIZE * 2 ** zoom
@@ -80,22 +88,41 @@ function makeOfflineTile(coords: { x: number; y: number; z: number }, tileSize: 
     context.stroke()
   }
 
+  const worldTiles = 2 ** coords.z
+  const left = (coords.x / worldTiles) * 360 - 180
+  const right = ((coords.x + 1) / worldTiles) * 360 - 180
+  const latitudeAt = (y: number) => {
+    const n = Math.PI - (2 * Math.PI * y) / worldTiles
+    return (Math.atan(Math.sinh(n)) * 180) / Math.PI
+  }
+  const north = latitudeAt(coords.y)
+  const south = latitudeAt(coords.y + 1)
+
   context.fillStyle = '#edf3ed'
   context.fillRect(0, 0, tileSize, tileSize)
 
-  path(water)
-  context.closePath()
-  context.fillStyle = '#d8edf1'
-  context.fill()
-  line(water.slice(1, 8), '#b9dce5', 1.5)
-
-  // Minor streets are projected from latitude/longitude too, so they pan and
-  // zoom with the route instead of acting like a static background image.
-  for (let lng = 55.12; lng <= 55.48; lng += 0.04) {
-    line([[25.02, lng], [25.39, lng]], '#ffffff', 1.5)
+  // Keep the coastal detail local to the Dubai/Sharjah area; the wider UAE
+  // grid below remains useful for routes in the other emirates.
+  if (right >= 54.9 && left <= 55.6 && north >= 24.8 && south <= 25.7) {
+    path(water)
+    context.closePath()
+    context.fillStyle = '#d8edf1'
+    context.fill()
+    line(water.slice(1, 8), '#b9dce5', 1.5)
   }
-  for (let lat = 25.02; lat <= 25.39; lat += 0.04) {
-    line([[lat, 55.12], [lat, 55.48]], '#ffffff', 1.5)
+
+  // Project a UAE-wide grid into each tile. The step adapts to zoom so the
+  // offline preview stays useful without drawing hundreds of lines per tile.
+  const gridStep = coords.z >= 12 ? 0.04 : coords.z >= 9 ? 0.1 : coords.z >= 6 ? 0.25 : 0.5
+  const minLng = Math.max(51.5, Math.ceil(left / gridStep) * gridStep)
+  const maxLng = Math.min(56.5, right)
+  for (let lng = minLng; lng <= maxLng; lng += gridStep) {
+    line([[south, lng], [north, lng]], '#ffffff', 1.5)
+  }
+  const minLat = Math.max(22.5, Math.ceil(south / gridStep) * gridStep)
+  const maxLat = Math.min(26.2, north)
+  for (let lat = minLat; lat <= maxLat; lat += gridStep) {
+    line([[lat, left], [lat, right]], '#ffffff', 1.5)
   }
   majorRoads.forEach((road) => {
     line(road, '#cbd7ce', 6)
@@ -103,6 +130,8 @@ function makeOfflineTile(coords: { x: number; y: number; z: number }, tileSize: 
   })
 
   placeLabels.forEach(({ name, at, city }) => {
+    if (coords.z < 9 && city && !overviewLabels.has(name)) return
+    if (coords.z < 11 && !city) return
     const [x, y] = point(at)
     if (x < -80 || x > tileSize + 80 || y < -20 || y > tileSize + 20) return
     context.font = `${city ? '700 14px' : '600 10px'} system-ui, sans-serif`
