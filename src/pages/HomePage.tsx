@@ -37,13 +37,13 @@ export function HomePage() {
       </section>
 
       <section className="relative isolate min-h-[230px] overflow-hidden rounded-[30px] bg-brand-900 text-white shadow-float">
-        <img src="./images/waywego-home-bmw-friends-final.jpg" alt="Friends laughing and talking in a black BMW as the driver looks at the road" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: 'center 35%' }} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#4E1220]/45 via-[#4E1220]/10 to-transparent" />
+        <img src="./images/waywego-home-bmw-friends-final.jpg" alt="Friends laughing and talking in a black BMW as the driver looks at the road" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: 'center 35%', filter: 'brightness(0.9)' }} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] bg-gradient-to-t from-[#160F12]/90 via-[#160F12]/60 to-transparent" />
         <span className="absolute left-4 top-4 z-10 flex items-center gap-1.5 rounded-full border border-white/30 bg-[#4E1220]/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md"><Icon name="users" size={12} />Carpooling, together</span>
         <div className="relative z-10 flex min-h-[230px] flex-col justify-end p-3">
-          <div style={{ textShadow: '0 1px 8px rgba(0, 0, 0, 0.55)' }}>
+          <div style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.8), 0 2px 12px rgba(0, 0, 0, 0.45)' }}>
             <h2 className="text-lg font-semibold leading-tight tracking-[-0.02em]">Your seat is waiting.</h2>
-            <p className="mt-1 text-[11px] font-normal leading-relaxed text-white/80">Good company makes every journey better.</p>
+            <p className="mt-1 text-[11px] font-normal leading-relaxed text-white/95">Good company makes every journey better.</p>
           </div>
           <div className="mt-2.5 grid grid-cols-2 gap-2">
             <button type="button" onClick={() => navigate('/rider/search')} className="flex min-w-0 items-center gap-2 rounded-2xl bg-lime-300 p-2 text-left text-ink-900 shadow-sm transition hover:bg-lime-200">

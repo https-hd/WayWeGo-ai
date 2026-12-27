@@ -1,5 +1,5 @@
 /* WayWeGo app-shell service worker. External map tiles are never cached here. */
-const CACHE_NAME = 'waywego-shell-v13'
+const CACHE_NAME = 'waywego-shell-v14'
 const APP_SHELL = [
   './',
   './index.html',
