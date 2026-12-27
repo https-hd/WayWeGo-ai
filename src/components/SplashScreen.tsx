@@ -8,11 +8,11 @@ const SEGMENT_DURATION = 900
 const PIN_PAUSE = 1000
 const ROUTE_DURATION = SEGMENT_DURATION * 3 + PIN_PAUSE * 2
 const TOTAL_DURATION = ROUTE_DELAY + ROUTE_DURATION + 300
-const ROUTE_PATH = 'M180 10C150 20 145 45 120 65C95 85 80 105 55 125C35 145 25 165 10 180'
+const ROUTE_PATH = 'M170 15C135 15 155 50 125 65C95 80 130 100 100 110C70 120 100 145 70 150C40 155 65 175 45 180C25 185 35 200 10 195'
 const ROUTE_SEGMENTS = [
-  { d: 'M180 10C150 20 145 45 120 65', delay: ROUTE_DELAY },
-  { d: 'M120 65C95 85 80 105 55 125', delay: ROUTE_DELAY + SEGMENT_DURATION + PIN_PAUSE },
-  { d: 'M55 125C35 145 25 165 10 180', delay: ROUTE_DELAY + 2 * (SEGMENT_DURATION + PIN_PAUSE) },
+  { d: 'M170 15C135 15 155 50 125 65C95 80 130 100 100 110', delay: ROUTE_DELAY },
+  { d: 'M100 110C70 120 100 145 70 150', delay: ROUTE_DELAY + SEGMENT_DURATION + PIN_PAUSE },
+  { d: 'M70 150C40 155 65 175 45 180C25 185 35 200 10 195', delay: ROUTE_DELAY + 2 * (SEGMENT_DURATION + PIN_PAUSE) },
 ]
 const PICKUP_ARRIVAL = ROUTE_DELAY + SEGMENT_DURATION
 const DROPOFF_ARRIVAL = ROUTE_DELAY + 2 * SEGMENT_DURATION + PIN_PAUSE
@@ -47,7 +47,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#160f12]/55 via-[#160f12]/20 to-[#160f12]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4/5 bg-gradient-to-t from-[#160f12] via-[#160f12]/85 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#4e1220]/35 via-transparent to-[#160f12]/25" />
-        <svg className="splash-route pointer-events-none absolute right-4 top-[18%] h-64 w-64 text-white/35" viewBox="0 0 200 200" fill="none" role="img" aria-label="Route with pickup and drop-off stops">
+        <svg className="splash-route pointer-events-none absolute left-1/2 top-[14%] h-80 w-80 -translate-x-1/2 text-white/35" viewBox="0 0 200 200" fill="none" role="img" aria-label="Route with pickup and drop-off stops">
           <path className="splash-route-base" d={ROUTE_PATH} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           {ROUTE_SEGMENTS.map((segment, index) => (
             <path
@@ -63,18 +63,18 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
               style={segmentStyle(segment.delay)}
             />
           ))}
-          <circle className="splash-route-origin" cx="180" cy="10" r="3" fill="#F8F4F3" />
-          <g className="splash-route-stop splash-route-pickup" transform="translate(120 65)" style={stopStyle(PICKUP_ARRIVAL)}>
+          <circle className="splash-route-origin" cx="170" cy="15" r="3" fill="#F8F4F3" />
+          <g className="splash-route-stop splash-route-pickup" transform="translate(100 110)" style={stopStyle(PICKUP_ARRIVAL)}>
             <path d="M0 0C-2-4-8-8-8-14a8 8 0 1 1 16 0C8-8 2-4 0 0Z" fill="#F8F4F3" />
             <circle cx="0" cy="-14" r="3" fill="#4E1220" />
             <text x="14" y="-11" fill="#F8F4F3" fontSize="7" fontWeight="600" letterSpacing="0.4" paintOrder="stroke" stroke="#160f12" strokeWidth="2" strokeLinejoin="round">Pickup</text>
           </g>
-          <g className="splash-route-stop splash-route-dropoff" transform="translate(55 125)" style={stopStyle(DROPOFF_ARRIVAL)}>
+          <g className="splash-route-stop splash-route-dropoff" transform="translate(70 150)" style={stopStyle(DROPOFF_ARRIVAL)}>
             <path d="M0 0C-2-4-8-8-8-14a8 8 0 1 1 16 0C8-8 2-4 0 0Z" fill="#A7F3D0" />
             <circle cx="0" cy="-14" r="3" fill="#4E1220" />
             <text x="-14" y="-11" textAnchor="end" fill="#F8F4F3" fontSize="7" fontWeight="600" letterSpacing="0.4" paintOrder="stroke" stroke="#160f12" strokeWidth="2" strokeLinejoin="round">Drop-off</text>
           </g>
-          <circle className="splash-route-stop splash-route-final" cx="10" cy="180" r="4" fill="#A7F3D0" style={stopStyle(DESTINATION_ARRIVAL)} />
+          <circle className="splash-route-stop splash-route-final" cx="10" cy="195" r="4" fill="#A7F3D0" style={stopStyle(DESTINATION_ARRIVAL)} />
         </svg>
 
         <div className="splash-logo-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6" aria-hidden="true">
