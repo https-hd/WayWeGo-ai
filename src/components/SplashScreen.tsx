@@ -48,16 +48,16 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
 
           <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-end px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-8">
             <div className="splash-copy">
-              <div className="mb-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65" aria-label="Dubai to Sharjah">
-                <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-sm">Dubai</span>
+              <div className="mb-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65" aria-label="Across all seven UAE emirates">
+                <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-sm">UAE</span>
                 <span className="h-px w-8 bg-white/35" aria-hidden="true" />
                 <Icon name="users" size={14} className="text-white/75" />
                 <span className="h-px w-8 bg-white/35" aria-hidden="true" />
-                <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-sm">Sharjah</span>
+                <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-sm">7 emirates</span>
               </div>
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-300">Welcome to WayWeGo</p>
               <h1 className="text-[30px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[34px]">Better journeys.<br />Together.</h1>
-              <p className="mt-3 max-w-[310px] text-sm font-normal leading-relaxed text-white/75">Find a ride, share the road, and make every trip across Dubai &amp; Sharjah a little more connected.</p>
+              <p className="mt-3 max-w-[310px] text-sm font-normal leading-relaxed text-white/75">Find a ride, share the road, and make every trip across the UAE a little more connected.</p>
             </div>
             <button type="button" onClick={onComplete} className="splash-button mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#4e1220] shadow-lg transition hover:bg-brand-100">
               Let&apos;s go! <Icon name="forward" size={18} />

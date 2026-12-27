@@ -10,7 +10,13 @@ export function PostRidePage() {
   const user = useCurrentUser()
   const createRide = useAppStore((state) => state.createRide)
   const savePreferences = useAppStore((state) => state.savePreferences)
-  const [fromId, setFromId] = useState(user?.emirate === 'Sharjah' ? 'p-al-qusais' : 'p-al-nahda')
+  const [fromId, setFromId] = useState(() => {
+    if (user?.emirate === 'Sharjah') return 'p-al-qusais'
+    if (user?.emirate && user.emirate !== 'Dubai') {
+      return PLACES.find((place) => place.emirate === user.emirate)?.id || 'p-al-nahda'
+    }
+    return 'p-al-nahda'
+  })
   const [toId, setToId] = useState('p-dic')
   const [date, setDate] = useState(addDays(todayISO(), 1))
   const [time, setTime] = useState('18:00')

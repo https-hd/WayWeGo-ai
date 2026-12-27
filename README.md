@@ -1,6 +1,6 @@
 # WayWeGo
 
-Sustainable carpooling app for university students commuting between Dubai and Sharjah.
+Sustainable carpooling app for university students commuting across the UAE, with locations in all seven emirates.
 
 This branch starts a local-first, mobile-friendly React + TypeScript implementation focused on UX and functionality. The visual system is intentionally lightweight and can be refined in a later design phase.
 
@@ -28,6 +28,7 @@ The app opens with this account already loaded. You can log out and use **Explor
 
 ## Implemented flows
 
+- UAE-wide ride search with 15 pickup and destination locations across all seven emirates, including Abu Dhabi and Al Ain.
 - Guided account creation: role selection, account details, comfort preferences, review, and confirmation
 - Existing-account login with email/password; new accounts go straight home after **Registration Successful → OK**
 - Driver registration with driving-licence and car-registration-card scan/upload, editable car details (including Emirate), and manual-entry fallback

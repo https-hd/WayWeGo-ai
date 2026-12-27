@@ -35,7 +35,7 @@ export function AuthPage() {
           <div className="absolute inset-x-0 bottom-0 p-5">
             <LogoMark size={44} className="mb-3 rounded-xl shadow-card" />
             <h1 className="text-3xl font-bold tracking-tight">WayWeGo</h1>
-            <p className="mt-1 max-w-xs text-sm leading-relaxed text-brand-100">Sustainable carpooling for university students in Dubai &amp; Sharjah.</p>
+            <p className="mt-1 max-w-xs text-sm leading-relaxed text-brand-100">Sustainable carpooling for university students across the UAE.</p>
           </div>
         </div>
         <Card className="p-5 sm:p-6">
