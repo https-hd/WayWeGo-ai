@@ -18,14 +18,29 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#4e1220]/35 via-transparent to-[#160f12]/25" />
         <svg className="splash-route pointer-events-none absolute -right-12 top-[18%] h-64 w-64 text-white/20" viewBox="0 0 200 200" fill="none" aria-hidden="true">
           <path d="M180 10C100 30 140 90 60 100S40 170 10 180" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 8" />
-          <circle cx="120" cy="62" r="5" fill="currentColor" />
-          <circle cx="55" cy="105" r="3" fill="currentColor" />
+          <circle className="splash-pin" cx="120" cy="62" r="5" fill="currentColor" />
+          <circle className="splash-pin" cx="55" cy="105" r="3" fill="currentColor" />
+          <g className="splash-car" fill="#A7F3D0">
+            <animateMotion dur="3.6s" repeatCount="indefinite" rotate="auto" path="M180 10C100 30 140 90 60 100S40 170 10 180" />
+            <path d="M-12 2-8-6H8L13 2V10H-12Z" />
+            <path d="M-6-6-3-12H4L7-6Z" fill="#14532D" />
+            <circle cx="-7" cy="11" r="3" fill="#160F12" />
+            <circle cx="8" cy="11" r="3" fill="#160F12" />
+          </g>
         </svg>
+
+        <div className="splash-logo-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6" aria-hidden="true">
+          <div className="flex flex-col items-center text-center">
+            <LogoMark size={92} className="rounded-[26px] shadow-float" />
+            <span className="mt-4 text-2xl font-bold tracking-tight text-white">WayWeGo</span>
+            <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65">Better journeys. Together.</span>
+          </div>
+        </div>
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
             <div className="flex items-center gap-2.5">
-              <LogoMark size={40} className="rounded-xl shadow-card" />
+              <span className="splash-logo-header"><LogoMark size={40} className="rounded-xl shadow-card" /></span>
               <span className="text-lg font-bold tracking-tight text-white">WayWeGo</span>
             </div>
             <button type="button" onClick={onComplete} className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 bg-black/20 px-3 py-2 text-xs font-medium text-white/85 backdrop-blur-md transition hover:bg-white/15 hover:text-white">Skip</button>
