@@ -288,8 +288,13 @@ html[data-theme='dark'] [class~='border-gray-100'] {
 }
 
 @keyframes splash-button-in {
-  from { transform: translateY(8px); }
-  to { transform: translateY(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-route-base-in {
+  from { opacity: 0; }
+  to { opacity: 0.65; }
 }
 
 @keyframes splash-route-draw {
@@ -337,43 +342,51 @@ html[data-theme='dark'] [class~='border-gray-100'] {
 }
 
 .splash-copy {
-  animation: splash-copy-in 560ms cubic-bezier(0.22, 1, 0.36, 1) 900ms backwards;
+  animation: splash-copy-in 560ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--splash-route-delay, 2000ms) + 150ms) backwards;
 }
 
 .splash-button {
-  animation: splash-button-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms backwards;
+  animation: splash-button-in 480ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--splash-route-delay, 2000ms) + 300ms) backwards;
+}
+
+.splash-skip {
+  opacity: 0;
+  animation: splash-copy-in 400ms ease var(--splash-route-delay, 2000ms) forwards;
 }
 
 .splash-route-base {
   opacity: 0.65;
+  animation: splash-route-base-in 500ms ease var(--splash-route-delay, 2000ms) backwards;
 }
 
 .splash-route-progress {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: splash-route-draw 3600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splash-route-draw var(--splash-route-duration, 3000ms) cubic-bezier(0.22, 1, 0.36, 1) var(--splash-route-delay, 2000ms) forwards;
 }
 
 .splash-route-pin {
+  opacity: 0;
   animation: splash-pin-pulse 1.8s ease-in-out infinite;
+  animation-delay: var(--splash-route-delay, 2000ms);
 }
 
 .splash-route-pin-late {
-  animation-delay: 300ms;
+  animation-delay: calc(var(--splash-route-delay, 2000ms) + var(--splash-route-duration, 3000ms) - 300ms);
 }
 
 .splash-logo-stage {
   opacity: 0;
-  animation: splash-logo-stage 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splash-logo-stage var(--splash-logo-duration, 2000ms) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-logo-header {
-  display: inline-flex;
-  animation: splash-logo-header 700ms cubic-bezier(0.22, 1, 0.36, 1) 850ms backwards;
+  display: flex;
+  animation: splash-logo-header 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--splash-route-delay, 2000ms) backwards;
 }
 
 .splash-progress-bar {
-  animation: splash-progress 3600ms linear both;
+  animation: splash-progress var(--splash-route-duration, 3000ms) linear var(--splash-route-delay, 2000ms) both;
 }
 
 main.page-transition > * {
@@ -399,16 +412,24 @@ main.page-transition .rounded-3xl {
   .splash-copy,
   .splash-button,
   .splash-logo-header,
+  .splash-route-base,
   .splash-route-progress,
   .splash-route-pin,
+  .splash-skip,
   .splash-progress-bar,
   main.page-transition > *,
   main.page-transition .rounded-3xl {
     animation: none;
   }
 
-  .splash-logo-stage {
+  .splash-logo-stage,
+  .splash-person {
     display: none;
+  }
+
+  .splash-route-pin,
+  .splash-skip {
+    opacity: 1;
   }
 
   .splash-route-progress {
