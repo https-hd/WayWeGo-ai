@@ -36,7 +36,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
       <div className="relative mx-auto min-h-screen min-h-[100dvh] w-full max-w-none bg-[#F6F7F2] shadow-sm sm:max-w-md">
         <div className="flex items-center justify-between px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <button type="button" onClick={() => go('/')} className="flex items-center gap-2.5 text-left" aria-label="WayWeGo home">
-            <LogoMark size={40} className="rounded-xl shadow-card" />
+            <LogoMark size={44} />
             <span>
               <span className="block text-xl font-bold tracking-tight text-ink-900">WayWeGo</span>
               <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-600">Go together. Go greener.</span>
