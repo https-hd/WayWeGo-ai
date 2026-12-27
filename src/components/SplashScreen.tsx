@@ -2,19 +2,21 @@ import { useEffect, type CSSProperties } from 'react'
 import { Icon } from './Icon'
 import { LogoMark } from './LogoMark'
 
+const LOGO_DURATION = 2000
+const ROUTE_DELAY = LOGO_DURATION
 const SEGMENT_DURATION = 900
 const PIN_PAUSE = 1000
 const ROUTE_DURATION = SEGMENT_DURATION * 3 + PIN_PAUSE * 2
-const TOTAL_DURATION = ROUTE_DURATION + 300
+const TOTAL_DURATION = ROUTE_DELAY + ROUTE_DURATION + 300
 const ROUTE_PATH = 'M180 10C150 20 145 45 120 65C95 85 80 105 55 125C35 145 25 165 10 180'
 const ROUTE_SEGMENTS = [
-  { d: 'M180 10C150 20 145 45 120 65', delay: 0 },
-  { d: 'M120 65C95 85 80 105 55 125', delay: SEGMENT_DURATION + PIN_PAUSE },
-  { d: 'M55 125C35 145 25 165 10 180', delay: 2 * (SEGMENT_DURATION + PIN_PAUSE) },
+  { d: 'M180 10C150 20 145 45 120 65', delay: ROUTE_DELAY },
+  { d: 'M120 65C95 85 80 105 55 125', delay: ROUTE_DELAY + SEGMENT_DURATION + PIN_PAUSE },
+  { d: 'M55 125C35 145 25 165 10 180', delay: ROUTE_DELAY + 2 * (SEGMENT_DURATION + PIN_PAUSE) },
 ]
-const PICKUP_ARRIVAL = SEGMENT_DURATION
-const DROPOFF_ARRIVAL = 2 * SEGMENT_DURATION + PIN_PAUSE
-const DESTINATION_ARRIVAL = ROUTE_DURATION
+const PICKUP_ARRIVAL = ROUTE_DELAY + SEGMENT_DURATION
+const DROPOFF_ARRIVAL = ROUTE_DELAY + 2 * SEGMENT_DURATION + PIN_PAUSE
+const DESTINATION_ARRIVAL = ROUTE_DELAY + ROUTE_DURATION
 
 const segmentStyle = (delay: number) => ({
   '--splash-segment-delay': `${delay}ms`,
@@ -32,6 +34,8 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
   }, [onComplete])
 
   const splashStyle = {
+    '--splash-logo-duration': `${LOGO_DURATION}ms`,
+    '--splash-route-delay': `${ROUTE_DELAY}ms`,
     '--splash-route-duration': `${ROUTE_DURATION}ms`,
     '--splash-segment-duration': `${SEGMENT_DURATION}ms`,
   } as CSSProperties
@@ -72,6 +76,14 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
           </g>
           <circle className="splash-route-stop splash-route-final" cx="10" cy="180" r="4" fill="#A7F3D0" style={stopStyle(DESTINATION_ARRIVAL)} />
         </svg>
+
+        <div className="splash-logo-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6" aria-hidden="true">
+          <div className="flex flex-col items-center text-center">
+            <LogoMark size={92} className="rounded-[26px] shadow-float" />
+            <span className="mt-4 text-2xl font-bold tracking-tight text-white">WayWeGo</span>
+            <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65">Better journeys. Together.</span>
+          </div>
+        </div>
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
