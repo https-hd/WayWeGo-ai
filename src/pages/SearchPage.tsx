@@ -5,6 +5,7 @@ import { PLACES, VIBE_OPTIONS, addDays, isValidISODate, isValidTime, preferences
 import type { Preferences, RideVibe } from '../types'
 import { Button, Card, Field, PageHeader, SelectInput, TextInput, PreferenceToggles } from '../components/UI'
 import { Icon } from '../components/Icon'
+import { EmojiIcon } from '../components/EmojiIcon'
 
 export function SearchPage() {
   const user = useCurrentUser()
@@ -58,7 +59,7 @@ export function SearchPage() {
         <Card className="p-4">
           <div className="flex items-center justify-between gap-3">
             <div><p className="text-sm font-semibold text-ink-800">Vibe check</p><p className="mt-1 text-xs text-gray-500">Pick the energy for your next ride</p></div>
-            <span className="text-2xl" aria-hidden="true">✨</span>
+            <EmojiIcon value="✨" size={22} />
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {VIBE_OPTIONS.map((option) => (
@@ -69,7 +70,7 @@ export function SearchPage() {
                 onClick={() => setVibe(option.id)}
                 className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left transition ${vibe === option.id ? 'border-brand-600 bg-lime-100 text-brand-900 shadow-sm' : 'border-[#e3ebe3] bg-white text-gray-600 hover:border-brand-300'}`}
               >
-                <span className="text-xl" aria-hidden="true">{option.emoji}</span>
+                <EmojiIcon value={option.emoji} size={20} />
                 <span><span className="block text-xs font-semibold">{option.label}</span><span className="block text-[10px] text-gray-400">{option.tagline}</span></span>
               </button>
             ))}

@@ -1,8 +1,9 @@
-import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import { useEffect, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 import { useAppStore } from '../store'
 import type { Preferences, Toast } from '../types'
 import { cn, initials, preferenceLabels } from '../utils'
 import { Icon } from './Icon'
+import { EmojiIcon } from './EmojiIcon'
 
 export function Button({
   variant = 'primary',
@@ -29,7 +30,9 @@ export function Button({
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={cn('rounded-3xl border border-[#e3ebe3] bg-white p-4 shadow-card', className)}>{children}</div>
+  // A colored card must not inherit the default white background through CSS order.
+  const hasCustomBackground = /(?:^|\s)(?:bg-|from-|via-|to-)/.test(className)
+  return <div className={cn('rounded-3xl border border-[#e3ebe3] p-4 shadow-card', !hasCustomBackground && 'bg-white', className)}>{children}</div>
 }
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
@@ -97,11 +100,17 @@ export function StatusBadge({ status }: { status: string }) {
   return <Badge tone={tone}>{status.charAt(0).toUpperCase() + status.slice(1)}</Badge>
 }
 
-export function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' | 'lg' }) {
-  const sizes = { sm: 'h-8 w-8 text-xs', md: 'h-11 w-11 text-sm', lg: 'h-16 w-16 text-lg' }
+export function Avatar({ name, size = 'md', src, userId }: { name: string; size?: 'sm' | 'md' | 'lg' | 'xl'; src?: string | null; userId?: string }) {
+  const [failed, setFailed] = useState(false)
+  const storedSrc = useAppStore((state) => state.users.find((user) => user.id === userId)?.avatarUrl)
+  const imageSrc = src === undefined ? storedSrc ?? undefined : src ?? undefined
+  const sizes = { sm: 'h-8 w-8 text-xs', md: 'h-11 w-11 text-sm', lg: 'h-16 w-16 text-lg', xl: 'h-12 w-12 text-base' }
+  useEffect(() => setFailed(false), [imageSrc])
   return (
-    <div className={cn('flex shrink-0 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-800 ring-4 ring-white', sizes[size])} aria-label={name}>
-      {initials(name)}
+    <div className={cn('flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-100 font-bold text-brand-800 ring-4 ring-white', sizes[size])} aria-label={name} title={name}>
+      {imageSrc && !failed
+        ? <img src={imageSrc} alt="" aria-hidden="true" draggable={false} className="h-full w-full object-cover" onError={() => setFailed(true)} />
+        : initials(name)}
     </div>
   )
 }
@@ -109,7 +118,7 @@ export function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md'
 export function EmptyState({ icon = 'search', title, description, action }: { icon?: string; title: string; description: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center rounded-3xl border border-dashed border-[#dce7dc] bg-white/80 px-6 py-10 text-center">
-      <div className="mb-3 rounded-full bg-brand-100 p-3 text-brand-700"><Icon name={icon} size={26} /></div>
+      <div className={`mb-3 rounded-full p-3 ${icon === 'leaf' ? 'bg-emerald-100 text-emerald-700' : 'bg-brand-100 text-brand-700'}`}><Icon name={icon} size={26} /></div>
       <h2 className="font-semibold text-ink-900">{title}</h2>
       <p className="mt-1 max-w-xs text-sm leading-relaxed text-gray-500">{description}</p>
       {action && <div className="mt-4">{action}</div>}
@@ -180,7 +189,7 @@ export function PreferenceToggles({ prefs, onChange }: { prefs: Preferences; onC
                 selected ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-[#e3ebe3] bg-white text-gray-600 hover:border-gray-300',
               )}
             >
-              <span className="text-base" aria-hidden="true">{item.icon}</span>
+              <EmojiIcon value={item.icon} size={16} />
               <span>{item.label}</span>
               <span className={cn('ml-auto h-4 w-4 rounded-full border', selected ? 'border-brand-600 bg-brand-600' : 'border-gray-300')} />
             </button>

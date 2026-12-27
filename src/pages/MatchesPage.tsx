@@ -3,6 +3,7 @@ import { navigate } from '../router'
 import { VIBE_OPTIONS, formatDate, formatTime, getPlace, parseRideVibe, parseSeatCount, preferenceLabels, preferencesWith, vibeMatchScore } from '../utils'
 import { Button, EmptyState, PageHeader } from '../components/UI'
 import { RideCard } from '../components/RideCard'
+import { EmojiIcon } from '../components/EmojiIcon'
 
 export function MatchesPage({ query }: { query: URLSearchParams }) {
   const user = useCurrentUser()
@@ -39,7 +40,7 @@ export function MatchesPage({ query }: { query: URLSearchParams }) {
         <div className="rounded-3xl border border-brand-100 bg-brand-50 px-4 py-3.5 text-sm text-brand-800">
           <p className="font-semibold">{date ? formatDate(date) : 'Any date'}{time ? ` · ${formatTime(time)}` : ''}</p>
           <p className="mt-0.5 text-xs text-brand-600">{seats} seat{seats > 1 ? 's' : ''} · {matches.length} match{matches.length === 1 ? '' : 'es'}</p>
-          {requestedVibe !== 'any' && vibeOption && <p className="mt-1 text-xs font-semibold text-brand-700">{vibeOption.emoji} {vibeOption.label} energy · vibe matches first</p>}
+          {requestedVibe !== 'any' && vibeOption && <p className="mt-1 text-xs font-semibold text-brand-700"><EmojiIcon value={vibeOption.emoji} size={14} /> {vibeOption.label} energy · vibe matches first</p>}
         </div>
         {matches.length === 0 ? (
           <EmptyState icon="search" title="No exact matches yet" description="Try another date, route, or fewer seats. You can also check back as drivers post new rides." action={<Button onClick={() => navigate('/rider/search')}>Change search</Button>} />

@@ -15,6 +15,7 @@ import { DriverRidePage } from './pages/DriverRidePage'
 import { RequestsPage } from './pages/RequestsPage'
 import { WalletPage } from './pages/WalletPage'
 import { ProfilePage } from './pages/ProfilePage'
+import { UserProfilePage } from './pages/UserProfilePage'
 import { PreferencesPage } from './pages/PreferencesPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { RegistrationSuccessPage } from './pages/RegistrationSuccessPage'
@@ -24,9 +25,38 @@ function NotFound() {
   return <div><PageHeader title="Page not found" onBack={() => navigate('/')} /><div className="p-4"><EmptyState icon="search" title="We couldn’t find that screen" description="Use the home button to return to your WayWeGo dashboard." action={<Button onClick={() => navigate('/')}>Go home</Button>} /></div></div>
 }
 
+const SPLASH_SEEN_KEY = 'waywego-splash-seen'
+
+function isReload() {
+  if (typeof window === 'undefined') return false
+  const navigation = window.performance?.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
+  return navigation?.type === 'reload'
+}
+
+function shouldShowSplash() {
+  if (typeof window === 'undefined') return false
+  // A tab session is a fresh launch; a reload in that same tab is not.
+  // Mark it immediately so reloading during the animation does not replay it.
+  let seen = isReload()
+  try {
+    seen = seen || window.sessionStorage.getItem(SPLASH_SEEN_KEY) === 'true'
+    window.sessionStorage.setItem(SPLASH_SEEN_KEY, 'true')
+  } catch {
+    // Storage can be blocked; reload detection still protects ordinary reloads.
+  }
+  return !seen
+}
+
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true)
-  const finishSplash = useCallback(() => setShowSplash(false), [])
+  const [showSplash, setShowSplash] = useState(shouldShowSplash)
+  const finishSplash = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(SPLASH_SEEN_KEY, 'true')
+    } catch {
+      // The splash can still be completed when storage is unavailable.
+    }
+    setShowSplash(false)
+  }, [])
   const { path, query } = useRoute()
   const user = useCurrentUser()
   if (showSplash) return <SplashScreen onComplete={finishSplash} />
@@ -46,9 +76,11 @@ export default function App() {
   else if (path === '/driver/rides') content = <DriverRidesPage />
   else if (path === '/driver/post') content = <PostRidePage />
   else {
+    const userProfile = path.match(/^\/user\/([^/]+)$/)
     const riderRide = path.match(/^\/rider\/ride\/([^/]+)$/)
     const driverRide = path.match(/^\/driver\/ride\/([^/]+)$/)
-    if (riderRide) content = <RiderRidePage rideId={decodeURIComponent(riderRide[1])} query={query} />
+    if (userProfile) content = <UserProfilePage userId={decodeURIComponent(userProfile[1])} />
+    else if (riderRide) content = <RiderRidePage rideId={decodeURIComponent(riderRide[1])} query={query} />
     else if (driverRide) content = <DriverRidePage rideId={decodeURIComponent(driverRide[1])} />
   }
 

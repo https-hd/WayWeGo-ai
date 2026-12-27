@@ -12,6 +12,7 @@ import type {
 } from '../types'
 import { Badge, Button, Card, Field, PageHeader, SelectInput, TextInput } from '../components/UI'
 import { Icon } from '../components/Icon'
+import { EmojiIcon } from '../components/EmojiIcon'
 import { isValidCarYear, isValidEmail, preferencesWith } from '../utils'
 
 const emirates: Emirate[] = ['Dubai', 'Sharjah', 'Abu Dhabi', 'Ajman', 'Ras Al Khaimah', 'Umm Al Quwain', 'Fujairah']
@@ -336,7 +337,7 @@ export function RegistrationFlow({ onCancel }: { onCancel: () => void }) {
                       onClick={() => setPrefs((current) => ({ ...current, [item.key]: !selected }))}
                       className="flex w-full items-center gap-3 rounded-xl border border-[#e3ebe3] px-3 py-3 text-left hover:border-brand-300"
                     >
-                      <span className="text-lg" aria-hidden="true">{item.icon}</span><span className="flex-1 text-sm font-medium text-gray-700">{item.label}</span>
+                      <EmojiIcon value={item.icon} size={18} /><span className="flex-1 text-sm font-medium text-gray-700">{item.label}</span>
                       <span className={`relative h-6 w-11 rounded-full transition ${selected ? 'bg-brand-600' : 'bg-gray-200'}`}><span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all ${selected ? 'left-[22px]' : 'left-0.5'}`} /></span>
                     </button>
                   )

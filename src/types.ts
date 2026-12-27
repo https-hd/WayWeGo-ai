@@ -120,6 +120,8 @@ export interface User {
   password: string
   university: string
   emirate: Emirate
+  /** Optional local profile photo; null means the user removed it. */
+  avatarUrl?: string | null
   roles: Role[]
   riderPrefs: Preferences
   driver?: DriverProfile

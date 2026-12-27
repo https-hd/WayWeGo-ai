@@ -6,6 +6,7 @@ import { Avatar, Badge, Button, Card, EmptyState, Field, Modal, PageHeader, Rati
 import { Icon } from '../components/Icon'
 import { QRCodeImage } from '../components/QRCode'
 import { RideChat } from '../components/RideChat'
+import { EmojiIcon } from '../components/EmojiIcon'
 
 export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSearchParams }) {
   const user = useCurrentUser()
@@ -64,13 +65,14 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center gap-3"><Avatar name={ride.driverName} /><div className="flex-1"><p className="font-semibold text-ink-900">{ride.driverName}</p><p className="text-xs text-gray-500">{ride.car.make} {ride.car.model} · {ride.car.color}</p></div><Badge tone="green">Verified</Badge></div>
+          <div className="flex items-center gap-3"><Avatar name={ride.driverName} userId={ride.driverId} /><div className="flex-1"><p className="font-semibold text-ink-900">{ride.driverName}</p><p className="text-xs text-gray-500">{ride.car.make} {ride.car.model} · {ride.car.color}</p></div><Badge tone="green">Verified</Badge></div>
           <div className="mt-3 rounded-xl bg-gray-50 p-3 text-xs leading-relaxed text-gray-600"><span className="font-semibold text-gray-700">Car:</span> {ride.car.plate} · {ride.car.emirate}<br /><span className="font-semibold text-gray-700">Seats:</span> {ride.car.seats} total</div>
+          <Button variant="ghost" className="mt-2 min-h-9 px-2 py-1 text-xs" aria-label={`View ${ride.driverName}'s profile`} onClick={() => navigate(`/user/${ride.driverId}`)}><Icon name="user" size={14} />View driver profile</Button>
         </Card>
 
         <Card>
           <h3 className="text-sm font-bold text-ink-900">Ride preferences</h3>
-          <div className="mt-3 flex flex-wrap gap-2">{preferences.length ? preferences.map((item) => <span key={item.key} className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-xs font-medium text-brand-700">{item.icon} {item.label}</span>) : <span className="text-sm text-gray-500">No special preferences</span>}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{preferences.length ? preferences.map((item) => <span key={item.key} className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-xs font-medium text-brand-700"><EmojiIcon value={item.icon} size={13} /> {item.label}</span>) : <span className="text-sm text-gray-500">No special preferences</span>}</div>
           <p className="mt-3 text-xs text-gray-400">{preferenceSummary(ride.prefs)}</p>
         </Card>
 
