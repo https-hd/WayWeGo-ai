@@ -2,10 +2,27 @@ import { useEffect, type CSSProperties } from 'react'
 import { Icon } from './Icon'
 import { LogoMark } from './LogoMark'
 
-const LOGO_DURATION = 2000
-const ROUTE_DURATION = 3000
-const TOTAL_DURATION = LOGO_DURATION + ROUTE_DURATION + 200
-const ROUTE_PATH = 'M180 10C100 30 140 90 60 100S40 170 10 180'
+const SEGMENT_DURATION = 900
+const PIN_PAUSE = 1000
+const ROUTE_DURATION = SEGMENT_DURATION * 3 + PIN_PAUSE * 2
+const TOTAL_DURATION = ROUTE_DURATION + 300
+const ROUTE_PATH = 'M180 10C150 20 145 45 120 65C95 85 80 105 55 125C35 145 25 165 10 180'
+const ROUTE_SEGMENTS = [
+  { d: 'M180 10C150 20 145 45 120 65', delay: 0 },
+  { d: 'M120 65C95 85 80 105 55 125', delay: SEGMENT_DURATION + PIN_PAUSE },
+  { d: 'M55 125C35 145 25 165 10 180', delay: 2 * (SEGMENT_DURATION + PIN_PAUSE) },
+]
+const PICKUP_ARRIVAL = SEGMENT_DURATION
+const DROPOFF_ARRIVAL = 2 * SEGMENT_DURATION + PIN_PAUSE
+const DESTINATION_ARRIVAL = ROUTE_DURATION
+
+const segmentStyle = (delay: number) => ({
+  '--splash-segment-delay': `${delay}ms`,
+}) as CSSProperties
+
+const stopStyle = (delay: number) => ({
+  '--splash-stop-delay': `${delay}ms`,
+}) as CSSProperties
 
 export function SplashScreen({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
@@ -15,12 +32,9 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
   }, [onComplete])
 
   const splashStyle = {
-    '--splash-logo-duration': `${LOGO_DURATION}ms`,
     '--splash-route-duration': `${ROUTE_DURATION}ms`,
-    '--splash-route-delay': `${LOGO_DURATION}ms`,
+    '--splash-segment-duration': `${SEGMENT_DURATION}ms`,
   } as CSSProperties
-  const logoSeconds = LOGO_DURATION / 1000
-  const routeSeconds = ROUTE_DURATION / 1000
 
   return (
     <div className="splash-screen fixed inset-0 z-[100] overflow-y-auto bg-[#160f12]" style={splashStyle} role="dialog" aria-modal="true" aria-label="WayWeGo welcome">
@@ -29,27 +43,35 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#160f12]/55 via-[#160f12]/20 to-[#160f12]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4/5 bg-gradient-to-t from-[#160f12] via-[#160f12]/85 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#4e1220]/35 via-transparent to-[#160f12]/25" />
-        <svg className="splash-route pointer-events-none absolute right-4 top-[18%] h-64 w-64 text-white/35" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <svg className="splash-route pointer-events-none absolute right-4 top-[18%] h-64 w-64 text-white/35" viewBox="0 0 200 200" fill="none" role="img" aria-label="Route with pickup and drop-off stops">
           <path className="splash-route-base" d={ROUTE_PATH} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <path className="splash-route-progress" d={ROUTE_PATH} pathLength="1" stroke="#A7F3D0" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1" strokeDashoffset="1" />
-          <circle className="splash-route-pin" cx="180" cy="10" r="4" fill="#F8F4F3" />
-          <circle className="splash-route-pin splash-route-pin-late" cx="10" cy="180" r="4" fill="#A7F3D0" />
-          <g className="splash-person" opacity="0">
-            <animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;0.08;0.12;0.88;1" dur={`${routeSeconds}s`} begin={`${logoSeconds}s`} fill="freeze" />
-            <animateMotion dur={`${routeSeconds}s`} begin={`${logoSeconds}s`} path={ROUTE_PATH} keyPoints="0;0;1;1" keyTimes="0;0.12;0.88;1" calcMode="linear" fill="freeze" />
-            <circle cx="0" cy="-7" r="2.5" fill="#F8F4F3" />
-            <path d="M-3-3H3L4 5H-4Z" fill="#A7F3D0" />
-            <path d="M-3 0L-6 4M3 0L6 4M-2 5L-3 10M2 5L3 10" stroke="#F8F4F3" strokeWidth="1.5" strokeLinecap="round" />
+          {ROUTE_SEGMENTS.map((segment, index) => (
+            <path
+              key={index}
+              className="splash-route-progress splash-route-segment"
+              d={segment.d}
+              pathLength="1"
+              stroke="#A7F3D0"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray="1"
+              strokeDashoffset="1"
+              style={segmentStyle(segment.delay)}
+            />
+          ))}
+          <circle className="splash-route-origin" cx="180" cy="10" r="3" fill="#F8F4F3" />
+          <g className="splash-route-stop splash-route-pickup" transform="translate(120 65)" style={stopStyle(PICKUP_ARRIVAL)}>
+            <path d="M0 0C-2-4-8-8-8-14a8 8 0 1 1 16 0C8-8 2-4 0 0Z" fill="#F8F4F3" />
+            <circle cx="0" cy="-14" r="3" fill="#4E1220" />
+            <text x="14" y="-11" fill="#F8F4F3" fontSize="7" fontWeight="600" letterSpacing="0.4" paintOrder="stroke" stroke="#160f12" strokeWidth="2" strokeLinejoin="round">Pickup</text>
           </g>
+          <g className="splash-route-stop splash-route-dropoff" transform="translate(55 125)" style={stopStyle(DROPOFF_ARRIVAL)}>
+            <path d="M0 0C-2-4-8-8-8-14a8 8 0 1 1 16 0C8-8 2-4 0 0Z" fill="#A7F3D0" />
+            <circle cx="0" cy="-14" r="3" fill="#4E1220" />
+            <text x="-14" y="-11" textAnchor="end" fill="#F8F4F3" fontSize="7" fontWeight="600" letterSpacing="0.4" paintOrder="stroke" stroke="#160f12" strokeWidth="2" strokeLinejoin="round">Drop-off</text>
+          </g>
+          <circle className="splash-route-stop splash-route-final" cx="10" cy="180" r="4" fill="#A7F3D0" style={stopStyle(DESTINATION_ARRIVAL)} />
         </svg>
-
-        <div className="splash-logo-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6" aria-hidden="true">
-          <div className="flex flex-col items-center text-center">
-            <LogoMark size={92} className="rounded-[26px] shadow-float" />
-            <span className="mt-4 text-2xl font-bold tracking-tight text-white">WayWeGo</span>
-            <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65">Better journeys. Together.</span>
-          </div>
-        </div>
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
