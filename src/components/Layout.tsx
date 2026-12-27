@@ -3,6 +3,7 @@ import { useCurrentUser, useAppStore } from '../store'
 import { navigate } from '../router'
 import { cn } from '../utils'
 import { Icon } from './Icon'
+import { InstallAppButton } from './InstallAppButton'
 
 const navItems = [
   { label: 'Home', icon: 'home', to: '/' },
@@ -28,26 +29,26 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
   }
 
   return (
-    <div className="min-h-screen bg-[#eef2f7]">
-      <div className="relative mx-auto min-h-screen w-full max-w-md bg-white shadow-sm">
-        <div className="flex items-center justify-between px-4 py-3">
-          <button type="button" onClick={() => go('/')} className="flex items-center gap-2 text-left" aria-label="WayWeGo home">
-            <span className="rounded-xl bg-brand-600 p-2 text-white"><Icon name="leaf" size={19} /></span>
+    <div className="min-h-screen bg-[#e9efe8]">
+      <div className="relative mx-auto min-h-screen w-full max-w-md bg-[#F6F7F2] shadow-sm">
+        <div className="flex items-center justify-between px-4 py-4">
+          <button type="button" onClick={() => go('/')} className="flex items-center gap-2.5 text-left" aria-label="WayWeGo home">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-900 text-lime-300 shadow-card"><Icon name="leaf" size={20} /></span>
             <span>
-              <span className="block text-lg font-extrabold tracking-tight text-brand-800">WayWeGo</span>
-              <span className="block text-[10px] font-medium uppercase tracking-widest text-teal-600">Go together, go greener</span>
+              <span className="block text-xl font-bold tracking-tight text-ink-900">WayWeGo</span>
+              <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-teal-600">Go together. Go greener.</span>
             </span>
           </button>
-          <button type="button" onClick={() => setMenuOpen(true)} className="rounded-full p-2 text-gray-600 hover:bg-gray-100" aria-label="Open menu"><Icon name="menu" /></button>
+          <button type="button" onClick={() => setMenuOpen(true)} className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e3ebe3] bg-white text-ink-700 shadow-card transition hover:bg-brand-50" aria-label="Open menu"><Icon name="menu" /></button>
         </div>
-        <main className="pb-24">{children}</main>
-        <nav className="fixed bottom-0 left-1/2 z-30 flex w-full max-w-md -translate-x-1/2 items-start justify-around border-t border-gray-200 bg-white/95 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur" aria-label="Main navigation">
+        <main className="pb-28">{children}</main>
+        <nav className="fixed bottom-4 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center justify-around rounded-[26px] border border-white/70 bg-white/90 p-2 shadow-float backdrop-blur-xl" aria-label="Main navigation">
           {navItems.map((item) => (
             <button
               type="button"
               key={item.to}
               onClick={() => go(item.to)}
-              className={cn('flex min-w-14 flex-col items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-medium', isActive(item.to) ? 'text-brand-700' : 'text-gray-400 hover:text-gray-600')}
+              className={cn('flex min-w-16 flex-1 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[10px] font-semibold transition', isActive(item.to) ? 'bg-brand-900 text-white shadow-sm' : 'text-gray-400 hover:bg-brand-50 hover:text-brand-800')}
               aria-current={isActive(item.to) ? 'page' : undefined}
             >
               <Icon name={item.icon} size={21} />
@@ -58,16 +59,17 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
       </div>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-gray-950/40" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="fixed inset-0 z-40 bg-ink-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" className="absolute inset-0" onClick={() => setMenuOpen(false)} aria-label="Close menu" />
-          <aside className="absolute bottom-0 right-0 top-0 w-full max-w-xs overflow-y-auto bg-white p-5 shadow-float">
+          <aside className="absolute bottom-0 right-0 top-0 w-full max-w-xs overflow-y-auto rounded-l-[28px] bg-[#F6F7F2] p-5 shadow-float">
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 font-bold text-brand-700">{user.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</div>
-                <div><p className="font-semibold text-gray-900">{user.name}</p><p className="text-xs text-gray-500">{user.email}</p></div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-200 font-bold text-brand-900">{user.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</div>
+                <div><p className="font-bold text-ink-900">{user.name}</p><p className="text-xs text-gray-500">{user.email}</p></div>
               </div>
-              <button type="button" onClick={() => setMenuOpen(false)} className="rounded-full p-2 text-gray-500 hover:bg-gray-100" aria-label="Close menu"><Icon name="close" /></button>
+              <button type="button" onClick={() => setMenuOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-gray-500 shadow-card" aria-label="Close menu"><Icon name="close" /></button>
             </div>
+            <div className="mb-5"><InstallAppButton /></div>
             <div className="space-y-1">
               {[
                 { label: 'Requests', icon: 'users', to: '/requests' },
@@ -77,13 +79,13 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
                 { label: 'Ride preferences', icon: 'settings', to: '/preferences' },
                 { label: 'Settings', icon: 'settings', to: '/settings' },
               ].map((item) => (
-                <button type="button" key={item.to} onClick={() => go(item.to)} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-700">
+                <button type="button" key={item.to} onClick={() => go(item.to)} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-medium text-ink-700 transition hover:bg-brand-50 hover:text-brand-800">
                   <Icon name={item.icon} />{item.label}<Icon name="forward" size={16} className="ml-auto text-gray-400" />
                 </button>
               ))}
             </div>
-            <div className="my-5 border-t border-gray-100" />
-            <button type="button" onClick={() => { logout(); go('/auth') }} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50">
+            <div className="my-5 border-t border-[#e3ebe3]" />
+            <button type="button" onClick={() => { logout(); go('/auth') }} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50">
               <Icon name="logout" />Log out
             </button>
             <p className="mt-8 text-center text-xs leading-relaxed text-gray-400">WayWeGo demo<br />Local data · no real payments</p>
