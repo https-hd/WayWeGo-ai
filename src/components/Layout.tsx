@@ -4,6 +4,7 @@ import { navigate } from '../router'
 import { cn } from '../utils'
 import { Icon } from './Icon'
 import { InstallAppButton } from './InstallAppButton'
+import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [
   { label: 'Home', icon: 'home', to: '/' },
@@ -29,11 +30,11 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
   }
 
   return (
-    <div className="min-h-screen bg-[#e9efe8]">
-      <div className="relative mx-auto min-h-screen w-full max-w-md bg-[#F6F7F2] shadow-sm">
-        <div className="flex items-center justify-between px-4 py-4">
+    <div className="min-h-screen min-h-[100dvh] bg-[#e9efe8]">
+      <div className="relative mx-auto min-h-screen min-h-[100dvh] w-full max-w-none bg-[#F6F7F2] shadow-sm sm:max-w-md">
+        <div className="flex items-center justify-between px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <button type="button" onClick={() => go('/')} className="flex items-center gap-2.5 text-left" aria-label="WayWeGo home">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-900 text-lime-300 shadow-card"><Icon name="leaf" size={20} /></span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-card"><Icon name="leaf" size={20} /></span>
             <span>
               <span className="block text-xl font-bold tracking-tight text-ink-900">WayWeGo</span>
               <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-teal-600">Go together. Go greener.</span>
@@ -41,8 +42,8 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
           </button>
           <button type="button" onClick={() => setMenuOpen(true)} className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e3ebe3] bg-white text-ink-700 shadow-card transition hover:bg-brand-50" aria-label="Open menu"><Icon name="menu" /></button>
         </div>
-        <main className="pb-28">{children}</main>
-        <nav className="fixed bottom-4 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center justify-around rounded-[26px] border border-white/70 bg-white/90 p-2 shadow-float backdrop-blur-xl" aria-label="Main navigation">
+        <main className="page-transition pb-[calc(7rem+env(safe-area-inset-bottom))]">{children}</main>
+        <nav className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center justify-around rounded-[26px] border border-white/70 bg-white/90 p-2 shadow-float backdrop-blur-xl" aria-label="Main navigation">
           {navItems.map((item) => (
             <button
               type="button"
@@ -70,6 +71,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
               <button type="button" onClick={() => setMenuOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-gray-500 shadow-card" aria-label="Close menu"><Icon name="close" /></button>
             </div>
             <div className="mb-5"><InstallAppButton /></div>
+            <ThemeToggle className="mb-5" />
             <div className="space-y-1">
               {[
                 { label: 'Requests', icon: 'users', to: '/requests' },

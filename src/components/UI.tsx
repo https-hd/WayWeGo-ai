@@ -3,6 +3,7 @@ import { useAppStore } from '../store'
 import type { Preferences, Toast } from '../types'
 import { cn, initials, preferenceLabels } from '../utils'
 import { Icon } from './Icon'
+import { EmojiIcon } from './EmojiIcon'
 
 export function Button({
   variant = 'primary',
@@ -29,7 +30,9 @@ export function Button({
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={cn('rounded-3xl border border-[#e3ebe3] bg-white p-4 shadow-card', className)}>{children}</div>
+  // A colored card must not inherit the default white background through CSS order.
+  const hasCustomBackground = /(?:^|\s)(?:bg-|from-|via-|to-)/.test(className)
+  return <div className={cn('rounded-3xl border border-[#e3ebe3] p-4 shadow-card', !hasCustomBackground && 'bg-white', className)}>{children}</div>
 }
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
@@ -180,7 +183,7 @@ export function PreferenceToggles({ prefs, onChange }: { prefs: Preferences; onC
                 selected ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-[#e3ebe3] bg-white text-gray-600 hover:border-gray-300',
               )}
             >
-              <span className="text-base" aria-hidden="true">{item.icon}</span>
+              <EmojiIcon value={item.icon} size={16} />
               <span>{item.label}</span>
               <span className={cn('ml-auto h-4 w-4 rounded-full border', selected ? 'border-brand-600 bg-brand-600' : 'border-gray-300')} />
             </button>

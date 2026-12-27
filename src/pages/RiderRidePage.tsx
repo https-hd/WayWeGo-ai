@@ -6,6 +6,7 @@ import { Avatar, Badge, Button, Card, EmptyState, Field, Modal, PageHeader, Rati
 import { Icon } from '../components/Icon'
 import { QRCodeImage } from '../components/QRCode'
 import { RideChat } from '../components/RideChat'
+import { EmojiIcon } from '../components/EmojiIcon'
 
 export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSearchParams }) {
   const user = useCurrentUser()
@@ -70,7 +71,7 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
 
         <Card>
           <h3 className="text-sm font-bold text-ink-900">Ride preferences</h3>
-          <div className="mt-3 flex flex-wrap gap-2">{preferences.length ? preferences.map((item) => <span key={item.key} className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-xs font-medium text-brand-700">{item.icon} {item.label}</span>) : <span className="text-sm text-gray-500">No special preferences</span>}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{preferences.length ? preferences.map((item) => <span key={item.key} className="rounded-lg bg-brand-50 px-2.5 py-1.5 text-xs font-medium text-brand-700"><EmojiIcon value={item.icon} size={13} /> {item.label}</span>) : <span className="text-sm text-gray-500">No special preferences</span>}</div>
           <p className="mt-3 text-xs text-gray-400">{preferenceSummary(ride.prefs)}</p>
         </Card>
 

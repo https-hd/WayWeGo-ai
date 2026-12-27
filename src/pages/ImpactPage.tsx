@@ -3,6 +3,7 @@ import { navigate } from '../router'
 import { CO2_KG_PER_KM, ECO_CREDIT_KG_RATE, estimatedCo2Saved, estimatedEcoCredits, formatDate, formatTime, getEcoBadges, getEcoRank } from '../utils'
 import { Button, Card, EmptyState, PageHeader } from '../components/UI'
 import { Icon } from '../components/Icon'
+import { EmojiIcon } from '../components/EmojiIcon'
 
 const ecoLabels = { earn: 'Earned', redeem: 'Used for a ride', restore: 'Restored' } as const
 
@@ -34,15 +35,15 @@ export function ImpactPage() {
 
         <Card className="overflow-hidden border-lime-200 bg-gradient-to-br from-lime-50 to-brand-50">
           <div className="flex items-center justify-between gap-3">
-            <div><p className="text-xs font-bold uppercase tracking-wide text-brand-600">Eco XP quest</p><h2 className="mt-1 text-lg font-extrabold text-ink-900">{ecoRank.emoji} {ecoRank.title}</h2><p className="mt-1 text-xs font-medium text-brand-700">Level {ecoRank.level} · {ecoRank.xp} Eco XP</p></div>
-            <span className="rounded-2xl bg-white p-2 text-3xl shadow-card" aria-hidden="true">{ecoRank.emoji}</span>
+            <div><p className="text-xs font-bold uppercase tracking-wide text-brand-600">Eco XP quest</p><h2 className="mt-1 text-lg font-extrabold text-ink-900"><EmojiIcon value={ecoRank.emoji} size={20} /> {ecoRank.title}</h2><p className="mt-1 text-xs font-medium text-brand-700">Level {ecoRank.level} · {ecoRank.xp} Eco XP</p></div>
+            <span className="rounded-2xl bg-white p-2 text-brand-700 shadow-card"><EmojiIcon value={ecoRank.emoji} size={24} /></span>
           </div>
           <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/80" role="progressbar" aria-label="Eco XP progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={ecoRank.progress}><div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-lime-400" style={{ width: `${ecoRank.progress}%` }} /></div>
           <p className="mt-2 text-xs font-medium text-brand-700">{ecoRank.nextXp ? `${Math.max(0, ecoRank.nextXp - ecoRank.xp)} XP to the next level` : 'Max level unlocked. You legend.'}</p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             {ecoBadges.map((badge) => (
               <div key={badge.id} className={`flex items-center gap-2 rounded-2xl border p-2.5 ${badge.earned ? 'border-brand-200 bg-white' : 'border-dashed border-brand-200 bg-white/50 opacity-60'}`}>
-                <span className="text-xl" aria-hidden="true">{badge.emoji}</span><div><p className="text-xs font-semibold text-ink-900">{badge.label}</p><p className="text-[10px] text-brand-600">{badge.earned ? 'Unlocked' : 'Keep going'}</p></div>
+                <EmojiIcon value={badge.emoji} size={20} /><div><p className="text-xs font-semibold text-ink-900">{badge.label}</p><p className="text-[10px] text-brand-600">{badge.earned ? 'Unlocked' : 'Keep going'}</p></div>
               </div>
             ))}
           </div>

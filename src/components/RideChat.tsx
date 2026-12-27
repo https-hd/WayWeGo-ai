@@ -4,6 +4,7 @@ import type { Ride } from '../types'
 import { MESSAGE_REACTION_EMOJIS } from '../utils'
 import { Badge, Button, Card, TextInput } from './UI'
 import { Icon } from './Icon'
+import { EmojiIcon } from './EmojiIcon'
 
 export function RideChat({ ride }: { ride: Ride }) {
   const user = useCurrentUser()
@@ -64,7 +65,7 @@ export function RideChat({ ride }: { ride: Ride }) {
                       }}
                       className={`rounded-full px-1.5 py-0.5 text-xs transition ${mine ? own ? 'bg-white text-brand-700' : 'bg-brand-600 text-white' : own ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-white text-gray-500 hover:bg-gray-200'}`}
                     >
-                      {emoji}{count > 0 && <span className="ml-0.5 text-[10px] font-bold">{count}</span>}
+                      <EmojiIcon value={emoji} size={14} />{count > 0 && <span className="ml-0.5 text-[10px] font-bold">{count}</span>}
                     </button>
                   )
                 })}

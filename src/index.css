@@ -4,10 +4,37 @@
 
 :root {
   font-family: Inter, "Avenir Next", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #1E2A26;
-  background: #F6F7F2;
+  color: #2b2024;
+  background: #f8f4f3;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --app-bg: #f8f4f3;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f6eeed;
+  --app-line: #eadbdc;
+  --app-text: #2b2024;
+  --app-muted: #806d73;
+  --brand-primary: #8f2c3e;
+  --brand-strong: #651828;
+  --brand-soft: #fdf2f3;
+  --brand-text: #8f2c3e;
+  --focus-ring: rgba(173, 69, 85, 0.38);
+}
+
+html[data-theme='dark'] {
+  color: #f7edf0;
+  background: #160f12;
+  --app-bg: #160f12;
+  --app-surface: #211519;
+  --app-surface-muted: #2b1b20;
+  --app-line: #3d262d;
+  --app-text: #f7edf0;
+  --app-muted: #b9a2aa;
+  --brand-primary: #a83b50;
+  --brand-strong: #7f1d2d;
+  --brand-soft: #351c24;
+  --brand-text: #f0aeb8;
+  --focus-ring: rgba(240, 174, 184, 0.48);
 }
 
 * {
@@ -18,12 +45,21 @@ html,
 body,
 #root {
   min-height: 100%;
+  min-height: 100dvh;
   margin: 0;
+  width: 100%;
+}
+
+html {
+  background: var(--app-bg);
 }
 
 body {
   min-width: 320px;
-  background: #F6F7F2;
+  overflow-x: hidden;
+  background: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 button,
@@ -43,13 +79,13 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(152, 214, 54, 0.55);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #C8F169;
-  color: #1E2A26;
+  background: #f0bfc4;
+  color: #4e1220;
 }
 
 .app-scrollbar::-webkit-scrollbar {
@@ -57,24 +93,197 @@ textarea:focus-visible {
   height: 0;
 }
 
+/* Shared surfaces keep every screen readable when the appearance changes. */
+html[data-theme='dark'] [class~='bg-white'],
+html[data-theme='dark'] [class~='bg-white/80'],
+html[data-theme='dark'] [class~='bg-white/90'],
+html[data-theme='dark'] [class~='bg-white/95'] {
+  background-color: var(--app-surface) !important;
+}
+
+html[data-theme='dark'] [class~='bg-[#F6F7F2]'],
+html[data-theme='dark'] [class~='bg-[#F6F7F2]/90'],
+html[data-theme='dark'] [class~='bg-[#e9efe8]'] {
+  background-color: var(--app-bg) !important;
+}
+
+html[data-theme='dark'] [class~='bg-[#f6f8f3]'],
+html[data-theme='dark'] [class~='bg-[#edf1eb]'],
+html[data-theme='dark'] [class~='bg-[#edf2ee]'],
+html[data-theme='dark'] [class~='bg-gray-50'],
+html[data-theme='dark'] [class~='bg-gray-100'],
+html[data-theme='dark'] [class~='bg-gray-200'] {
+  background-color: var(--app-surface-muted) !important;
+}
+
+html[data-theme='dark'] [class~='bg-brand-50'],
+html[data-theme='dark'] [class~='bg-brand-50/40'],
+html[data-theme='dark'] [class~='bg-brand-50/50'],
+html[data-theme='dark'] [class~='bg-brand-50/60'],
+html[data-theme='dark'] [class~='bg-brand-50/70'],
+html[data-theme='dark'] [class~='bg-brand-100'],
+html[data-theme='dark'] [class~='bg-white/50'],
+html[data-theme='dark'] [class~='bg-lime-100'],
+html[data-theme='dark'] [class~='bg-lime-200'] {
+  background-color: var(--brand-soft) !important;
+}
+
+html[data-theme='dark'] [class~='bg-brand-900'],
+html[data-theme='dark'] [class~='bg-brand-800'],
+html[data-theme='dark'] [class~='bg-brand-600'] {
+  background-color: var(--brand-primary) !important;
+}
+
+html[data-theme='dark'] [class~='border-[#e3ebe3]'],
+html[data-theme='dark'] [class~='border-[#e7ede6]'],
+html[data-theme='dark'] [class~='border-[#dce5dc]'],
+html[data-theme='dark'] [class~='border-[#dce7dc]'],
+html[data-theme='dark'] [class~='border-[#dfe8e2]'],
+html[data-theme='dark'] [class~='border-gray-200'],
+html[data-theme='dark'] [class~='border-gray-300'],
+html[data-theme='dark'] [class~='border-brand-100'],
+html[data-theme='dark'] [class~='border-brand-200'],
+html[data-theme='dark'] [class~='border-brand-300'] {
+  border-color: var(--app-line) !important;
+}
+
+html[data-theme='dark'] [class~='text-ink-900'],
+html[data-theme='dark'] [class~='text-ink-800'],
+html[data-theme='dark'] [class~='text-ink-700'],
+html[data-theme='dark'] [class~='text-gray-900'],
+html[data-theme='dark'] [class~='text-gray-800'],
+html[data-theme='dark'] [class~='text-gray-700'] {
+  color: var(--app-text) !important;
+}
+
+html[data-theme='dark'] [class~='text-gray-600'],
+html[data-theme='dark'] [class~='text-gray-500'],
+html[data-theme='dark'] [class~='text-gray-400'],
+html[data-theme='dark'] [class~='text-gray-300'] {
+  color: var(--app-muted) !important;
+}
+
+html[data-theme='dark'] [class~='text-brand-500'],
+html[data-theme='dark'] [class~='text-brand-600'],
+html[data-theme='dark'] [class~='text-brand-700'],
+html[data-theme='dark'] [class~='text-brand-800'],
+html[data-theme='dark'] [class~='text-brand-900'],
+html[data-theme='dark'] [class~='text-teal-600'] {
+  color: var(--brand-text) !important;
+}
+
+html[data-theme='dark'] [class~='text-lime-300'],
+html[data-theme='dark'] [class~='text-lime-400'] {
+  color: #fff7f8 !important;
+}
+
+html[data-theme='dark'] [class~='bg-emerald-50'],
+html[data-theme='dark'] [class~='bg-emerald-50/50'],
+html[data-theme='dark'] [class~='bg-emerald-100'] {
+  background-color: #153b2b !important;
+}
+
+html[data-theme='dark'] [class~='text-emerald-700'],
+html[data-theme='dark'] [class~='text-emerald-600'],
+html[data-theme='dark'] [class~='text-emerald-800'],
+html[data-theme='dark'] [class~='text-emerald-950'] {
+  color: #a7f3d0 !important;
+}
+
+html[data-theme='dark'] [class~='border-emerald-100'],
+html[data-theme='dark'] [class~='border-emerald-200'],
+html[data-theme='dark'] [class~='border-emerald-300'] {
+  border-color: #285c43 !important;
+}
+
+html[data-theme='dark'] [class~='bg-amber-50'],
+html[data-theme='dark'] [class~='bg-amber-50/40'],
+html[data-theme='dark'] [class~='bg-amber-100'] {
+  background-color: #3b2c16 !important;
+}
+
+html[data-theme='dark'] [class~='text-amber-600'],
+html[data-theme='dark'] [class~='text-amber-700'] {
+  color: #fcd34d !important;
+}
+
+html[data-theme='dark'] [class~='bg-red-50'],
+html[data-theme='dark'] [class~='bg-red-100'] {
+  background-color: #451a23 !important;
+}
+
+html[data-theme='dark'] [class~='text-red-600'],
+html[data-theme='dark'] [class~='text-red-700'] {
+  color: #fca5a5 !important;
+}
+
+html[data-theme='dark'] [class~='border-red-200'] {
+  border-color: #7f1d2d !important;
+}
+
+html[data-theme='dark'] [class~='from-emerald-50'] {
+  --tw-gradient-from: #153b2b !important;
+  --tw-gradient-from-position: 0% !important;
+}
+
+html[data-theme='dark'] [class~='to-lime-50'] {
+  --tw-gradient-to: #153b2b !important;
+}
+
+html[data-theme='dark'] [class~='ring-white'],
+html[data-theme='dark'] [class~='border-white/70'] {
+  --tw-ring-color: var(--app-surface) !important;
+  border-color: var(--app-line) !important;
+}
+
+html[data-theme='dark'] [class~='from-brand-900'] {
+  --tw-gradient-from: var(--brand-strong) !important;
+}
+
+html[data-theme='dark'] [class~='via-brand-900/35'] {
+  --tw-gradient-via: rgba(101, 24, 40, 0.35) !important;
+}
+
+html[data-theme='dark'] [class~='to-brand-700'] {
+  --tw-gradient-to: var(--brand-primary) !important;
+}
+
+html[data-theme='dark'] [class~='from-brand-600'] {
+  --tw-gradient-from: var(--brand-primary) !important;
+}
+
+html[data-theme='dark'] [class~='to-lime-400'] {
+  --tw-gradient-to: var(--brand-text) !important;
+}
+
+html[data-theme='dark'] [class~='from-lime-50'],
+html[data-theme='dark'] [class~='to-brand-50'] {
+  --tw-gradient-from: var(--brand-soft) !important;
+  --tw-gradient-to: var(--brand-soft) !important;
+}
+
+html[data-theme='dark'] [class~='border-gray-100'] {
+  border-color: var(--app-line) !important;
+}
+
 @keyframes splash-card-in {
-  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes splash-image-in {
-  from { opacity: 0; transform: scale(1.08); }
+  from { opacity: 0; transform: scale(1.035); }
   to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes splash-copy-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes splash-button-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
 }
 
 @keyframes splash-route-dash {
@@ -86,37 +295,56 @@ textarea:focus-visible {
   to { transform: scaleX(1); }
 }
 
+@keyframes app-page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .splash-card {
-  animation: splash-card-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splash-card-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-image {
-  animation: splash-image-in 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splash-image-in 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-copy {
-  animation: splash-copy-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+  animation: splash-copy-in 560ms cubic-bezier(0.22, 1, 0.36, 1) 220ms backwards;
 }
 
 .splash-button {
-  animation: splash-button-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+  animation: splash-button-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 360ms backwards;
 }
 
 .splash-route path {
-  animation: splash-route-dash 4s linear infinite;
+  animation: splash-route-dash 5s linear infinite;
 }
 
 .splash-progress-bar {
   animation: splash-progress 3600ms linear both;
 }
 
+main.page-transition > * {
+  animation: app-page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .splash-card,
   .splash-image,
   .splash-copy,
   .splash-button,
   .splash-route path,
-  .splash-progress-bar {
+  .splash-progress-bar,
+  main.page-transition > * {
     animation: none;
   }
 
