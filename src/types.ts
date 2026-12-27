@@ -21,6 +21,7 @@ export interface Place {
 }
 
 export type GenderPref = 'any' | 'male' | 'female'
+export type RideVibe = 'any' | 'chill' | 'music' | 'social' | 'sleep'
 
 /** Shared ride preferences used by both riders and drivers. */
 export interface Preferences {
@@ -94,6 +95,8 @@ export interface DriverProfile {
   car: Car
   driverPrefs: Preferences
   rating: number
+  /** Number of ratings received as a driver; optional for older saved demo data. */
+  ratingCount?: number
   verified: boolean
   documents?: DriverDocuments
 }
@@ -128,6 +131,8 @@ export interface User {
   tripsTaken: number
   tripsGiven: number
   rating: number
+  /** Number of ratings received across rider and driver trips. */
+  ratingCount?: number
   createdAt: number
 }
 
@@ -143,6 +148,7 @@ export interface RideRequest {
   status: RequestStatus
   createdAt: number
   qrToken: string
+  /** @deprecated Use riderRating/driverRating; retained for saved demo data. */
   rated: boolean
   /** Whether the rider opted to apply eco credits when the driver accepts. */
   useEcoCredits?: boolean
@@ -181,6 +187,11 @@ export interface Toast {
   message: string
 }
 
+export interface MessageReaction {
+  emoji: string
+  userIds: string[]
+}
+
 export interface RideMessage {
   id: string
   rideId: string
@@ -188,6 +199,8 @@ export interface RideMessage {
   senderName: string
   text: string
   at: number
+  /** Optional reactions keep messages from older saves compatible. */
+  reactions?: MessageReaction[]
 }
 
 /** What a rider submits when searching for / requesting a ride. */
@@ -198,4 +211,5 @@ export interface RideSearch {
   time: string
   seats: number
   prefs: Preferences
+  vibe?: RideVibe
 }

@@ -9,7 +9,7 @@ export function QRCodeImage({ value, size = 190 }: { value: string; size?: numbe
     QRCode.toDataURL(value, {
       width: size,
       margin: 1,
-      color: { dark: '#312e81', light: '#ffffff' },
+      color: { dark: '#174C3C', light: '#ffffff' },
     })
       .then((url) => active && setSource(url))
       .catch(() => active && setSource(''))
@@ -57,14 +57,14 @@ export function QRScanner({ onResult, onClose }: { onResult: (value: string) => 
   }, [])
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-3">
+    <div className="rounded-3xl border border-[#e3ebe3] bg-white p-3 shadow-card">
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-sm font-semibold text-gray-800">Scan rider QR</p>
+        <p className="text-sm font-semibold text-ink-800">Scan rider QR</p>
         <button type="button" onClick={onClose} className="rounded-full p-1 text-gray-500 hover:bg-gray-100" aria-label="Close scanner">
           <Icon name="close" size={18} />
         </button>
       </div>
-      <div id="waywego-qr-reader" className="min-h-52 overflow-hidden rounded-lg bg-gray-100" />
+      <div id="waywego-qr-reader" className="min-h-52 overflow-hidden rounded-2xl bg-brand-50" />
       {error && <p className="mt-2 text-xs leading-relaxed text-amber-700">{error}</p>}
     </div>
   )

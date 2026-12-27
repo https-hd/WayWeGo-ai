@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #1f2937;
-  background: #eef2f7;
+  font-family: Inter, "Avenir Next", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1E2A26;
+  background: #F6F7F2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -23,7 +23,7 @@ body,
 
 body {
   min-width: 320px;
-  background: #eef2f7;
+  background: #F6F7F2;
 }
 
 button,
@@ -43,11 +43,84 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(79, 70, 229, 0.25);
-  outline-offset: 2px;
+  outline: 3px solid rgba(152, 214, 54, 0.55);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #C8F169;
+  color: #1E2A26;
 }
 
 .app-scrollbar::-webkit-scrollbar {
   width: 0;
   height: 0;
+}
+
+@keyframes splash-card-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes splash-image-in {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-copy-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-button-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-route-dash {
+  to { stroke-dashoffset: -120; }
+}
+
+@keyframes splash-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.splash-card {
+  animation: splash-card-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-image {
+  animation: splash-image-in 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-copy {
+  animation: splash-copy-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+}
+
+.splash-button {
+  animation: splash-button-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+}
+
+.splash-route path {
+  animation: splash-route-dash 4s linear infinite;
+}
+
+.splash-progress-bar {
+  animation: splash-progress 3600ms linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-card,
+  .splash-image,
+  .splash-copy,
+  .splash-button,
+  .splash-route path,
+  .splash-progress-bar {
+    animation: none;
+  }
+
+  .splash-progress-bar {
+    transform: scaleX(1);
+  }
 }

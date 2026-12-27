@@ -13,6 +13,12 @@ npm run dev -- --host 0.0.0.0
 
 Open the Vite preview. The app is also available through the Arena live preview.
 
+## Download / install the app
+
+[Download / install WayWeGo](https://https-hd.github.io/WayWeGo-ai/) — this is the deployed app link to share with students.
+
+WayWeGo is an installable web app (PWA), not a separate APK. Open the link in Chrome or Edge and choose **Install app** from the browser menu, or use **hamburger menu → Install WayWeGo** in the app. On iPhone/iPad, use **Share → Add to Home Screen**. The in-app button uses the browser's native install prompt when available and shows these steps otherwise.
+
 ## Demo account
 
 - Email: `jen@waywego.demo`
@@ -35,10 +41,12 @@ The app opens with this account already loaded. You can log out and use **Explor
 - Post-ride ratings and estimated CO₂/trip statistics
 - Eco impact page with completed-carpool history, rider/driver CO₂ rewards, eco-credit activity, and optional eco-credit redemption on future ride payments
 - Local persistence, demo reset, validation, empty states, and toast feedback
+- Rider and driver ride details with Google Maps driving directions, plus interactive Leaflet/OpenStreetMap fallback maps with route fitting, pan/zoom, and origin/destination markers
+- Installable app manifest, offline app shell, and an install action in the hamburger menu
 
 ## Notes
 
-This is a product prototype, not a production backend. Data is stored in the browser's `localStorage`; passwords, payments, and ride chat are demo-only, and no real payment provider, map service, or real-time messaging service is connected. The bottom navigation keeps Home, Ride, and Drive; Requests and account tools are in the hamburger menu. QR camera scanning requires browser camera permission, with a manual code fallback and a demo QR helper.
+This is a product prototype, not a production backend. Data is stored in the browser's `localStorage`; passwords, payments, and ride chat are demo-only, and no real payment provider or real-time messaging service is connected. Ride maps use a Google Maps driving-route embed when available, with an interactive Leaflet/OpenStreetMap route map and a geographically positioned offline vector preview as fallbacks. The bottom navigation keeps Home, Ride, and Drive; Requests and account tools are in the hamburger menu. QR camera scanning requires browser camera permission, with a manual code fallback and a demo QR helper.
 
 Driver document scanning is currently a demo flow: it supports camera/file upload and preview, plus a **Use demo scan** action that fills sample car details. It does not perform real OCR or government-document verification. Uploaded images are previewed locally and are not uploaded to a server.
 

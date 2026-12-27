@@ -18,8 +18,12 @@ import {
   emptyWallet,
   estimatedCo2Saved,
   estimatedEcoCredits,
+  isValidCarYear,
   isValidEmail,
+  isValidISODate,
+  isValidTime,
   makeId,
+  MESSAGE_REACTION_EMOJIS,
   money,
   preferencesWith,
   requestTotal,
@@ -56,6 +60,87 @@ export interface CreateRideInput {
 }
 
 const round2 = (value: number): number => Math.round(value * 100) / 100
+
+const nextRating = (current: number, count: number, value: number): number =>
+  Math.round(((current * count + value) / (count + 1)) * 10) / 10
+
+const isValidCar = (car?: Car, requireYear = false): car is Car => {
+  if (!car) return false
+  const validYear = car.year == null || (typeof car.year === 'string' && !car.year.trim())
+    ? !requireYear
+    : typeof car.year === 'string' && isValidCarYear(car.year)
+  return Boolean(
+    typeof car.make === 'string' && car.make.trim()
+    && typeof car.model === 'string' && car.model.trim()
+    && typeof car.color === 'string' && car.color.trim()
+    && typeof car.plate === 'string' && car.plate.trim()
+    && Number.isInteger(car.seats) && car.seats >= 1 && car.seats <= 8
+    && validYear,
+  )
+}
+
+const normalizeCar = (car: Car): Car => {
+  const plate = car.plate.trim()
+  const plateMatch = plate.match(/^([A-Za-z]+)\s*(\d+)$/)
+  return {
+    ...car,
+    make: car.make.trim(),
+    model: car.model.trim(),
+    color: car.color.trim(),
+    plate,
+    plateCode: plateMatch ? plateMatch[1].toUpperCase() : car.plateCode?.trim(),
+    plateNumber: plateMatch ? plateMatch[2] : car.plateNumber?.trim(),
+    year: car.year?.trim() || undefined,
+  }
+}
+
+/** Fill fields introduced after the first local demo save. */
+const normalizeSavedUser = (user: User): User => {
+  const wallet = user.wallet || emptyWallet()
+  return {
+    ...user,
+    riderPrefs: preferencesWith(user.riderPrefs || {}),
+    driver: user.driver
+      ? {
+          ...user.driver,
+          driverPrefs: preferencesWith(user.driver.driverPrefs || {}),
+          rating: Number.isFinite(user.driver.rating) ? user.driver.rating : 5,
+          ratingCount: typeof user.driver.ratingCount === 'number' && Number.isFinite(user.driver.ratingCount) && user.driver.ratingCount >= 0
+            ? user.driver.ratingCount
+            : undefined,
+        }
+      : undefined,
+    wallet: {
+      ...wallet,
+      balance: Number.isFinite(wallet.balance) ? wallet.balance : 0,
+      cards: Array.isArray(wallet.cards) ? wallet.cards : [],
+      transactions: Array.isArray(wallet.transactions) ? wallet.transactions : [],
+    },
+    ecoCredits: user.ecoCredits ?? 0,
+    ecoTransactions: Array.isArray(user.ecoTransactions) ? user.ecoTransactions : [],
+    co2Saved: user.co2Saved ?? 0,
+    tripsTaken: user.tripsTaken ?? 0,
+    tripsGiven: user.tripsGiven ?? 0,
+    rating: Number.isFinite(user.rating) ? user.rating : 5,
+    ratingCount: typeof user.ratingCount === 'number' && Number.isFinite(user.ratingCount) && user.ratingCount >= 0
+      ? user.ratingCount
+      : undefined,
+  }
+}
+
+const normalizeSavedRide = (ride: Ride, users: User[]): Ride => {
+  const driver = users.find((user) => user.id === ride.driverId)
+  return {
+    ...ride,
+    driverRating: Number.isFinite(ride.driverRating) ? ride.driverRating : driver?.rating || 0,
+    prefs: preferencesWith(ride.prefs || {}),
+    requests: (Array.isArray(ride.requests) ? ride.requests : []).map((request) => ({
+      ...request,
+      prefs: preferencesWith(request.prefs || {}),
+      rated: request.rated ?? (request.riderRating !== undefined),
+    })),
+  }
+}
 
 /** Reverse both parts of a ride payment when an accepted request is cancelled. */
 const refundRideRequest = (user: User, ride: Ride, request: RideRequest, reason: 'request' | 'ride'): User => {
@@ -121,6 +206,7 @@ export interface AppState {
   completeRide: (rideId: string) => ActionResult
   cancelRide: (rideId: string) => ActionResult
   sendMessage: (rideId: string, text: string) => ActionResult
+  toggleMessageReaction: (rideId: string, messageId: string, emoji: string) => ActionResult
   rateRide: (rideId: string, requestId: string | undefined, rating: number) => ActionResult
 }
 
@@ -175,7 +261,8 @@ export const useAppStore = create<AppState>()(
           if (input.phone.trim().length < 7) return fail('Please enter a valid phone number.')
           if (!input.university.trim()) return fail('Please enter your university.')
           if (input.roles.length === 0) return fail('Choose rider, driver, or both.')
-          if (input.roles.includes('driver') && !input.car) return fail('Add your car details to register as a driver.')
+          if (input.roles.includes('driver') && !isValidCar(input.car, true)) return fail('Complete car details, including a valid car year, are required to register as a driver.')
+          if (!input.roles.includes('driver') && input.car) return fail('Only drivers can have a car profile.')
           if (get().users.some((user) => user.email.toLowerCase() === email)) {
             return fail('An account with this email already exists.')
           }
@@ -189,11 +276,11 @@ export const useAppStore = create<AppState>()(
             university: input.university.trim(),
             emirate: input.emirate,
             roles: input.roles,
-            riderPrefs: input.riderPrefs || preferencesWith(),
-            driver: input.car
+            riderPrefs: preferencesWith(input.riderPrefs),
+            driver: input.roles.includes('driver')
               ? {
-                  car: input.car,
-                  driverPrefs: input.driverPrefs || preferencesWith(),
+                  car: normalizeCar(input.car!),
+                  driverPrefs: preferencesWith(input.driverPrefs),
                   rating: 5,
                   verified: false,
                   documents: input.documents,
@@ -235,11 +322,12 @@ export const useAppStore = create<AppState>()(
           const user = currentUser()
           if (!user) return fail('Please log in again.')
           if (role === 'driver' && !user.driver) return fail('Add your car details before saving driver preferences.')
+          const normalizedPrefs = preferencesWith(prefs)
           set((state) => ({
             users: state.users.map((item) => {
               if (item.id !== user.id) return item
-              if (role === 'rider') return { ...item, riderPrefs: prefs }
-              return { ...item, driver: item.driver ? { ...item.driver, driverPrefs: prefs } : item.driver }
+              if (role === 'rider') return { ...item, riderPrefs: normalizedPrefs }
+              return { ...item, driver: item.driver ? { ...item.driver, driverPrefs: normalizedPrefs } : item.driver }
             }),
           }))
           return succeed(`${role === 'rider' ? 'Rider' : 'Driver'} preferences saved.`)
@@ -248,10 +336,12 @@ export const useAppStore = create<AppState>()(
         saveCar: (car) => {
           const user = currentUser()
           if (!user) return fail('Please log in again.')
-          if (!car.make.trim() || !car.model.trim() || !car.plate.trim() || !car.color.trim()) {
+          if (!car) return fail('Complete all car details.')
+          if (typeof car.make !== 'string' || !car.make.trim() || typeof car.model !== 'string' || !car.model.trim() || typeof car.plate !== 'string' || !car.plate.trim() || typeof car.color !== 'string' || !car.color.trim()) {
             return fail('Complete all car details.')
           }
           if (!Number.isInteger(car.seats) || car.seats < 1 || car.seats > 8) return fail('Seats must be between 1 and 8.')
+          if (car.year != null && (typeof car.year !== 'string' || (car.year.trim().length > 0 && !isValidCarYear(car.year)))) return fail('Enter a valid car year.')
           set((state) => ({
             users: state.users.map((item) =>
               item.id === user.id
@@ -259,8 +349,8 @@ export const useAppStore = create<AppState>()(
                     ...item,
                     roles: item.roles.includes('driver') ? item.roles : [...item.roles, 'driver'],
                     driver: {
-                      car,
-                      driverPrefs: item.driver?.driverPrefs || item.riderPrefs,
+                      car: normalizeCar(car),
+                      driverPrefs: preferencesWith(item.driver?.driverPrefs || item.riderPrefs),
                       rating: item.driver?.rating || 5,
                       verified: item.driver?.verified || false,
                       documents: item.driver?.documents,
@@ -368,8 +458,9 @@ export const useAppStore = create<AppState>()(
           const user = currentUser()
           if (!user) return fail('Please log in again.')
           if (!user.roles.includes('driver') || !user.driver) return fail('Add your car details before posting a ride.')
-          if (input.from.id === input.to.id) return fail('Pickup and destination must be different.')
+          if (!input.from?.id || !input.to?.id || input.from.id === input.to.id) return fail('Pickup and destination must be different.')
           if (!input.date || !input.time) return fail('Choose a date and departure time.')
+          if (!isValidISODate(input.date) || !isValidTime(input.time)) return fail('Choose a valid date and departure time.')
           if (input.date < todayISO()) return fail('Departure date cannot be in the past.')
           if (!Number.isInteger(input.seatsTotal) || input.seatsTotal < 1 || input.seatsTotal > user.driver.car.seats) {
             return fail(`Your car has ${user.driver.car.seats} seats.`)
@@ -379,7 +470,7 @@ export const useAppStore = create<AppState>()(
             id: makeId('ride'),
             driverId: user.id,
             driverName: user.name,
-            driverRating: user.rating,
+            driverRating: user.driver.rating,
             from: input.from,
             to: input.to,
             date: input.date,
@@ -387,7 +478,7 @@ export const useAppStore = create<AppState>()(
             seatsTotal: input.seatsTotal,
             seatsLeft: input.seatsTotal,
             pricePerSeat: Math.round(input.pricePerSeat * 100) / 100,
-            prefs: input.prefs,
+            prefs: preferencesWith(input.prefs),
             car: user.driver.car,
             status: 'open',
             requests: [],
@@ -404,7 +495,7 @@ export const useAppStore = create<AppState>()(
           if (!user.roles.includes('rider')) return fail('Switch to rider mode to request a ride.')
           if (ride.driverId === user.id) return fail('You cannot request your own ride.')
           if (ride.status !== 'open') return fail('This ride is not accepting requests.')
-          const requestedSeats = seats || 1
+          const requestedSeats = seats ?? 1
           if (!Number.isInteger(requestedSeats) || requestedSeats < 1 || requestedSeats > ride.seatsLeft) {
             return fail(`This ride has ${ride.seatsLeft} seat(s) available.`)
           }
@@ -416,7 +507,7 @@ export const useAppStore = create<AppState>()(
             riderId: user.id,
             riderName: user.name,
             seats: requestedSeats,
-            prefs: prefs || user.riderPrefs,
+            prefs: preferencesWith(prefs || user.riderPrefs),
             status: 'pending',
             createdAt: Date.now(),
             qrToken: makeId('qr'),
@@ -665,11 +756,14 @@ export const useAppStore = create<AppState>()(
           const ride = get().rides.find((item) => item.id === rideId)
           if (!user || !ride) return fail('Ride not found.')
           if (!['open', 'started'].includes(ride.status)) return fail('Chat is available for upcoming or active rides.')
-          const hasAcceptedRider = ride.requests.some((request) => ['accepted', 'boarded'].includes(request.status))
-          if (!hasAcceptedRider) return fail('Chat becomes available after a rider is accepted.')
+          const acceptedRequests = ride.requests.filter((request) => ['accepted', 'boarded'].includes(request.status))
+          if (acceptedRequests.length === 0) return fail('Chat becomes available after a rider is accepted.')
           const isDriver = ride.driverId === user.id
-          const isRider = ride.requests.some((request) => request.riderId === user.id && ['accepted', 'boarded'].includes(request.status))
+          const isRider = acceptedRequests.some((request) => request.riderId === user.id)
           if (!isDriver && !isRider) return fail('You can chat only after your request is accepted.')
+          // This is a shared ride channel, so one participant opt-out closes it for everyone.
+          const chatAllowed = ride.prefs?.chatOk !== false && acceptedRequests.every((request) => request.prefs?.chatOk !== false)
+          if (!chatAllowed) return fail('Chat is disabled by ride or participant preferences.')
           const messageText = text.trim()
           if (!messageText) return fail('Write a message before sending.')
           if (messageText.length > 500) return fail('Messages must be 500 characters or fewer.')
@@ -685,6 +779,46 @@ export const useAppStore = create<AppState>()(
           return { ok: true, message: 'Message sent.' }
         },
 
+        toggleMessageReaction: (rideId, messageId, emoji) => {
+          const user = currentUser()
+          const ride = get().rides.find((item) => item.id === rideId)
+          const message = get().messages.find((item) => item.id === messageId && item.rideId === rideId)
+          if (!user || !ride || !message) return fail('Message not found.')
+          if (!MESSAGE_REACTION_EMOJIS.includes(emoji)) return fail('Choose a valid reaction.')
+          if (!['open', 'started'].includes(ride.status)) return fail('Reactions are available for upcoming or active rides.')
+          const acceptedRequests = ride.requests.filter((request) => ['accepted', 'boarded'].includes(request.status))
+          const isDriver = ride.driverId === user.id
+          const isRider = acceptedRequests.some((request) => request.riderId === user.id)
+          if (acceptedRequests.length === 0 || (!isDriver && !isRider)) {
+            return fail('You can react only in an active ride chat.')
+          }
+          if (ride.prefs?.chatOk === false || acceptedRequests.some((request) => request.prefs?.chatOk === false)) {
+            return fail('Chat is disabled by ride or participant preferences.')
+          }
+          set((state) => ({
+            messages: state.messages.map((item) => {
+              if (item.id !== message.id || item.rideId !== rideId) return item
+              const reactions = [...(item.reactions || [])]
+              const existingIndex = reactions.findIndex((reaction) => reaction.emoji === emoji)
+              if (existingIndex === -1) {
+                return { ...item, reactions: [...reactions, { emoji, userIds: [user.id] }] }
+              }
+              const existingUserIds = Array.isArray(reactions[existingIndex].userIds) ? reactions[existingIndex].userIds : []
+              const userIds = existingUserIds.includes(user.id)
+                ? existingUserIds.filter((id) => id !== user.id)
+                : [...existingUserIds, user.id]
+              const nextReactions = reactions.map((reaction, index) =>
+                index === existingIndex ? { ...reaction, userIds } : reaction,
+              )
+              return {
+                ...item,
+                reactions: userIds.length ? nextReactions : nextReactions.filter((_, index) => index !== existingIndex),
+              }
+            }),
+          }))
+          return { ok: true, message: 'Reaction updated.' }
+        },
+
         rateRide: (rideId, requestId, rating) => {
           const user = currentUser()
           const ride = get().rides.find((item) => item.id === rideId)
@@ -692,12 +826,13 @@ export const useAppStore = create<AppState>()(
           if (ride.status !== 'completed') return fail('You can rate after the ride is completed.')
           if (!Number.isInteger(rating) || rating < 1 || rating > 5) return fail('Rating must be between 1 and 5.')
           const isDriver = ride.driverId === user.id
-          const riderRequest = ride.requests.find((request) => request.riderId === user.id)
+          const activeRequests = ride.requests.filter((request) => ['accepted', 'boarded'].includes(request.status))
+          const riderRequest = activeRequests.find((request) => request.riderId === user.id)
           if (!isDriver && !riderRequest) return fail('You are not a participant in this ride.')
           const request = requestId
-            ? ride.requests.find((item) => item.id === requestId)
+            ? activeRequests.find((item) => item.id === requestId)
             : isDriver
-              ? ride.requests.find((item) => ['accepted', 'boarded'].includes(item.status))
+              ? activeRequests.find((item) => item.driverRating === undefined) || activeRequests[0]
               : riderRequest
           if (!request) return fail('Choose a rider to rate.')
           if (!isDriver && request.riderId !== user.id) return fail('You can only rate your own trip.')
@@ -707,25 +842,41 @@ export const useAppStore = create<AppState>()(
           if (!target) return fail('User not found.')
           const alreadyRated = isDriver ? request.driverRating !== undefined : request.riderRating !== undefined
           if (alreadyRated) return fail('You have already rated this trip.')
-          const ratingCount = isDriver ? Math.max(1, target.tripsTaken) : Math.max(1, target.tripsGiven)
-          const newRating = Math.round(((target.rating * ratingCount + rating) / (ratingCount + 1)) * 10) / 10
+          const userRatingCount = target.ratingCount ?? Math.max(1, (target.tripsTaken || 0) + (target.tripsGiven || 0))
+          const newUserRating = nextRating(target.rating, userRatingCount, rating)
+          const driverRatingCount = target.driver?.ratingCount ?? Math.max(1, target.tripsGiven || 0)
+          const newDriverRating = !isDriver && target.driver
+            ? nextRating(target.driver.rating, driverRatingCount, rating)
+            : newUserRating
           set((state) => ({
-            users: state.users.map((item) => (item.id === targetId ? { ...item, rating: newRating } : item)),
-            rides: state.rides.map((item) =>
-              item.id === rideId
-                ? {
-                    ...item,
-                    driverRating: !isDriver ? newRating : item.driverRating,
-                    requests: item.requests.map((entry) =>
-                      entry.id === request.id
-                        ? isDriver
-                          ? { ...entry, driverRating: rating }
-                          : { ...entry, riderRating: rating, rated: true }
-                        : entry,
-                    ),
-                  }
-                : item,
-            ),
+            users: state.users.map((item) => {
+              if (item.id !== targetId) return item
+              const updated = { ...item, rating: newUserRating, ratingCount: userRatingCount + 1 }
+              if (!isDriver && item.driver) {
+                return {
+                  ...updated,
+                  driver: { ...item.driver, rating: newDriverRating, ratingCount: driverRatingCount + 1 },
+                }
+              }
+              return updated
+            }),
+            rides: state.rides.map((item) => {
+              if (item.id === rideId) {
+                return {
+                  ...item,
+                  driverRating: !isDriver ? newDriverRating : item.driverRating,
+                  requests: item.requests.map((entry) =>
+                    entry.id === request.id
+                      ? isDriver
+                        ? { ...entry, driverRating: rating }
+                        : { ...entry, riderRating: rating, rated: true }
+                      : entry,
+                  ),
+                }
+              }
+              if (!isDriver && item.driverId === targetId) return { ...item, driverRating: newDriverRating }
+              return item
+            }),
           }))
           return succeed(`Thanks for rating ${target.name}.`)
         },
@@ -742,11 +893,19 @@ export const useAppStore = create<AppState>()(
         currentUserId: state.currentUserId,
       }),
       merge: (persisted, current) => {
-        const saved = persisted as Partial<AppState>
-        const users = saved.users
-          ? saved.users.map((user) => ({ ...user, ecoCredits: user.ecoCredits ?? 0, ecoTransactions: user.ecoTransactions ?? [] }))
-          : current.users
-        return { ...current, ...saved, users, messages: saved.messages || current.messages, toasts: [] }
+        const saved = persisted && typeof persisted === 'object' ? persisted as Partial<AppState> : {}
+        const users = Array.isArray(saved.users) ? saved.users.map(normalizeSavedUser) : current.users
+        const rides = Array.isArray(saved.rides)
+          ? saved.rides.map((ride) => normalizeSavedRide(ride, users))
+          : current.rides
+        return {
+          ...current,
+          ...saved,
+          users,
+          rides,
+          messages: Array.isArray(saved.messages) ? saved.messages : current.messages,
+          toasts: [],
+        }
       },
     },
   ),

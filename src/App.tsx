@@ -1,6 +1,8 @@
+import { useCallback, useState } from 'react'
 import { useCurrentUser } from './store'
 import { useRoute, navigate } from './router'
 import { AppShell } from './components/Layout'
+import { SplashScreen } from './components/SplashScreen'
 import { Button, EmptyState, PageHeader, ToastStack } from './components/UI'
 import { AuthPage } from './pages/AuthPage'
 import { HomePage } from './pages/HomePage'
@@ -23,8 +25,11 @@ function NotFound() {
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true)
+  const finishSplash = useCallback(() => setShowSplash(false), [])
   const { path, query } = useRoute()
   const user = useCurrentUser()
+  if (showSplash) return <SplashScreen onComplete={finishSplash} />
   if (!user) return <><AuthPage /><ToastStack /></>
   if (path === '/registration-success') return <><RegistrationSuccessPage /><ToastStack /></>
 
