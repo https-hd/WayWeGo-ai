@@ -368,6 +368,20 @@ html[data-theme='dark'] [class~='border-gray-100'] {
   animation: splash-route-visibility 300ms ease var(--splash-route-delay, 2000ms) backwards;
 }
 
+@media (max-height: 700px) {
+  .splash-route {
+    top: 8%;
+    width: min(10rem, 22dvh);
+    height: min(10rem, 22dvh);
+  }
+}
+
+@media (max-height: 500px) {
+  .splash-route {
+    top: 5%;
+  }
+}
+
 .splash-route-base {
   opacity: 0.65;
   animation: splash-route-base-in 500ms ease var(--splash-route-delay, 2000ms) backwards;
