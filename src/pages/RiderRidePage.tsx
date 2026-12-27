@@ -65,7 +65,7 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center gap-3"><Avatar name={ride.driverName} /><div className="flex-1"><p className="font-semibold text-ink-900">{ride.driverName}</p><p className="text-xs text-gray-500">{ride.car.make} {ride.car.model} · {ride.car.color}</p></div><Badge tone="green">Verified</Badge></div>
+          <div className="flex items-center gap-3"><Avatar name={ride.driverName} userId={ride.driverId} /><div className="flex-1"><p className="font-semibold text-ink-900">{ride.driverName}</p><p className="text-xs text-gray-500">{ride.car.make} {ride.car.model} · {ride.car.color}</p></div><Badge tone="green">Verified</Badge></div>
           <div className="mt-3 rounded-xl bg-gray-50 p-3 text-xs leading-relaxed text-gray-600"><span className="font-semibold text-gray-700">Car:</span> {ride.car.plate} · {ride.car.emirate}<br /><span className="font-semibold text-gray-700">Seats:</span> {ride.car.seats} total</div>
         </Card>
 

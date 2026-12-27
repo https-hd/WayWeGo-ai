@@ -5,6 +5,8 @@ import { cn } from '../utils'
 import { Icon } from './Icon'
 import { InstallAppButton } from './InstallAppButton'
 import { ThemeToggle } from './ThemeToggle'
+import { Avatar } from './UI'
+import { LogoMark } from './LogoMark'
 
 const navItems = [
   { label: 'Home', icon: 'home', to: '/' },
@@ -34,10 +36,10 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
       <div className="relative mx-auto min-h-screen min-h-[100dvh] w-full max-w-none bg-[#F6F7F2] shadow-sm sm:max-w-md">
         <div className="flex items-center justify-between px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <button type="button" onClick={() => go('/')} className="flex items-center gap-2.5 text-left" aria-label="WayWeGo home">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-card"><Icon name="leaf" size={20} /></span>
+            <LogoMark size={40} className="rounded-xl shadow-card" />
             <span>
               <span className="block text-xl font-bold tracking-tight text-ink-900">WayWeGo</span>
-              <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-teal-600">Go together. Go greener.</span>
+              <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-600">Go together. Go greener.</span>
             </span>
           </button>
           <button type="button" onClick={() => setMenuOpen(true)} className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e3ebe3] bg-white text-ink-700 shadow-card transition hover:bg-brand-50" aria-label="Open menu"><Icon name="menu" /></button>
@@ -65,7 +67,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
           <aside className="absolute bottom-0 right-0 top-0 w-full max-w-xs overflow-y-auto rounded-l-[28px] bg-[#F6F7F2] p-5 shadow-float">
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-200 font-bold text-brand-900">{user.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</div>
+                <Avatar name={user.name} size="xl" userId={user.id} src={user.avatarUrl} />
                 <div><p className="font-bold text-ink-900">{user.name}</p><p className="text-xs text-gray-500">{user.email}</p></div>
               </div>
               <button type="button" onClick={() => setMenuOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-gray-500 shadow-card" aria-label="Close menu"><Icon name="close" /></button>
@@ -82,7 +84,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
                 { label: 'Settings', icon: 'settings', to: '/settings' },
               ].map((item) => (
                 <button type="button" key={item.to} onClick={() => go(item.to)} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-medium text-ink-700 transition hover:bg-brand-50 hover:text-brand-800">
-                  <Icon name={item.icon} />{item.label}<Icon name="forward" size={16} className="ml-auto text-gray-400" />
+                  <Icon name={item.icon} className={item.icon === 'leaf' ? 'text-emerald-600' : ''} />{item.label}<Icon name="forward" size={16} className="ml-auto text-gray-400" />
                 </button>
               ))}
             </div>

@@ -3,6 +3,7 @@ import { useAppStore } from '../store'
 import { navigate, useRoute } from '../router'
 import { Button, Card, Field, TextInput } from '../components/UI'
 import { Icon } from '../components/Icon'
+import { LogoMark } from '../components/LogoMark'
 import { RegistrationFlow } from './RegistrationFlow'
 
 export function AuthPage() {
@@ -32,7 +33,7 @@ export function AuthPage() {
           <img src="./images/waywego-hero.jpg" alt="A scenic road ready for a shared journey" className="h-48 w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/35 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-lime-300 text-brand-900 shadow-card"><Icon name="leaf" size={23} /></div>
+            <LogoMark size={44} className="mb-3 rounded-xl shadow-card" />
             <h1 className="text-3xl font-bold tracking-tight">WayWeGo</h1>
             <p className="mt-1 max-w-xs text-sm leading-relaxed text-brand-100">Sustainable carpooling for university students in Dubai &amp; Sharjah.</p>
           </div>
@@ -51,7 +52,7 @@ export function AuthPage() {
           </form>
           <div className="mt-4 border-t border-[#e7ede6] pt-4">
             <Button variant="secondary" full onClick={() => { const result = loginDemo(); if (result.ok) navigate('/') }}>
-              <Icon name="leaf" size={17} /> Explore the demo account
+              <Icon name="leaf" size={17} className="text-emerald-600" /> Explore the demo account
             </Button>
             <p className="mt-2 text-center text-xs text-gray-400">Demo: jen@waywego.demo · demo1234</p>
           </div>

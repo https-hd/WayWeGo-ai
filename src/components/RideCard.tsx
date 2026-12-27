@@ -27,7 +27,7 @@ export function RideCard({ ride, onClick, showDriver = true, footer, requestedVi
           <StatusBadge status={ride.status} />
         </div>
         <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#f6f8f3] p-3">
-          {showDriver && <Avatar name={ride.driverName} size="sm" />}
+          {showDriver && <Avatar name={ride.driverName} size="sm" userId={ride.driverId} />}
           <div className="min-w-0 flex-1">
             {showDriver && <p className="text-sm font-semibold leading-snug text-ink-800">{ride.driverName} <span className="font-normal text-gray-400">· ★ {ride.driverRating.toFixed(1)}</span></p>}
             <p className="text-xs leading-snug text-gray-500">{ride.car.make} {ride.car.model} · {ride.car.color}</p>

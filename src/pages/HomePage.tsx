@@ -27,7 +27,7 @@ export function HomePage() {
   return (
     <div className="space-y-5 px-4 pb-4">
       <section className="flex items-center gap-3 py-1">
-        <Avatar name={user.name} size="lg" />
+        <Avatar name={user.name} size="lg" src={user.avatarUrl} />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-medium text-gray-400">Good to see you,</p>
           <h1 className="truncate text-2xl font-bold tracking-tight text-ink-900">{user.name.split(' ')[0]}!</h1>
@@ -38,11 +38,10 @@ export function HomePage() {
 
       <section className="relative isolate min-h-[230px] overflow-hidden rounded-[30px] bg-brand-900 text-white shadow-float">
         <img src="./images/waywego-home-bmw-friends-final.jpg" alt="Friends laughing and talking in a black BMW as the driver looks at the road" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: 'center 35%' }} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#4E1220]/15 via-[#4E1220]/10 to-[#4E1220]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#4E1220] via-[#4E1220]/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#4E1220]/45 via-[#4E1220]/10 to-transparent" />
         <span className="absolute left-4 top-4 z-10 flex items-center gap-1.5 rounded-full border border-white/30 bg-[#4E1220]/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md"><Icon name="users" size={12} />Carpooling, together</span>
         <div className="relative z-10 flex min-h-[230px] flex-col justify-end p-3">
-          <div>
+          <div style={{ textShadow: '0 1px 8px rgba(0, 0, 0, 0.55)' }}>
             <h2 className="text-lg font-semibold leading-tight tracking-[-0.02em]">Your seat is waiting.</h2>
             <p className="mt-1 text-[11px] font-normal leading-relaxed text-white/80">Good company makes every journey better.</p>
           </div>
@@ -92,7 +91,7 @@ export function HomePage() {
         </button>
       </section>
 
-      <button type="button" onClick={() => navigate('/impact')} aria-label="View eco impact and rewards" className="flex w-full items-start gap-3 rounded-3xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-lime-50 p-4 text-left shadow-card transition hover:border-emerald-300">
+      <button type="button" onClick={() => navigate('/impact')} aria-label="View eco impact and rewards" className="flex w-full items-start gap-3 rounded-3xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-emerald-100 p-4 text-left shadow-card transition hover:border-emerald-300">
         <span className="rounded-2xl bg-white p-2.5 text-emerald-600 shadow-card"><Icon name="leaf" /></span>
         <span className="min-w-0 flex-1"><span className="block font-bold text-emerald-950">Small trips. Real impact.</span><span className="mt-1 block text-xs leading-relaxed text-emerald-700">You’ve saved an estimated {user.co2Saved.toFixed(1)} kg of CO₂ and have {(user.ecoCredits || 0).toFixed(1)} eco credits. Estimates are based on distance.<span className="mt-1 block font-semibold"><EmojiIcon value={ecoRank.emoji} size={13} /> {ecoRank.title} · {ecoRank.xp} Eco XP</span></span></span>
         <Icon name="forward" size={18} className="mt-1 shrink-0 text-emerald-600" />

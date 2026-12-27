@@ -46,6 +46,7 @@ export function createSeedData(): { users: User[]; rides: Ride[] } {
       password: 'demo1234',
       university: 'American University of Sharjah',
       emirate: 'Dubai',
+      avatarUrl: './images/waywego-profile-jen.jpg',
       roles: ['rider', 'driver'],
       riderPrefs: jenPrefs,
       driver: { car: car('Nissan', 'Sunny', 'White', 'D 12345', 4), driverPrefs: jenPrefs, rating: 4.9, verified: true },

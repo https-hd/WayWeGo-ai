@@ -99,6 +99,11 @@ const normalizeSavedUser = (user: User): User => {
   const wallet = user.wallet || emptyWallet()
   return {
     ...user,
+    // Give the original demo profile its new portrait once, while respecting
+    // an explicit removal (stored as null) on later reloads.
+    avatarUrl: user.avatarUrl === undefined && user.id === 'user-jen'
+      ? './images/waywego-profile-jen.jpg'
+      : user.avatarUrl,
     riderPrefs: preferencesWith(user.riderPrefs || {}),
     driver: user.driver
       ? {
@@ -191,7 +196,7 @@ export interface AppState {
   register: (input: RegisterInput) => ActionResult
   logout: () => void
   resetDemo: () => void
-  updateProfile: (patch: Partial<Pick<User, 'name' | 'phone' | 'university' | 'emirate'>>) => ActionResult
+  updateProfile: (patch: Partial<Pick<User, 'name' | 'phone' | 'university' | 'emirate' | 'avatarUrl'>>) => ActionResult
   savePreferences: (role: Role, prefs: Preferences) => ActionResult
   saveCar: (car: Car) => ActionResult
   addCard: (card: { brand: PaymentCard['brand']; last4: string; holder: string; setDefault?: boolean }) => ActionResult

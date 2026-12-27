@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Icon } from './Icon'
+import { LogoMark } from './LogoMark'
 
 export function SplashScreen({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
@@ -24,7 +25,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-card"><Icon name="leaf" size={19} /></span>
+              <LogoMark size={40} className="rounded-xl shadow-card" />
               <span className="text-lg font-bold tracking-tight text-white">WayWeGo</span>
             </div>
             <button type="button" onClick={onComplete} className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 bg-black/20 px-3 py-2 text-xs font-medium text-white/85 backdrop-blur-md transition hover:bg-white/15 hover:text-white">Skip</button>

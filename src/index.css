@@ -179,6 +179,7 @@ html[data-theme='dark'] [class~='text-lime-400'] {
 
 html[data-theme='dark'] [class~='bg-emerald-50'],
 html[data-theme='dark'] [class~='bg-emerald-50/50'],
+html[data-theme='dark'] [class~='bg-emerald-50/60'],
 html[data-theme='dark'] [class~='bg-emerald-100'] {
   background-color: #153b2b !important;
 }
@@ -186,6 +187,7 @@ html[data-theme='dark'] [class~='bg-emerald-100'] {
 html[data-theme='dark'] [class~='text-emerald-700'],
 html[data-theme='dark'] [class~='text-emerald-600'],
 html[data-theme='dark'] [class~='text-emerald-800'],
+html[data-theme='dark'] [class~='text-emerald-900'],
 html[data-theme='dark'] [class~='text-emerald-950'] {
   color: #a7f3d0 !important;
 }
@@ -224,6 +226,10 @@ html[data-theme='dark'] [class~='border-red-200'] {
 html[data-theme='dark'] [class~='from-emerald-50'] {
   --tw-gradient-from: #153b2b !important;
   --tw-gradient-from-position: 0% !important;
+}
+
+html[data-theme='dark'] [class~='to-emerald-100'] {
+  --tw-gradient-to: #1d4532 !important;
 }
 
 html[data-theme='dark'] [class~='to-lime-50'] {
