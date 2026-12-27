@@ -16,6 +16,13 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#160f12]/55 via-[#160f12]/20 to-[#160f12]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-4/5 bg-gradient-to-t from-[#160f12] via-[#160f12]/85 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#4e1220]/35 via-transparent to-[#160f12]/25" />
+        <svg className="splash-route pointer-events-none absolute -right-12 top-[18%] h-64 w-64 text-white/35" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path className="splash-route-base" d="M180 10C100 30 140 90 60 100S40 170 10 180" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path className="splash-route-progress" d="M180 10C100 30 140 90 60 100S40 170 10 180" pathLength="1" stroke="#A7F3D0" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1" strokeDashoffset="1" />
+          <circle className="splash-route-pin" cx="180" cy="10" r="4" fill="#F8F4F3" />
+          <circle className="splash-route-pin splash-route-pin-late" cx="10" cy="180" r="4" fill="#A7F3D0" />
+        </svg>
+
         <div className="splash-logo-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6" aria-hidden="true">
           <div className="flex flex-col items-center text-center">
             <LogoMark size={92} className="rounded-[26px] shadow-float" />

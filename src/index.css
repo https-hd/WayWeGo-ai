@@ -292,6 +292,15 @@ html[data-theme='dark'] [class~='border-gray-100'] {
   to { transform: translateY(0); }
 }
 
+@keyframes splash-route-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes splash-pin-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
 @keyframes splash-logo-stage {
   0% { opacity: 0; transform: translateY(14px) scale(0.82); }
   20% { opacity: 1; transform: translateY(0) scale(1); }
@@ -335,6 +344,24 @@ html[data-theme='dark'] [class~='border-gray-100'] {
   animation: splash-button-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms backwards;
 }
 
+.splash-route-base {
+  opacity: 0.65;
+}
+
+.splash-route-progress {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splash-route-draw 3600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-route-pin {
+  animation: splash-pin-pulse 1.8s ease-in-out infinite;
+}
+
+.splash-route-pin-late {
+  animation-delay: 300ms;
+}
+
 .splash-logo-stage {
   opacity: 0;
   animation: splash-logo-stage 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -372,6 +399,8 @@ main.page-transition .rounded-3xl {
   .splash-copy,
   .splash-button,
   .splash-logo-header,
+  .splash-route-progress,
+  .splash-route-pin,
   .splash-progress-bar,
   main.page-transition > *,
   main.page-transition .rounded-3xl {
@@ -380,6 +409,10 @@ main.page-transition .rounded-3xl {
 
   .splash-logo-stage {
     display: none;
+  }
+
+  .splash-route-progress {
+    stroke-dashoffset: 0;
   }
 
   .splash-progress-bar {
