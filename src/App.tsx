@@ -15,6 +15,7 @@ import { DriverRidePage } from './pages/DriverRidePage'
 import { RequestsPage } from './pages/RequestsPage'
 import { WalletPage } from './pages/WalletPage'
 import { ProfilePage } from './pages/ProfilePage'
+import { UserProfilePage } from './pages/UserProfilePage'
 import { PreferencesPage } from './pages/PreferencesPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { RegistrationSuccessPage } from './pages/RegistrationSuccessPage'
@@ -75,9 +76,11 @@ export default function App() {
   else if (path === '/driver/rides') content = <DriverRidesPage />
   else if (path === '/driver/post') content = <PostRidePage />
   else {
+    const userProfile = path.match(/^\/user\/([^/]+)$/)
     const riderRide = path.match(/^\/rider\/ride\/([^/]+)$/)
     const driverRide = path.match(/^\/driver\/ride\/([^/]+)$/)
-    if (riderRide) content = <RiderRidePage rideId={decodeURIComponent(riderRide[1])} query={query} />
+    if (userProfile) content = <UserProfilePage userId={decodeURIComponent(userProfile[1])} />
+    else if (riderRide) content = <RiderRidePage rideId={decodeURIComponent(riderRide[1])} query={query} />
     else if (driverRide) content = <DriverRidePage rideId={decodeURIComponent(driverRide[1])} />
   }
 

@@ -67,6 +67,7 @@ export function RiderRidePage({ rideId, query }: { rideId: string; query: URLSea
         <Card className="p-4">
           <div className="flex items-center gap-3"><Avatar name={ride.driverName} userId={ride.driverId} /><div className="flex-1"><p className="font-semibold text-ink-900">{ride.driverName}</p><p className="text-xs text-gray-500">{ride.car.make} {ride.car.model} · {ride.car.color}</p></div><Badge tone="green">Verified</Badge></div>
           <div className="mt-3 rounded-xl bg-gray-50 p-3 text-xs leading-relaxed text-gray-600"><span className="font-semibold text-gray-700">Car:</span> {ride.car.plate} · {ride.car.emirate}<br /><span className="font-semibold text-gray-700">Seats:</span> {ride.car.seats} total</div>
+          <Button variant="ghost" className="mt-2 min-h-9 px-2 py-1 text-xs" aria-label={`View ${ride.driverName}'s profile`} onClick={() => navigate(`/user/${ride.driverId}`)}><Icon name="user" size={14} />View driver profile</Button>
         </Card>
 
         <Card>

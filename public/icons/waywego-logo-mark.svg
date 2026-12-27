@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">WayWeGo logo</title>
-  <desc id="desc">A route forming a W, ending in a green leaf.</desc>
+  <title id="title">WayWeGo chat bubble logo</title>
+  <desc id="desc">A cream speech bubble with a burgundy W and a green leaf.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8F2C3E"/>
-      <stop offset="1" stop-color="#2A1018"/>
-    </linearGradient>
-    <linearGradient id="route" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFF7F8"/>
-      <stop offset="1" stop-color="#F0BFC4"/>
+      <stop offset="0" stop-color="#A83B50"/>
+      <stop offset="1" stop-color="#4E1220"/>
     </linearGradient>
     <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#BBF7D0"/>
@@ -16,11 +12,10 @@
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#background)"/>
-  <circle cx="256" cy="256" r="180" fill="#FFFFFF" opacity="0.045"/>
-  <path d="M104 156 176 348 256 214 336 348 408 156" fill="none" stroke="url(#route)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M326 142C326 82 374 54 430 58c0 58-34 104-96 104Z" fill="url(#leaf)"/>
-  <path d="M334 162c22-36 50-64 86-86" fill="none" stroke="#14532D" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="104" cy="156" r="17" fill="#A7F3D0"/>
-  <circle cx="408" cy="156" r="17" fill="#F9E0E2"/>
-  <circle cx="256" cy="214" r="12" fill="#FFF7F8"/>
+  <path d="M128 88H384Q448 88 448 152V304Q448 368 384 368H296L256 424 224 368H128Q64 368 64 304V152Q64 88 128 88Z" fill="#FFF7F8"/>
+  <path d="M132 164 184 282 256 198 328 282 380 164" fill="none" stroke="#8F2C3E" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M348 120C348 72 390 54 442 62c-4 50-38 74-94 58Z" fill="url(#leaf)"/>
+  <path d="M354 126c22-30 48-52 82-70" fill="none" stroke="#14532D" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="132" cy="164" r="10" fill="#22C55E"/>
+  <circle cx="380" cy="164" r="10" fill="#F0BFC4"/>
 </svg>
