@@ -133,7 +133,7 @@ export function Modal({ title, children, onClose }: { title: string; children: R
     return () => window.removeEventListener('keydown', close)
   }, [onClose])
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink-900/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="app-modal fixed inset-0 z-50 flex items-end justify-center bg-ink-900/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
       <button type="button" className="absolute inset-0 cursor-default" onClick={onClose} aria-label="Close dialog" />
       <div className="relative w-full max-w-md rounded-[28px] bg-white p-5 shadow-float">
         <div className="mb-4 flex items-center justify-between">

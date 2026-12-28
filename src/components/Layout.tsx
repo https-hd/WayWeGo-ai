@@ -62,7 +62,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
       </div>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-ink-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="app-menu-overlay fixed inset-0 z-40 bg-ink-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" className="absolute inset-0" onClick={() => setMenuOpen(false)} aria-label="Close menu" />
           <aside className="absolute bottom-0 right-0 top-0 w-full max-w-xs overflow-y-auto rounded-l-[28px] bg-[#F6F7F2] p-5 shadow-float">
             <div className="mb-6 flex items-center justify-between">
