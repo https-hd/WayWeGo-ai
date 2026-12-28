@@ -28,14 +28,14 @@ export function AuthPage() {
 
   return (
     <div className="min-h-screen bg-[#F6F7F2] px-4 py-6">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto w-full">
         <div className="relative mb-5 overflow-hidden rounded-[30px] bg-brand-900 text-white shadow-float">
           <img src="./images/waywego-hero.jpg" alt="A scenic road ready for a shared journey" className="h-48 w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/35 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5">
             <LogoMark size={48} className="mb-3" />
             <h1 className="text-3xl font-bold tracking-tight">WayWeGo</h1>
-            <p className="mt-1 max-w-xs text-sm leading-relaxed text-brand-100">Sustainable carpooling for university students across the UAE.</p>
+            <p className="mt-1 text-sm leading-relaxed text-brand-100">Sustainable carpooling for university students across the UAE.</p>
           </div>
         </div>
         <Card className="p-5 sm:p-6">

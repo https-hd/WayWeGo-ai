@@ -86,7 +86,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
         </div>
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-          <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+          <div className="mx-auto flex w-full items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
             <div className="splash-logo-header flex items-center gap-2.5">
               <LogoMark size={44} />
               <span className="text-lg font-bold tracking-tight text-white">WayWeGo</span>
@@ -94,7 +94,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
             <button type="button" onClick={onComplete} className="splash-skip flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 bg-black/20 px-3 py-2 text-xs font-medium text-white/85 backdrop-blur-md transition hover:bg-white/15 hover:text-white">Skip</button>
           </div>
 
-          <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-end px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-8">
+          <div className="mx-auto flex w-full flex-1 flex-col justify-end px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-8">
             <div className="splash-copy">
               <div className="mb-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65" aria-label="Every emirate, one WayWeGo">
                 <span className="h-px w-8 bg-white/35" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
               </div>
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-300">Welcome to WayWeGo</p>
               <h1 className="text-[30px] font-medium leading-[1.18] tracking-[-0.02em] text-white sm:text-[34px]">Better journeys.<br />Together.</h1>
-              <p className="mt-3 max-w-[310px] text-sm font-normal leading-relaxed text-white/75">Find a ride, share the road, and make every trip across the UAE a little more connected.</p>
+              <p className="mt-3 text-sm font-normal leading-relaxed text-white/75">Find a ride, share the road, and make every trip across the UAE a little more connected.</p>
             </div>
             <button type="button" onClick={onComplete} className="splash-button mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#4e1220] shadow-lg transition hover:bg-brand-100">
               Let&apos;s go! <Icon name="forward" size={18} />

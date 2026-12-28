@@ -19,7 +19,6 @@
   --brand-soft: #fdf2f3;
   --brand-text: #8f2c3e;
   --focus-ring: rgba(173, 69, 85, 0.38);
-  --app-max-width: 430px;
 }
 
 html[data-theme='dark'] {
@@ -53,12 +52,6 @@ body,
 
 html {
   background: var(--app-bg);
-}
-
-/* Keep the browser experience phone-shaped on larger screens. */
-#root {
-  max-width: var(--app-max-width);
-  margin-inline: auto;
 }
 
 body {
@@ -357,14 +350,6 @@ html[data-theme='dark'] [class~='border-gray-100'] {
 @keyframes app-page-in {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.splash-screen,
-.app-menu-overlay,
-.app-modal {
-  width: 100%;
-  max-width: var(--app-max-width);
-  margin-inline: auto;
 }
 
 .splash-card {
