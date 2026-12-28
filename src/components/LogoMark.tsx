@@ -1,5 +1,5 @@
-const ROUTE_PATH = 'M164.8 96L208 296L256 160L304 296L347.2 96'
-const COVERED_PATH = 'M164.8 96L208 296L256 160'
+const ROUTE_PATH = 'M104 96L176 296L256 160L336 296L408 96'
+const COVERED_PATH = 'M104 96L176 296L256 160'
 
 export function LogoMark({ size = 40, className = '' }: { size?: number; className?: string }) {
   return (
@@ -38,14 +38,14 @@ export function SplashLogoMark({ size = 112, className = '' }: { size?: number; 
         <path className="logo-route-covered" d={COVERED_PATH} stroke="url(#splash-covered-route)" strokeWidth="22" pathLength={1} />
       </g>
       <g className="logo-start-node">
-        <circle cx="164.8" cy="96" r="24" fill="#F8F4F3" />
-        <circle cx="164.8" cy="96" r="16" fill="#8F2C3E" />
-        <circle cx="164.8" cy="96" r="6" fill="#F8F4F3" />
+        <circle cx="104" cy="96" r="24" fill="#F8F4F3" />
+        <circle cx="104" cy="96" r="16" fill="#8F2C3E" />
+        <circle cx="104" cy="96" r="6" fill="#F8F4F3" />
       </g>
       <g className="logo-route-node">
-        <circle cx="316.1" cy="240" r="22" fill="#160F12" />
-        <circle cx="316.1" cy="240" r="17" fill="#A7F3D0" />
-        <circle cx="316.1" cy="240" r="7" fill="#160F12" />
+        <circle cx="356.2" cy="240" r="34" fill="#160F12" />
+        <circle cx="356.2" cy="240" r="27" fill="#A7F3D0" />
+        <circle cx="356.2" cy="240" r="10" fill="#160F12" />
       </g>
     </svg>
   )
