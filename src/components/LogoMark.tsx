@@ -32,20 +32,22 @@ export function SplashLogoMark({ size = 112, className = '' }: { size?: number; 
           <stop offset="1" stopColor="#AD4555" />
         </linearGradient>
       </defs>
-      <g strokeLinecap="round" strokeLinejoin="round">
-        <path className="logo-casing" d={ROUTE_PATH} stroke="#160F12" strokeWidth="34" pathLength={1} />
-        <path className="logo-route-mint" d={ROUTE_PATH} stroke="#34D399" strokeWidth="22" pathLength={1} />
-        <path className="logo-route-covered" d={COVERED_PATH} stroke="url(#splash-covered-route)" strokeWidth="22" pathLength={1} />
-      </g>
-      <g className="logo-start-node">
-        <circle cx="104" cy="96" r="24" fill="#F8F4F3" />
-        <circle cx="104" cy="96" r="16" fill="#8F2C3E" />
-        <circle cx="104" cy="96" r="6" fill="#F8F4F3" />
-      </g>
-      <g className="logo-route-node">
-        <circle cx="356.2" cy="240" r="34" fill="#160F12" />
-        <circle cx="356.2" cy="240" r="27" fill="#A7F3D0" />
-        <circle cx="356.2" cy="240" r="10" fill="#160F12" />
+      <g transform="translate(4 64)">
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path className="logo-casing" d={ROUTE_PATH} stroke="#160F12" strokeWidth="34" pathLength={1} />
+          <path className="logo-route-mint" d={ROUTE_PATH} stroke="#34D399" strokeWidth="22" pathLength={1} />
+          <path className="logo-route-covered" d={COVERED_PATH} stroke="url(#splash-covered-route)" strokeWidth="22" pathLength={1} />
+        </g>
+        <g className="logo-start-node">
+          <circle cx="104" cy="96" r="24" fill="#F8F4F3" />
+          <circle cx="104" cy="96" r="16" fill="#8F2C3E" />
+          <circle cx="104" cy="96" r="6" fill="#F8F4F3" />
+        </g>
+        <g className="logo-route-node">
+          <circle cx="356.2" cy="240" r="34" fill="#160F12" />
+          <circle cx="356.2" cy="240" r="27" fill="#A7F3D0" />
+          <circle cx="356.2" cy="240" r="10" fill="#160F12" />
+        </g>
       </g>
     </svg>
   )
