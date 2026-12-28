@@ -505,7 +505,7 @@ main.page-transition .rounded-3xl {
 }
 
 /* Laptop and desktop screens keep a phone-sized app canvas. */
-@media (min-width: 768px) {
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   #root,
   .splash-screen,
   .app-menu-overlay,
