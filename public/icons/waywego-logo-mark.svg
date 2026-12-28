@@ -8,14 +8,14 @@
     </linearGradient>
   </defs>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M64 96L136 240Q144 272 160 288Q176 304 192 288L240 192Q256 160 272 192L320 288Q336 304 352 288Q368 272 376 240L448 96" stroke="#160F12" stroke-width="34"/>
-    <path d="M64 96L136 240Q144 272 160 288Q176 304 192 288L240 192Q256 160 272 192L320 288Q336 304 352 288Q368 272 376 240L448 96" stroke="#34D399" stroke-width="22"/>
-    <path d="M64 96L136 240Q144 272 160 288Q176 304 192 288L240 192Q256 160 272 192" stroke="url(#covered-route)" stroke-width="22"/>
+    <path d="M83.2 96L148 240Q155.2 272 169.6 288Q184 304 198.4 288L241.6 192Q256 160 270.4 192L313.6 288Q328 304 342.4 288Q356.8 272 364 240L428.8 96" stroke="#160F12" stroke-width="34"/>
+    <path d="M83.2 96L148 240Q155.2 272 169.6 288Q184 304 198.4 288L241.6 192Q256 160 270.4 192L313.6 288Q328 304 342.4 288Q356.8 272 364 240L428.8 96" stroke="#34D399" stroke-width="22"/>
+    <path d="M83.2 96L148 240Q155.2 272 169.6 288Q184 304 198.4 288L241.6 192Q256 160 270.4 192" stroke="url(#covered-route)" stroke-width="22"/>
   </g>
-  <circle cx="64" cy="96" r="24" fill="#F8F4F3"/>
-  <circle cx="64" cy="96" r="16" fill="#8F2C3E"/>
-  <circle cx="64" cy="96" r="6" fill="#F8F4F3"/>
-  <circle cx="376" cy="240" r="34" fill="#160F12"/>
-  <circle cx="376" cy="240" r="27" fill="#A7F3D0"/>
-  <circle cx="376" cy="240" r="10" fill="#160F12"/>
+  <circle cx="83.2" cy="96" r="24" fill="#F8F4F3"/>
+  <circle cx="83.2" cy="96" r="16" fill="#8F2C3E"/>
+  <circle cx="83.2" cy="96" r="6" fill="#F8F4F3"/>
+  <circle cx="364" cy="240" r="34" fill="#160F12"/>
+  <circle cx="364" cy="240" r="27" fill="#A7F3D0"/>
+  <circle cx="364" cy="240" r="10" fill="#160F12"/>
 </svg>
