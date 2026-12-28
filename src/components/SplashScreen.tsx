@@ -1,6 +1,6 @@
 import { useEffect, type CSSProperties } from 'react'
 import { Icon } from './Icon'
-import { LogoMark } from './LogoMark'
+import { LogoMark, SplashLogoMark } from './LogoMark'
 
 const LOGO_DURATION = 2000
 const ROUTE_DELAY = LOGO_DURATION
@@ -79,7 +79,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
 
         <div className="splash-logo-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6" aria-hidden="true">
           <div className="flex flex-col items-center text-center">
-            <LogoMark size={112} />
+            <SplashLogoMark size={112} />
             <span className="mt-4 text-2xl font-bold tracking-tight text-white">WayWeGo</span>
             <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65">Better journeys. Together.</span>
           </div>
