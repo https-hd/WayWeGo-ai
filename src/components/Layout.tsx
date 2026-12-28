@@ -33,7 +33,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
 
   return (
     <div className="min-h-screen min-h-[100dvh] bg-[#e9efe8]">
-      <div className="relative mx-auto min-h-screen min-h-[100dvh] w-full max-w-none bg-[#F6F7F2] shadow-sm sm:max-w-md">
+      <div className="relative mx-auto min-h-screen min-h-[100dvh] w-full bg-[#F6F7F2] shadow-sm">
         <div className="flex items-center justify-between px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <button type="button" onClick={() => go('/')} className="flex items-center gap-2.5 text-left" aria-label="WayWeGo home">
             <LogoMark size={44} />
@@ -45,7 +45,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
           <button type="button" onClick={() => setMenuOpen(true)} className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e3ebe3] bg-white text-ink-700 shadow-card transition hover:bg-brand-50" aria-label="Open menu"><Icon name="menu" /></button>
         </div>
         <main className="page-transition pb-[calc(7rem+env(safe-area-inset-bottom))]">{children}</main>
-        <nav className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center justify-around rounded-[26px] border border-white/70 bg-white/90 p-2 shadow-float backdrop-blur-xl" aria-label="Main navigation">
+        <nav className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-around rounded-[26px] border border-white/70 bg-white/90 p-2 shadow-float backdrop-blur-xl" aria-label="Main navigation">
           {navItems.map((item) => (
             <button
               type="button"
@@ -62,9 +62,9 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
       </div>
 
       {menuOpen && (
-        <div className="app-menu-overlay fixed inset-0 z-40 bg-ink-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="fixed inset-0 z-40 bg-ink-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" className="absolute inset-0" onClick={() => setMenuOpen(false)} aria-label="Close menu" />
-          <aside className="absolute bottom-0 right-0 top-0 w-full max-w-xs overflow-y-auto rounded-l-[28px] bg-[#F6F7F2] p-5 shadow-float">
+          <aside className="absolute bottom-0 right-0 top-0 w-full overflow-y-auto rounded-l-[28px] bg-[#F6F7F2] p-5 shadow-float">
             <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Avatar name={user.name} size="xl" userId={user.id} src={user.avatarUrl} />

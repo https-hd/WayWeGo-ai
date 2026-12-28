@@ -133,9 +133,9 @@ export function Modal({ title, children, onClose }: { title: string; children: R
     return () => window.removeEventListener('keydown', close)
   }, [onClose])
   return (
-    <div className="app-modal fixed inset-0 z-50 flex items-end justify-center bg-ink-900/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink-900/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
       <button type="button" className="absolute inset-0 cursor-default" onClick={onClose} aria-label="Close dialog" />
-      <div className="relative w-full max-w-md rounded-[28px] bg-white p-5 shadow-float">
+      <div className="relative w-full rounded-[28px] bg-white p-5 shadow-float">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold tracking-tight text-ink-900">{title}</h2>
           <button type="button" onClick={onClose} className="rounded-full p-2 text-gray-500 hover:bg-gray-100" aria-label="Close"><Icon name="close" /></button>
@@ -168,7 +168,7 @@ function ToastItem({ toast }: { toast: Toast }) {
 
 export function ToastStack() {
   const toasts = useAppStore((state) => state.toasts)
-  return <div className="pointer-events-none fixed left-1/2 top-3 z-[60] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4">{toasts.map((toast) => <ToastItem key={toast.id} toast={toast} />)}</div>
+  return <div className="pointer-events-none fixed left-1/2 top-3 z-[60] flex w-full -translate-x-1/2 flex-col gap-2 px-4">{toasts.map((toast) => <ToastItem key={toast.id} toast={toast} />)}</div>
 }
 
 export function PreferenceToggles({ prefs, onChange }: { prefs: Preferences; onChange: (prefs: Preferences) => void }) {

@@ -270,7 +270,7 @@ export function RegistrationFlow({ onCancel }: { onCancel: () => void }) {
 
   return (
     <div className="min-h-screen bg-[#F6F7F2] px-4 py-5">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto w-full">
         <PageHeader
           title="Registration"
           subtitle={`Step ${stepIndex + 1} of ${steps.length} · ${stepTitles[step]}`}

@@ -7,7 +7,7 @@ export function RegistrationSuccessPage() {
   const user = useCurrentUser()
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F6F7F2] px-4 py-8">
-      <div className="w-full max-w-sm">
+      <div className="w-full">
         <Card className="p-7 text-center shadow-float" >
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
             <Icon name="user" size={38} />
