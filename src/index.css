@@ -503,3 +503,24 @@ main.page-transition .rounded-3xl {
     transform: scaleX(1);
   }
 }
+
+/* Laptop and desktop screens keep a phone-sized app canvas. */
+@media (min-width: 768px) {
+  #root,
+  .splash-screen,
+  .app-menu-overlay,
+  .app-modal {
+    width: 100%;
+    max-width: 430px;
+    margin-inline: auto;
+  }
+
+  nav[aria-label='Main navigation'],
+  .app-toast-stack {
+    max-width: 398px;
+  }
+
+  .app-modal {
+    align-items: flex-end;
+  }
+}
