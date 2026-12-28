@@ -1,13 +1,14 @@
 /* WayWeGo app-shell service worker. External map tiles are never cached here. */
-const CACHE_NAME = 'waywego-shell-v30'
+const CACHE_NAME = 'waywego-shell-v31'
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/waywego-logo-mark.svg',
-  './icons/waywego-logo-192.png',
-  './icons/waywego-logo-512.png',
-  './icons/waywego-logo-maskable-512.png',
+  './icons/waywego-icon-192.png',
+  './icons/waywego-icon-512.png',
+  './icons/waywego-icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
   './images/waywego-profile-jen.jpg',
   './images/waywego-intro.jpg',
   './images/waywego-home-bmw-friends-final.jpg',
