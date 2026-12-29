@@ -120,7 +120,7 @@ class SVG:
         self.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">{s}</linearGradient>')
     def save(self, path, h=None):
         if h is None:
-            h = int(self._maxy + 56)
+            h = int(self._maxy + 24)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{h}" '
                f'viewBox="0 0 {self.w} {h}">'
                f'<defs>{"".join(self.defs)}</defs>'
@@ -335,8 +335,7 @@ def page3():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 40.12
-
+    y += hh + 16.9
     # ---- persona card
     y = section_title(s, y, "THE PERSONA", "Ethan, in one card",
                       "Built with Cooper's goal-directed method: one archetypal user, designed for relentlessly.")
@@ -422,8 +421,7 @@ def page3():
         s.text(fx + off, fy, fr, 14.5, False, BODY)
         fy += 28.32
     s.g_close()
-    y += ch_ + 54.28
-
+    y += ch_ + 22.8
     # ---- how ethan was built + placeholder
     s.g_open("How the persona was built")
     row_h= 295.00
@@ -455,8 +453,7 @@ def page3():
             s.poly([(x0 + bw2 + 30, byy + 78), (x0 + bw2 + 42, byy + 84), (x0 + bw2 + 30, byy + 90)], fill=SOFT2)
     s.text(M, y + row_h + 18, "Goal-directed design (Cooper): we didn't design for \u201Cusers\u201D — we designed for Ethan, then checked it against every story.", 14, False, MUTED)
     s.g_close()
-    y += row_h + 77.88
-
+    y += row_h + 32.7
     # ---- monday scenario band
     s.g_open("A Monday in Ethan's life")
     bh2= 224.20
@@ -470,8 +467,7 @@ def page3():
                   "and earned his first eco credits. This is the journey we mapped — one he'd actually take.", f, CW - 96):
         s.text(M + 40, yy, l, 16.5, False, BODY); yy += 31.86
     s.g_close()
-    y += bh2 + 66.08
-
+    y += bh2 + 27.8
     # ---- user stories
     y = section_title(s, y, "USER STORIES", "From Ethan's world, eight promises",
                       "Every story is tied to an objective from page 01. If a story didn't serve an objective, it didn't make the cut.")
@@ -514,8 +510,7 @@ def page3():
         s.rect(x0 + 26, y0 + gh2 - 38, ow_, 24, 12, fill=BG, stroke=LINE, sw=1)
         s.text(x0 + 37, y0 + gh2 - 34, obj, 11, True, MUTED)
     s.g_close()
-    y += 4.72 * (gh2 + 23.60) + 51.92
-
+    y += 4.72 * (gh2 + 23.60) + 21.8
     # ---- journey map
     y = section_title(s, y, "JOURNEY MAP", "Ethan's Monday, end to end",
                       "What he does, what he thinks, how he feels — and where WayWeGo earns its place in his week.")
@@ -578,7 +573,7 @@ def page3():
     s.line([(W / 2 - 180, ry + 22), (W / 2 + 180, ry + 22)], SOFT2, 3)
     s.poly([(W / 2 - 180, ry + 16), (W / 2 - 196, ry + 22), (W / 2 - 180, ry + 28)], fill=SOFT2)
     s.g_close()
-    y += 2.36 * (jh + 66.08) + 35.40
+    y += 2.36 * (jh + 66.08) + 15.0
     footer(s, y, "Ethan\u2019s world, mapped end to end.", "Next — turning Ethan\u2019s stories into screens: features & information architecture.")
     s.save("behance/section3.svg")
 
@@ -642,8 +637,7 @@ def page4():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 40.12
-
+    y += hh + 16.9
     # ---- feature generation
     y = section_title(s, y, "FEATURE GENERATION", "Six features earned their place",
                       "No feature made it in without a receipt: the research finding behind it, and the hypotheses it serves.")
@@ -688,8 +682,7 @@ def page4():
         s.rect(x0 + 26, y0 + fh_ - 40, hw, 26, 13, fill=BG, stroke=LINE, sw=1)
         s.text(x0 + 37, y0 + fh_ - 34, hyps, 11.5, True, col)
     s.g_close()
-    y += 2.36 * (fh_ + 25.96) + 47.20
-
+    y += 2.36 * (fh_ + 25.96) + 19.8
     # ---- driver side
     s.g_open("Driver side")
     s.text(M, y, "AND THE OTHER SIDE OF THE APP", 12.5, True, MAROON, spacing="2")
@@ -810,7 +803,7 @@ def page4():
     s.text(W - M - 404, y + 48, "figma.com/proto — Mid-Fidelity-V1", 14.5, True, MAROON)
     s.text(W - M - 404, y + 92, "file Yy6GiGjt7mjARybH4nbQiL · node 1417.583", 12, False, MUTED)
     s.g_close()
-    y += bh3 + 54.28
+    y += bh3 + 22.8
     footer(s, y, "The blueprint is set.", "Next — low-fi sketches to the tested prototype: the design process.")
     s.save("behance/section4.svg")
 
@@ -877,8 +870,7 @@ def page5():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 40.12
-
+    y += hh + 16.9
     # ---- three rounds strip
     y = section_title(s, y, "THE LOOP", "Three rounds, one question each")
     s.g_open("Three rounds")
@@ -907,8 +899,7 @@ def page5():
             s.line([(x0 + rw + 6, y + 150), (x0 + rw + 26, y + 150)], SOFT2, 3)
             s.poly([(x0 + rw + 22, y + 144), (x0 + rw + 32, y + 150), (x0 + rw + 22, y + 156)], fill=SOFT2)
     s.g_close()
-    y += rh + 56.64
-
+    y += rh + 23.8
     # ---- low-fi
     y = section_title(s, y, "ROUND 01 — LOW-FI", "Paper first, always",
                       "Twelve screens sketched before a single pixel was styled. The goal was flow, not beauty.")
@@ -1003,7 +994,7 @@ def page5():
         if i > 0:
             s.line([(M + 34 + (i-1) * tw5 + tw5 - 20, y + 52), (M + 34 + (i-1) * tw5 + tw5 - 20, y + 104)], SOFT2, 2)
     s.g_close()
-    y += bh5 + 56.64
+    y += bh5 + 23.8
     footer(s, y, "Designed, wired, ready to test.", "Next — how the tests went, and what students taught us.")
     s.save("behance/section5.svg")
 
@@ -1048,8 +1039,7 @@ def page6():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 40.12
-
+    y += hh + 16.9
     # ---- how we ran it
     y = section_title(s, y, "THE SETUP", "Ten sessions, run properly",
                       "Two sessions per team member, every one with signed consent, an info sheet and a debrief.")
@@ -1072,8 +1062,7 @@ def page6():
         for l in wrap(t2, F(13), tw - 48):
             s.text(x0 + 24, ly, l, 13, False, SUB); ly += 21.24
     s.g_close()
-    y += th + 56.64
-
+    y += th + 23.8
     # ---- five scenarios
     y = section_title(s, y, "THE SCENARIOS", "Five errands, not five demos",
                       "Each scenario was a real errand a student would run — success meant finishing it, not admiring screens.")
@@ -1103,8 +1092,7 @@ def page6():
         for l in wrap(t2, F(12.5), sw2 - 44):
             s.text(x0 + 22, ly, l, 12.5, False, SUB); ly += 21.24
     s.g_close()
-    y += sh2 + 54.28
-
+    y += sh2 + 22.8
     # ---- what we measured
     s.g_open("Metrics")
     mh2= 247.80
@@ -1130,8 +1118,7 @@ def page6():
         s.text(qx + 22, qly, qtxt, 14, False, BODY)
         qly += 30.68
     s.g_close()
-    y += mh2 + 54.28
-
+    y += mh2 + 22.8
     # ---- a moment we kept
     s.g_open("A moment we kept")
     bh6= 247.80
@@ -1151,8 +1138,7 @@ def page6():
     s.text(nx + 20, y + 120, "project: watch what people", 14, True, MAROON)
     s.text(nx + 20, y + 142, "do, not what they say.", 14, True, MAROON)
     s.g_close()
-    y += bh6 + 54.28
-
+    y += bh6 + 22.8
     # ---- SUS
     y = section_title(s, y, "THE SCORECARD", "System Usability Scale",
                       "The standard 10-question, 5-point Likert survey after every session.")
@@ -1174,8 +1160,7 @@ def page6():
         cyy += 49.56
     s.text(rx, y + sh3 - 40, "Majority, SUS verbal responses", 11.5, False, MUTED)
     s.g_close()
-    y += sh3 + 47.20
-
+    y += sh3 + 19.8
     # ---- recommendations
     y = section_title(s, y, "THE FIX LIST", "What students told us to change",
                       "Seven concrete requests came out of ten sessions — every one got fixed in the revised prototype (page 08).")
@@ -1199,12 +1184,11 @@ def page6():
         for l in wrap(t2, F(13), rw2 - 44):
             s.text(x0 + 22, ly, l, 13, False, SUB); ly += 21.24
     s.g_close()
-    y += 3.54 * (rh2 + 23.60) + 35.40
-
+    y += 3.54 * (rh2 + 23.60) + 15.0
     # ---- placeholder
     placeholder(s, M, y, CW, 240,
                 "Testing photos & session notes", "Consent forms, session recordings, Miro notes — replace in Figma")
-    y += 283.20 + 54.28
+    y += 283.20 + 22.8
     footer(s, y, "Tested by ten students.", "Next — four industry experts weigh in: the cognitive walkthrough.")
     s.save("behance/section6.svg")
 
@@ -1246,8 +1230,7 @@ def page7():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 40.12
-
+    y += hh + 16.9
     # ---- setup band
     y = section_title(s, y, "THE SETUP", "One campus afternoon, four breakouts")
     s.g_open("Setup band")
@@ -1269,8 +1252,7 @@ def page7():
         if i > 0:
             s.line([(M + i * cw7, y + 30), (M + i * cw7, y + 120)], LINE, 1)
     s.g_close()
-    y += bh7 + 56.64
-
+    y += bh7 + 23.8
     # ---- roles
     y = section_title(s, y, "THE ROLES", "Nobody improvised",
                       "Every breakout ran on three assigned roles — set before the session, so the walkthrough stayed disciplined.")
@@ -1291,8 +1273,7 @@ def page7():
         for l in wrap(t2, F(14), rw3 - 52):
             s.text(x0 + 26, ly, l, 14, False, SUB); ly += 24.78
     s.g_close()
-    y += rh3 + 56.64
-
+    y += rh3 + 23.8
     # ---- the four questions
     s.g_open("Walkthrough questions")
     bh8= 151.04
@@ -1310,8 +1291,7 @@ def page7():
         if i > 0:
             s.line([(M + 34 + (i-1) * qw + qw - 24, y + 44), (M + 34 + (i-1) * qw + qw - 24, y + 96)], SOFT2, 2)
     s.g_close()
-    y += bh8 + 56.64
-
+    y += bh8 + 23.8
     # ---- the tasks
     y = section_title(s, y, "THE TASKS", "Four journeys, no hints",
                       "The experts saw the prototype cold. Each task covered a lane we had tested with students — or hadn't.")
@@ -1347,8 +1327,7 @@ def page7():
             s.text(x0 + 34, cyy7, cl, 11, True, MUTED)
             cyy7 += 18
     s.g_close()
-    y += th7 + 56.64
-
+    y += th7 + 23.8
     # ---- what they flagged
     y = section_title(s, y, "WHAT THEY FLAGGED", "Where the pros tripped",
                       "Every flag came with a task and a reason. These became the backbone of the revised prototype.")
@@ -1390,8 +1369,7 @@ def page7():
                 ly2 += 23.60
             ly = max(ly2, ly + 34) + 14
     s.g_close()
-    y += 495.60 + 51.92
-
+    y += 495.60 + 21.8
     # ---- agreement band
     s.g_open("Agreement band")
     bh9= 151.04
@@ -1406,12 +1384,11 @@ def page7():
         if i > 0:
             s.line([(M + 34 + (i-1) * aw + aw - 30, y + 46), (M + 34 + (i-1) * aw + aw - 30, y + 96)], GLINE, 2)
     s.g_close()
-    y += bh9 + 51.92
-
+    y += bh9 + 21.8
     # ---- placeholder
     placeholder(s, M, y, CW, 240,
                 "Walkthrough evidence", "Session photos, task cards, expert notes — replace in Figma")
-    y += 283.20 + 54.28
+    y += 283.20 + 22.8
     footer(s, y, "Evaluated by the pros.", "Next — every flag becomes a fix: the revised prototype.")
     s.save("behance/section7.svg")
 
@@ -1447,8 +1424,7 @@ def page8():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 40.12
-
+    y += hh + 16.9
     # ---- source band
     s.g_open("Where the fixes came from")
     bh10= 141.60
@@ -1466,8 +1442,7 @@ def page8():
     s.text(W - M - 40, y + 30, "fix rate: 100% of", 13, False, MUTED, anchor="end")
     s.text(W - M - 40, y + 50, "recommended changes", 13, False, MUTED, anchor="end")
     s.g_close()
-    y += bh10 + 54.28
-
+    y += bh10 + 22.8
     # ---- the 12 changes
     y = section_title(s, y, "THE CHANGES", "Twelve fixes, before \u2192 after",
                       "Each tagged with who asked for it — students, experts, or both agreeing.")
@@ -1541,8 +1516,7 @@ def page8():
         for l in wrap(note, F(13), gw8 - 52):
             s.text(x0 + 26, ly, l, 13, False, SUB); ly += 21.24
     s.g_close()
-    y += 7.08 * (ch8 + 23.60) + 40.12
-
+    y += 7.08 * (ch8 + 23.60) + 16.9
     # ---- before/after placeholders
     s.g_open("Before and after screens")
     s.text(M, y, "SEE IT YOURSELF", 12.5, True, MAROON, spacing="2")
@@ -1582,7 +1556,7 @@ def page8():
         for l in wrap(t2, F(14), pw9 - 52):
             s.text(x0 + 26, ly, l, 14, False, SUB); ly += 24.78
     s.g_close()
-    y += ph9 + 56.64
+    y += ph9 + 23.8
     footer(s, y, "Revised, aligned, ready.", "Next — the payoff: W Rewards and the sustainability story.")
     s.save("behance/section8.svg")
 

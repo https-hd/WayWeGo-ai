@@ -112,7 +112,7 @@ class SVG:
         s = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops)
         self.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">{s}</linearGradient>')
     def save(self, path):
-        h = int(self._maxy + 48) if self._maxy > 0 else self.h
+        h = int(self._maxy + 24) if self._maxy > 0 else self.h
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{h}" '
                f'viewBox="0 0 {self.w} {h}">'
                f'<defs>{"".join(self.defs)}</defs>'
@@ -324,8 +324,7 @@ def build_s1():
     panel_x = W - M - 36 - pw_full; py0 = y + (hh - ph_full) // 2
     s.rect(panel_x, py0, pw_full, ph_full, 18, fill="#ffffff")
     s.image(panel_x + ppad, py0 + ppad, panel_w, ih, buf.getvalue())
-    y += hh + 40.12
-
+    y += hh + 16.9
     # intro
     y = sec_head(s, y, "INTRODUCTION", "What is WayWeGo?",
                  "Simple idea, real problem. Built for students who commute every day.")
@@ -358,8 +357,7 @@ def build_s1():
         for l in wrap(t2, F(12.5), fact_w - 92):
             s.text(fx0 + 76, ly, l, 12.5, False, MUTED); ly += 20.06
         fy = max(ly + 18, fy + 78)
-    y += 316.24 + 40.12
-
+    y += 316.24 + 16.9
     # problems
     y = sec_head(s, y, "PROBLEM STATEMENT", "Why students need a better commute",
                  "Traffic in Dubai and Sharjah is not just a delay. It costs time, money, and health.")
@@ -398,8 +396,7 @@ def build_s1():
         s.rect(x0 + 24, sy, sw_, 54, 12, fill=cbg2)
         s.text(x0 + 36, sy + 9, s1, 13, True, "#ffffff")
         s.text(x0 + 36, sy + 30, s2, 10.5, False, blend("#ffffff", cbg2, 0.35))
-    y += ph + 25.96
-
+    y += ph + 15.0
     # compare strip
     ch= 438.96
     s.rect(M, y, CW, ch, 22, fill=blend(SOFT, "#ffffff", 0.5), stroke=LINE, sw=1)
@@ -426,8 +423,7 @@ def build_s1():
         s.circle(lx + 5, ly + 5, 5, fill=c)
         s.text(lx + 18, ly - 3, lbl, 13, True, SUB)
         lx += tl(lbl, F(13, True)) + 56
-    y += ch + 40.12
-
+    y += ch + 16.9
     # objectives
     y = sec_head(s, y, "OBJECTIVES", "What WayWeGo must do well",
                  "Eight goals from research. Every screen and feature was tested against them.")
@@ -451,8 +447,7 @@ def build_s1():
         ly = y0 + 48
         for l in wrap(t2, F(13), ow - 96):
             s.text(x0 + 70, ly, l, 13, False, MUTED); ly += 21.24
-    y += 4.72 * (oh + 14.16) + 40.12
-
+    y += 4.72 * (oh + 14.16) + 16.9
     # target market
     y = sec_head(s, y, "TARGET MARKET", "Start with students. Grow to everyone.",
                  "Students first — because they commute daily and give honest feedback.",
@@ -476,8 +471,7 @@ def build_s1():
         tf = F(11.5, True); twd = tl(tag, tf) + 20
         s.rect(x0 + 26, ly + 10, twd, 26, 13, fill=tagc)
         s.text(x0 + 36, ly + 16, tag, 11.5, True, "#ffffff")
-    y += mh + 40.12
-
+    y += mh + 16.9
     # business model
     y = sec_head(s, y, "BUSINESS MODEL", "Free to use. Fair to run.",
                  "Simple model, built for students first.")
@@ -494,7 +488,7 @@ def build_s1():
         ly = y + 128
         for l in wrap(t2, F(13), bw3 - 56):
             s.text(x0 + bw3 / 2, ly, l, 13, False, MUTED, anchor="middle"); ly += 22.42
-    y += bh + 42.48
+    y += bh + 17.8
     footer(s, y, "WayWeGo — Your seat is waiting.",
            "Next: Research — how we listened to students before designing anything.")
     s.save("behance/section1.svg")
@@ -540,8 +534,7 @@ def build_s2():
         ic(s, tx + 44, ty + thh / 2 - 8, 18, MAROON if i % 2 == 0 else GREEN)
         s.text(tx + 78, ty + thh / 2 - 24, t1, 14, True, INK)
         s.text(tx + 78, ty + thh / 2 + 2, t2, 12, False, MUTED)
-    y += hh + 40.12
-
+    y += hh + 16.9
     y = sec_head(s, y, "RESEARCH PROCESS", "How the research ran",
                  "Six steps, from a raw problem to design requirements.")
     steps = [
@@ -571,8 +564,7 @@ def build_s2():
         ly = y0 + 116
         for l in wrap(body, F(13.5), sw3 - 48):
             s.text(x0 + 24, ly, l, 13.5, False, SUB); ly += 23.60
-    y += 2.36 * (shh + 21.24) + 40.12
-
+    y += 2.36 * (shh + 21.24) + 16.9
     # stat band
     bh = 132
     s.rect(M, y, CW, bh, 22, fill=DARK)
@@ -585,8 +577,7 @@ def build_s2():
         s.text(sx, y + 82, lbl, 13, False, blend("#ffffff", DARK, 0.3), anchor="middle")
         if i > 0:
             s.line([(M + i * colw, y + 30), (M + i * colw, y + 102)], blend("#ffffff", DARK, 0.72), 1)
-    y += bh + 40.12
-
+    y += bh + 16.9
     # key finding
     fh_= 354.00
     s.rect(M, y, CW, fh_, 22, fill=CARD, stroke=LINE, sw=1)
@@ -606,8 +597,7 @@ def build_s2():
         s.circle(bx + 9, by + 11, 9, fill=GSOFT)
         s.text(bx + 5, by + 4, "✓", 11, True, GREEN)
         s.text(bx + 30, by, txt, 14, False, BODY)
-    y += fh_ + 40.12
-
+    y += fh_ + 16.9
     y = sec_head(s, y, "FROM FINDINGS TO FEATURES", "Every insight became a feature",
                  "Research didn't sit in a report — it turned into the app's core.")
     conns = [
@@ -632,7 +622,7 @@ def build_s2():
         tf = F(10.5, True)
         s.rect(x0 + 24, y + chh - 34, tl("Feature", tf) + 20, 24, 12, fill=SOFT)
         s.text(x0 + 32, y + chh - 30, "Feature", 10.5, True, MAROON)
-    y += chh + 42.48
+    y += chh + 17.8
     footer(s, y, "Research done. Requirements locked.",
            "Next: Persona, user stories & journey map — meet Ethan.")
     s.save("behance/section2.svg")
