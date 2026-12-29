@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo — 03 Persona, User Stories & Journey Map</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:26px}
+  .id-card{width:100%;max-width:340px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(45,16,24,.12)}
+  .id-top{display:flex;align-items:center;gap:14px}
+  .avatar{width:58px;height:58px;border-radius:50%;background:var(--soft);border:1px solid var(--soft2);display:grid;place-items:center;font-weight:800;font-size:19px;color:var(--maroon)}
+  .id-top b{display:block;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+  .id-top span{font-size:13px;color:var(--muted)}
+  .id-rows{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .id-rows div{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .id-rows div:last-child{border-bottom:none;padding-bottom:0}
+  .id-rows span{color:var(--muted)}
+  .id-rows b{color:var(--ink);font-weight:600;text-align:right}
+  .id-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .id-tags span{font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--soft2);color:var(--maroon-dark);border-radius:999px;padding:5px 10px}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* persona card */
+  .persona{display:grid;grid-template-columns:1.1fr 1fr .95fr;gap:18px}
+  .p-id{padding:24px;background:linear-gradient(180deg,#fff,#fdf2f3)}
+  .p-id .id-top b{font-size:22px}
+  .p-quote{margin-top:18px;background:var(--maroon-dark);color:#fff;border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.5}
+  .p-quote b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
+  .p-list h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px}
+  .p-list{padding:24px}
+  .p-list ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .p-list li{display:flex;gap:10px;font-size:14px;color:#4a3a3f;line-height:1.5}
+  .p-list li svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px}
+  .mots{margin-top:22px}
+  .mots .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .mots span{font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:6px 11px}
+  .p-frust h3{color:var(--amber)}
+
+  /* built steps */
+  .built{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .bstep{padding:20px;text-align:left}
+  .bstep .n{width:34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:12px}
+  .bstep b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
+  .bstep span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);font-style:normal;text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
+  /* image placeholders — drop your own image in behance/assets/ with the exact filename */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:230px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.wide{min-height:300px}
+
+  /* user stories */
+  .stories{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .story{padding:20px 22px}
+  .story .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .story .n{font-size:13px;font-weight:800;color:var(--maroon)}
+  .story .role{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
+  .story .role.rider{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .story .role.driver{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .story .role.both{background:#fff7ed;color:var(--amber);border:1px solid #fed7aa}
+  .story p{font-size:14.5px;color:#3f3338;line-height:1.55}
+  .story p b{color:var(--maroon-dark)}
+  .story .obj{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+  /* journey map */
+  .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stage{padding:20px}
+  .stage .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .stage .st{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon)}
+  .stage .mood{font-size:11px;font-weight:700;border-radius:999px;padding:4px 9px}
+  .stage .mood.a{background:#fff7ed;color:var(--amber);border:1px solid #fed7aa}
+  .stage .mood.c{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .stage .mood.g{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .stage h3{font-size:17px;letter-spacing:-.015em;margin-bottom:8px}
+  .stage .does{font-size:13px;color:#4a3a3f;line-height:1.5}
+  .stage .does b{color:var(--maroon-dark)}
+  .stage .gap{margin-top:10px;font-size:13px;color:#4a3a3f;line-height:1.5}
+  .stage .gap b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
+  .stage .ans{margin-top:10px;background:var(--green-soft);border:1px solid var(--green-line);border-radius:12px;padding:9px 12px;font-size:12.5px;color:#065f46;line-height:1.45}
+  .stage .ans b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .persona,.stories,.journey{grid-template-columns:1fr}
+    .built{grid-template-columns:1fr 1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Persona · Meet Ethan</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">03 &nbsp;·&nbsp; Persona &amp; User Stories</span>
+        <h1>Meet Ethan.<br /><em>Design for him.</em></h1>
+        <p>Fifty surveys and ten interviews later, the same person kept showing up in our data. So we gave him a name, a face, and a Monday — then designed every screen that follows to survive his commute.</p>
+        <div class="hero-meta">
+          <span>Cooper's goal-directed method</span>
+          <span>8 user stories</span>
+          <span>6-stage journey</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="id-card">
+          <div class="id-top">
+            <div class="avatar">EK</div>
+            <div><b>Ethan Kapoor</b><span>The commuter we designed for</span></div>
+          </div>
+          <div class="id-rows">
+            <div><span>Age</span><b>21</b></div>
+            <div><span>Studies</span><b>Computer Science</b></div>
+            <div><span>Campus</span><b>Middlesex University Dubai</b></div>
+            <div><span>Lives</span><b>Sharjah · 35 km out</b></div>
+            <div><span>Drives</span><b>5 days a week</b></div>
+          </div>
+          <div class="id-tags">
+            <span>Phone-first</span><span>Plans Sundays</span><span>Part-time job</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- The persona -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">The Persona</span><h2>Ethan, in one card</h2></div>
+      <p>Built with Cooper's goal-directed method: one archetypal user, designed for relentlessly.</p>
+    </div>
+    <div class="persona">
+      <div class="card p-id">
+        <div class="id-top">
+          <div class="avatar">EK</div>
+          <div><b>Ethan Kapoor</b><span>21 · Computer Science student</span></div>
+        </div>
+        <div class="id-rows">
+          <div><span>University</span><b>Middlesex University Dubai</b></div>
+          <div><span>Lives in</span><b>Sharjah · 35 km to campus</b></div>
+          <div><span>Licence</span><b>Valid UAE driving licence</b></div>
+        </div>
+        <div class="p-quote">
+          <b>In his words</b>
+          "I don't mind sharing my car. I mind arriving late or driving tired anyway."
+        </div>
+      </div>
+      <div class="card p-list">
+        <h3>Goals</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Get to campus on time — without the day starting inside a traffic jam</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Keep the monthly fuel budget alive</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Know who he rides with before booking</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Make the commute hours feel worth it</li>
+        </ul>
+        <div class="mots">
+          <h3>Motivations</h3>
+          <div class="chips">
+            <span>Save money</span><span>Green that pays back</span><span>Good company</span><span>Control &amp; safety</span>
+          </div>
+        </div>
+      </div>
+      <div class="card p-list p-frust">
+        <h3>Frustrations</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Driving alone five days a week</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Paying the full petrol bill for a car with three empty seats</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Carpool WhatsApp groups — no roster, no backup plan</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Apps that move cars, not people</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Booking flows that ignore music, A/C and no-smoking needs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How Ethan was built -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">How Ethan Was Built</span><h2>From data, not imagination</h2></div>
+      <p>Every trait traces back to a survey cluster, an interview quote, or a behavioural map.</p>
+    </div>
+    <div class="built">
+      <div class="card bstep"><span class="n">1</span><b>50 surveys</b><span>quantitative clustering in Excel</span></div>
+      <div class="card bstep"><span class="n">2</span><b>10 interviews</b><span>transcribed, coded by behaviour</span></div>
+      <div class="card bstep"><span class="n">3</span><b>One archetype</b><span>goals, plans, frustrations held in common</span></div>
+      <div class="card bstep"><span class="n">4</span><b>Design for him</b><span>if it works for Ethan, it scales</span></div>
+    </div>
+    <div class="ph" style="margin-top:16px">
+      <img src="assets/ethan-persona-board.png" alt="Ethan persona board" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — Persona board</b>
+        <span class="file">behance/assets/ethan-persona-board.png</span>
+        <span>Drop your Miro persona board here with this exact filename and it swaps in automatically.</span>
+      </div>
+    </div>
+    <p class="caption">Goal-directed design (Cooper): we didn't design for "users" — <b>we designed for Ethan</b>, then checked it against every story.</p>
+  </section>
+
+  <!-- User stories -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">User Stories</span><h2>From Ethan's world, eight promises</h2></div>
+      <p>Every story is tied to an objective from page 01 — if it served none, it didn't make the cut.</p>
+    </div>
+    <div class="stories">
+      <div class="card story">
+        <div class="top"><span class="n">01</span><span class="role rider">Rider</span></div>
+        <p>As a rider, I want to <b>search rides by route, date, time and seats</b> — so planning my week takes minutes, not mornings.</p>
+        <span class="obj">Objectives 1 · 7</span>
+      </div>
+      <div class="card story">
+        <div class="top"><span class="n">02</span><span class="role rider">Rider</span></div>
+        <p>As a rider, I want to <b>see the car, preferences and rating before I request</b> — so I know exactly what I'm signing up for.</p>
+        <span class="obj">Objective 4</span>
+      </div>
+      <div class="card story">
+        <div class="top"><span class="n">03</span><span class="role rider">Rider</span></div>
+        <p>As a rider, I want to <b>pay from the wallet with the fare split shown</b> — so there's no cash awkwardness in the car.</p>
+        <span class="obj">Objectives 3 · 5</span>
+      </div>
+      <div class="card story">
+        <div class="top"><span class="n">04</span><span class="role driver">Driver</span></div>
+        <p>As a driver, I want to <b>post my trip with seats and a fair price</b> — so my empty seats never commute empty again.</p>
+        <span class="obj">Objective 5</span>
+      </div>
+      <div class="card story">
+        <div class="top"><span class="n">05</span><span class="role driver">Driver</span></div>
+        <p>As a driver, I want to <b>accept or decline each request myself</b> — so I always choose who sits in my car.</p>
+        <span class="obj">Objectives 5 · 6</span>
+      </div>
+      <div class="card story">
+        <div class="top"><span class="n">06</span><span class="role both">Both</span></div>
+        <p>As a user, I want <b>chat and updates before pickup</b> — so nobody waits at the wrong gate.</p>
+        <span class="obj">Objective 6</span>
+      </div>
+      <div class="card story">
+        <div class="top"><span class="n">07</span><span class="role both">Both</span></div>
+        <p>As a user, I want <b>boarding verified with a quick QR scan</b> — so pickups take seconds, not explanations.</p>
+        <span class="obj">Objectives 6 · 8</span>
+      </div>
+      <div class="card story">
+        <div class="top"><span class="n">08</span><span class="role both">Both</span></div>
+        <p>As a user, I want <b>my CO₂ saved and eco credits visible</b> — so going green doesn't just feel good, it pays back.</p>
+        <span class="obj">Objective 8</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey map -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Journey Map</span><h2>Ethan's Monday, end to end</h2></div>
+      <p>What he does, what he thinks, how he feels — and where WayWeGo earns its place in his week.</p>
+    </div>
+    <div class="journey">
+      <div class="card stage">
+        <div class="head"><span class="st">Stage 01 · Sunday night</span><span class="mood a">Annoyed</span></div>
+        <h3>The dread</h3>
+        <p class="does"><b>Does:</b> checks the week ahead — classes, tests, his Saturday shift. Knows the month's petrol bill is already screaming.</p>
+        <p class="gap"><b>He thinks</b>"There has to be a cheaper way to do this five times a week."</p>
+        <div class="ans"><b>Our answer</b>WayWeGo lets him schedule the whole week in one pass.</div>
+      </div>
+      <div class="card stage">
+        <div class="head"><span class="st">Stage 02 · Monday 7:20</span><span class="mood c">Curious</span></div>
+        <h3>The search</h3>
+        <p class="does"><b>Does:</b> opens the app, sets Sharjah → campus, filters by seats, A/C, music and rating. Finds who's actually going his way today.</p>
+        <p class="gap"><b>He thinks</b>"Who's driving my way — and at what cost?"</p>
+        <div class="ans"><b>Our answer</b>Search matches route, time, seats and vibe.</div>
+      </div>
+      <div class="card stage">
+        <div class="head"><span class="st">Stage 03 · 7:24</span><span class="mood g">Relaxed</span></div>
+        <h3>The shortlist</h3>
+        <p class="does"><b>Does:</b> compares matches — car photo, music, A/C, driver rating. Reads reviews, picks the student who puts people first.</p>
+        <p class="gap"><b>He thinks</b>"Half the petrol cost, and I'm not riding with a stranger."</p>
+        <div class="ans"><b>Our answer</b>Profiles show the human first — car, preferences, price.</div>
+      </div>
+      <div class="card stage">
+        <div class="head"><span class="st">Stage 04 · The booking</span><span class="mood g">Happy</span></div>
+        <h3>The handshake</h3>
+        <p class="does"><b>Does:</b> sends one request. Driver accepts. The fare split is right there with the pickup gate.</p>
+        <p class="gap"><b>He thinks</b>"Accepted in a minute. Gate 3 — no endless texting."</p>
+        <div class="ans"><b>Our answer</b>Request → accept → chat, all in one thread.</div>
+      </div>
+      <div class="card stage">
+        <div class="head"><span class="st">Stage 05 · The ride</span><span class="mood g">In flow</span></div>
+        <h3>The carpool</h3>
+        <p class="does"><b>Does:</b> QR scanned in seconds. Three-way chat with the driver and rider, music on, A/C on, no-smoking respected.</p>
+        <p class="gap"><b>He thinks</b>"Half the cost, none of the driving stress."</p>
+        <div class="ans"><b>Our answer</b>QR boarding and shared wallet settlement.</div>
+      </div>
+      <div class="card stage">
+        <div class="head"><span class="st">Stage 06 · Campus, 8:45</span><span class="mood g">Proud</span></div>
+        <h3>The reward</h3>
+        <p class="does"><b>Does:</b> drops the driver, opens the app — CO₂ saved, eco credits earned. First trip of the week already pays him back.</p>
+        <p class="gap"><b>He thinks</b>"Saved money — and the planet pinged me for it."</p>
+        <div class="ans"><b>Our answer</b>Every shared trip pays back in eco credits.</div>
+      </div>
+    </div>
+    <div class="ph wide" style="margin-top:16px">
+      <img src="assets/journey-map-monday.png" alt="Ethan's full journey map" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — Full journey map</b>
+        <span class="file">behance/assets/journey-map-monday.png</span>
+        <span>Drop your complete journey map canvas here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">The journey exposed the moments that mattered: <b>trusting a match, confirming price, coordinating pickup, feeling rewarded</b>. Those became our priority screens.</p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>Ethan's world, mapped end to end.</strong><span>Next: turning eight stories into one app — features &amp; information architecture.</span></div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
+</body>
+</html>
