@@ -1354,3 +1354,203 @@ def page5():
     s.save("behance/section5.svg", y + 100)
 
 page5()
+
+# ================================================================ PAGE 6
+def hbar(s, x, y, w, pct, col, label, note):
+    """Horizontal stat bar: pct 0-100."""
+    s.text(x, y, label, 15, True, INK)
+    s.text(x, y + 22, note, 12.5, False, MUTED)
+    bx, by, bh_ = x, y + 44, 14
+    s.rect(bx, by, w, bh_, bh_/2, fill=BG, stroke=LINE, sw=1)
+    s.rect(bx, by, max(24, w * pct / 100), bh_, bh_/2, fill=col)
+    s.text(bx + max(24, w * pct / 100) + 12, by - 1, f"{pct}%", 15, True, col)
+
+def page6():
+    s = SVG(W)
+    y = 0
+    header(s, "06")
+
+    # ---- hero
+    y = 128
+    hh = 370
+    s.g_open("Hero band")
+    s.grad("hero6", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
+    s.rect(M, y, CW, hh, 28, fill="url(#hero6)")
+    s.circle(W - 150, y + hh / 2, 200, fill="#ffffff", opacity=0.05)
+    cx0 = M + 48
+    s.text(cx0, y + 52, "06 — USABILITY TESTING", 13, True, PINK, spacing="3")
+    s.text(cx0, y + 104, "We watched. We listened.", 50, True, "#ffffff")
+    f = F(17)
+    yy = y + 154
+    for l in wrap("Ten students. Five scenarios. One rule: think out loud. We gave people the mid-fi "
+                  "prototype, asked them to narrate every tap, and said nothing while they struggled — "
+                  "because every stumble was free design advice.", f, 1000):
+        s.text(cx0, yy, l, 17, False, blend("#ffffff", DEEP, 0.14)); yy += 27
+    s.g_close()
+    y += hh + 64
+
+    # ---- how we ran it
+    y = section_title(s, y, "THE SETUP", "Ten sessions, run properly",
+                      "Two sessions per team member, every one with signed consent, an info sheet and a debrief.")
+    s.g_open("Setup tiles")
+    tiles = [
+        (ic_team_ico, "10 sessions", "2 per team member — every teammate moderated and observed."),
+        (ic_target, "5 scenarios", "2 rider · 2 driver · 1 wallet — built from Ethan's pain points."),
+        (ic_chat, "Think-aloud", "Participants narrate every tap; we only ask \u201Cwhat are you doing now?\u201D"),
+        (ic_clip, "Ethics first", "Invitations, participant info sheet, signed consent, debriefing."),
+    ]
+    tw = (CW - 72) / 4; th = 170
+    for i, (ic, t1, t2) in enumerate(tiles):
+        x0 = M + i * (tw + 24)
+        s.rect(x0, y, tw, th, 18, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0 + 24, y + 24, 46, 46, 13, fill=SOFT if i % 2 == 0 else GSOFT)
+        ic(s, x0 + 47, y + 47, 17, MAROON if i % 2 == 0 else GREEN)
+        ly = y + 86
+        s.text(x0 + 24, ly, t1, 17, True, INK)
+        ly += 28
+        for l in wrap(t2, F(13), tw - 48):
+            s.text(x0 + 24, ly, l, 13, False, SUB); ly += 18
+    s.g_close()
+    y += th + 48
+
+    # ---- five scenarios
+    y = section_title(s, y, "THE SCENARIOS", "Five errands, not five demos",
+                      "Each scenario was a real errand a student would run — success meant finishing it, not admiring screens.")
+    s.g_open("Scenario cards")
+    scs = [
+        ("S1", "RIDER", "Book the commute", "Find a Sharjah \u2192 campus ride for tomorrow 9 AM, check the match, request a seat.", MAROON),
+        ("S2", "RIDER", "Set your comfort", "Before booking, set music, A/C and no-smoking — and make sure a match respects them.", MAROON),
+        ("S3", "DRIVER", "Post your trip", "Register the car, post tomorrow's drive with seats and a fair price.", GREEN),
+        ("S4", "DRIVER", "Run the ride", "Review requests, accept the right rider, start the trip with a QR scan.", GREEN),
+        ("S5", "WALLET", "Pay your way", "Top up the wallet, save a card, pay for the seat you booked.", DARK),
+    ]
+    sw2 = (CW - 96) / 5; sh2 = 250
+    for i, (num, tag, t1, t2, col) in enumerate(scs):
+        x0 = M + i * (sw2 + 24)
+        bg2 = SOFT if col == MAROON else (GSOFT if col == GREEN else BG)
+        ln2 = SOFT2 if col == MAROON else (GLINE if col == GREEN else LINE)
+        s.rect(x0, y, sw2, sh2, 18, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0, y, sw2, 4, 2, fill=col)
+        s.text(x0 + 22, y + 26, num, 22, True, PINK)
+        tf = F(11, True); twd = tl(tag, tf) + 20
+        s.rect(x0 + 22 + tl(num, F(22, True)) + 14, y + 28, twd, 24, 12, fill=bg2, stroke=ln2, sw=1)
+        s.text(x0 + 32 + tl(num, F(22, True)) + 14, y + 33, tag, 11, True, col, spacing="1")
+        ly = y + 68
+        for l in wrap(t1, F(15.5, True), sw2 - 44):
+            s.text(x0 + 22, ly, l, 15.5, True, INK); ly += 21
+        ly += 6
+        for l in wrap(t2, F(12.5), sw2 - 44):
+            s.text(x0 + 22, ly, l, 12.5, False, SUB); ly += 18
+    s.g_close()
+    y += sh2 + 46
+
+    # ---- what we measured
+    s.g_open("Metrics")
+    mh2 = 210
+    s.rect(M, y, CW, mh2, 22, fill=CARD, stroke=LINE, sw=1)
+    s.rect(M, y, 6, mh2, 3, fill=MAROON)
+    s.text(M + 32, y + 30, "WHAT WE MEASURED", 12.5, True, MAROON, spacing="2")
+    half = (CW - 64) / 2
+    s.text(M + 32, y + 66, "QUALITATIVE — what they said and did", 14.5, True, INK)
+    qly = y + 96
+    for qtxt in ["Audio feedback and screen interaction, recorded",
+                 "Issues reported while thinking aloud",
+                 "Could each task be finished at all? (achievability)"]:
+        s.circle(M + 38, qly + 8, 4, fill=PINK)
+        s.text(M + 54, qtxt and qly, qtxt, 14, False, BODY)
+        qly += 26
+    qx = M + 32 + half + 32
+    s.text(qx, y + 66, "QUANTITATIVE — what we counted", 14.5, True, INK)
+    qly = y + 96
+    for qtxt in ["Clicks per task — fewer means clearer",
+                 "Time on task — longer means confusion",
+                 "Success or fail, per participant"]:
+        s.circle(qx + 6, qly + 8, 4, fill=GLINE)
+        s.text(qx + 22, qly, qtxt, 14, False, BODY)
+        qly += 26
+    s.g_close()
+    y += mh2 + 46
+
+    # ---- a moment we kept
+    s.g_open("A moment we kept")
+    bh6 = 210
+    s.rect(M, y, CW, bh6, 22, fill=SOFT, stroke=SOFT2, sw=1)
+    s.text(M + 34, y + 30, "A MOMENT WE KEPT", 12.5, True, MAROON, spacing="2")
+    s.text(M + 34, y + 66, "\u201CI never saw the Edit button.\u201D", 24, True, DARK)
+    f = F(15.5)
+    ly = y + 104
+    for l in wrap("Participant 7, scenario 1, task 4: instead of tapping Edit to change preferences, "
+                  "she tapped the preference chips directly — finished in 24 seconds with 2 clicks. "
+                  "The \u201Cwrong\u201D path was actually the right one. The fix wrote itself: remove the "
+                  "Edit step, let toggles work directly.", f, 760):
+        s.text(M + 34, ly, l, 15.5, False, BODY); ly += 24
+    nx = M + 34 + 800
+    s.rect(nx, y + 96, 4, 84, 2, fill=PINK)
+    s.text(nx + 20, y + 98, "Best UX lesson of the", 14, True, MAROON)
+    s.text(nx + 20, y + 120, "project: watch what people", 14, True, MAROON)
+    s.text(nx + 20, y + 142, "do, not what they say.", 14, True, MAROON)
+    s.g_close()
+    y += bh6 + 46
+
+    # ---- SUS
+    y = section_title(s, y, "THE SCORECARD", "System Usability Scale",
+                      "The standard 10-question, 5-point Likert survey after every session.")
+    s.g_open("SUS results")
+    sw3 = 620; sh3 = 300
+    s.rect(M, y, sw3, sh3, 22, fill=CARD, stroke=LINE, sw=1)
+    hbar(s, M + 30, y + 34, sw3 - 220, 100, GREEN, "\u201CIt was easy to use\u201D", "every participant agreed")
+    hbar(s, M + 30, y + 122, sw3 - 220, 60, MAROON, "No onboarding needed", "jumped straight in")
+    hbar(s, M + 30, y + 210, sw3 - 220, 60, MAROON, "Learned it by using it", "no manual required")
+    # right column: qualitative chips
+    rx = M + sw3 - 170
+    s.text(rx + 10, y + 40, "ALSO HEARD", 12, True, MUTED, spacing="2")
+    chips_list = ["Would use it often", "Felt confident", "Well integrated", "Consistent"]
+    cyy = y + 68
+    for ctxt in chips_list:
+        fxx = F(12.5, True); cwd = tl(ctxt, fxx) + 24
+        s.rect(rx, cyy, cwd, 32, 16, fill=GSOFT, stroke=GLINE, sw=1)
+        s.text(rx + 12, cyy + 9, ctxt, 12.5, True, GREEN)
+        cyy += 42
+    s.text(rx, y + sh3 - 40, "Majority, SUS verbal responses", 11.5, False, MUTED)
+    s.g_close()
+    y += sh3 + 40
+
+    # ---- recommendations
+    y = section_title(s, y, "THE FIX LIST", "What students told us to change",
+                      "Seven concrete requests came out of ten sessions — every one got fixed in the revised prototype (page 08).")
+    s.g_open("Recommendations")
+    recs = [
+        ("01", "Wallet \u2260 Rewards", "They looked alike — give them distinct colours and role badges."),
+        ("02", "Add Apple Pay", "Top-ups should take one biometric tap, not a card form."),
+        ("03", "Orientation on fares", "Add a Home button on the fare breakdown; highlight arrival point."),
+        ("04", "Bigger Start Ride", "The driver's most important button was too shy."),
+        ("05", "Reachable chat", "Chat and bank transfer buried too deep in the flow."),
+        ("06", "Driver gender + rating", "Show it on matches — trust needs it before booking."),
+        ("07", "Toggle, don't edit", "Kill the Edit step; chips should switch directly (see the story above)."),
+    ]
+    rw2 = (CW - 48) / 3; rh2 = 132
+    for i, (num, t1, t2) in enumerate(recs):
+        x0 = M + (i % 3) * (rw2 + 24); y0 = y + (i // 3) * (rh2 + 20)
+        s.rect(x0, y0, rw2, rh2, 16, fill=CARD, stroke=LINE, sw=1)
+        s.text(x0 + 22, y0 + 18, num, 20, True, PINK)
+        s.text(x0 + 58, y0 + 20, t1, 15.5, True, INK)
+        ly = y0 + 54
+        for l in wrap(t2, F(13), rw2 - 44):
+            s.text(x0 + 22, ly, l, 13, False, SUB); ly += 18
+    s.g_close()
+    y += 3 * (rh2 + 20) + 30
+
+    # ---- placeholder
+    placeholder(s, M, y, CW, 240,
+                "Testing photos & session notes", "Consent forms, session recordings, Miro notes — replace in Figma")
+    y += 240 + 46
+    footer(s, y, "06", "Next — four industry experts weigh in: the cognitive walkthrough.")
+    s.save("behance/section6.svg", y + 100)
+
+def ic_team_ico(s, cx, cy, r, col):
+    for dx, c, sc_ in [(-0.5, GRAY2, 0.8), (0.5, GRAY2, 0.8), (0, col, 1.0)]:
+        hx_ = cx + r * dx
+        s.rect(hx_ - r * 0.4 * sc_, cy + r * 0.1, r * 0.8 * sc_, r * 0.75 * sc_, r * 0.3 * sc_, fill=c)
+        s.circle(hx_, cy - r * 0.45, r * 0.24 * sc_, fill=c)
+
+page6()
