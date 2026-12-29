@@ -6,7 +6,7 @@ import io, base64
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 W = 1400; M = 80; CW = W - 2 * M
-TOTAL_PAGES = "09"
+TOTAL_PAGES = "12"
 
 REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -942,3 +942,229 @@ def page3():
     s.save("behance/section3.svg", y + 100)
 
 page3()
+
+# ---------------------------------------------------------------- extra icons
+def car_ic(s, cx, cy, r, col):
+    ic_car(s, cx, cy, r * 3.0, col, DEEP)
+
+def ic_wallet(s, cx, cy, r, col):
+    s.rect(cx - r, cy - r * 0.65, 2 * r, r * 1.3, 5, fill=col)
+    s.rect(cx - r * 0.25, cy - r * 0.2, r * 0.75, r * 0.42, 3, fill="#ffffff")
+    s.circle(cx + r * 0.32, cy, 3.4, fill=col)
+
+def ic_qr(s, cx, cy, r, col):
+    q = r * 0.62
+    for dx in (-1, 1):
+        for dy in (-1, 1):
+            if dx == 1 and dy == 1: continue
+            s.rect(cx + dx * r - q / 2 - (0 if dx < 0 else q * 0.0), cy + dy * r - q / 2, q, q, 2, fill=col)
+            s.rect(cx + dx * r - q * 0.22, cy + dy * r - q * 0.22, q * 0.44, q * 0.44, 1.5, fill=BG)
+    for dx, dy in [(-0.1, 0.45), (0.25, 0.5), (0.5, 0.28), (0.3, 0.0), (0.15, 1.0), (0.5, 0.8)]:
+        s.circle(cx + dx * r, cy + dy * r - r * 0.62 + r * 0.31, 3.2, fill=col)
+
+def ic_star(s, cx, cy, r, col):
+    import math
+    pts = []
+    for i in range(10):
+        ang = -math.pi / 2 + i * math.pi / 5
+        rad = r if i % 2 == 0 else r * 0.45
+        pts.append((cx + rad * math.cos(ang), cy + rad * math.sin(ang)))
+    s.poly(pts, fill=col)
+
+# ================================================================ PAGE 4
+def page4():
+    s = SVG(W)
+    y = 0
+    header(s, "04")
+
+    # ---- hero
+    y = 128
+    hh = 360
+    s.g_open("Hero band")
+    s.grad("hero4", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
+    s.rect(M, y, CW, hh, 28, fill="url(#hero4)")
+    s.circle(W - 150, y + hh / 2, 200, fill="#ffffff", opacity=0.05)
+    cx0 = M + 48
+    s.text(cx0, y + 52, "04 — FEATURES & INFORMATION ARCHITECTURE", 13, True, PINK, spacing="3")
+    s.text(cx0, y + 104, "From insights to blueprint.", 52, True, "#ffffff")
+    f = F(17)
+    yy = y + 154
+    for l in wrap("Research gave us requirements. Features gave them a shape. Information architecture "
+                  "gave them a home. We took every recurring pain point and asked one question — "
+                  "\u201Cwhat would actually fix this for Ethan?\u201D — then organised the answers into an app "
+                  "a stressed student could navigate at 7:20 in the morning.", f, 1020):
+        s.text(cx0, yy, l, 17, False, blend("#ffffff", DEEP, 0.14)); yy += 27
+    s.g_close()
+    y += hh + 64
+
+    # ---- feature generation
+    y = section_title(s, y, "FEATURE GENERATION", "Six features earned their place",
+                      "No feature made it in without a receipt: the research finding behind it, and the hypotheses it serves.")
+    s.g_open("Feature cards")
+    feats = [
+        (car_ic, MAROON, "Booking rides",
+         "Search by route, date, time and seats — request, pay, done.",
+         "because matching is everything", "H1 · H2 · H3 · H7"),
+        (ic_heart, MAROON, "Preferences",
+         "Music, A/C, chatting, luggage, no smoking — set once, honoured every ride.",
+         "because comfort unlocks sharing", "H4"),
+        (ic_wallet, MAROON, "Wallet",
+         "Top up, save cards, split fares — automatic charges and refunds.",
+         "because cash kills carpooling", "H3 · H4"),
+        (ic_crown, GREEN, "W Rewards",
+         "Points from every shared trip, redeemable on future rides.",
+         "because green needs payback", "H8"),
+        (ic_leaf, GREEN, "Sustainability",
+         "CO₂ saved per trip, a monthly savings graph, full ride history.",
+         "because impact must be seen", "H8"),
+        (ic_chat, GREEN, "Chats & updates",
+         "Coordinate pickup, live ride status, notifications in one thread.",
+         "because pickups need coordination", "H6"),
+    ]
+    fw = (CW - 48) / 3; fh_ = 218
+    for i, (ic, col, t1, t2, why, hyps) in enumerate(feats):
+        x0 = M + (i % 3) * (fw + 24); y0 = y + (i // 3) * (fh_ + 22)
+        s.rect(x0, y0, fw, fh_, 20, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0, y0, fw, 4, 2, fill=col)
+        s.rect(x0 + 26, y0 + 26, 52, 52, 15, fill=SOFT if col == MAROON else GSOFT)
+        ic(s, x0 + 52, y0 + 52, 20, col)
+        s.text(x0 + 92, y0 + 44, t1, 20, True, INK)
+        ly = y0 + 96
+        for l in wrap(t2, F(14.5), fw - 52):
+            s.text(x0 + 26, ly, l, 14.5, False, BODY); ly += 21
+        ly += 6
+        s.rect(x0 + 26, ly, 3, 38, 1.5, fill=col)
+        ly += 3
+        for l in wrap(why, F(13, True), fw - 60):
+            s.text(x0 + 40, ly, l, 13, True, DARK); ly += 18
+        fxx = F(11.5, True); hw = tl(hyps, fxx) + 22
+        s.rect(x0 + 26, y0 + fh_ - 40, hw, 26, 13, fill=BG, stroke=LINE, sw=1)
+        s.text(x0 + 37, y0 + fh_ - 34, hyps, 11.5, True, col)
+    s.g_close()
+    y += 2 * (fh_ + 22) + 40
+
+    # ---- driver side
+    s.g_open("Driver side")
+    s.text(M, y, "AND THE OTHER SIDE OF THE APP", 12.5, True, MAROON, spacing="2")
+    s.text(M, y + 26, "Drivers got their own quiet power", 24, True, INK)
+    dyy = y + 66
+    drivers = [
+        (car_ic, "Post a trip", "route, seats, fair price"),
+        (ic_target, "Accept or decline", "every rider, chosen personally"),
+        (ic_qr, "Start with a scan", "rider QRs verified in seconds"),
+        (ic_star, "Rate & earn", "ratings and earnings after drop-off"),
+    ]
+    dw = (CW - 72) / 4; dh = 150
+    for i, (ic, t1, t2) in enumerate(drivers):
+        x0 = M + i * (dw + 24)
+        s.rect(x0, dyy, dw, dh, 18, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0 + 24, dyy + 24, 46, 46, 13, fill=SOFT)
+        ic(s, x0 + 47, dyy + 47, 17, MAROON)
+        ly = dyy + 84
+        for l in wrap(t1, F(15.5, True), dw - 44):
+            s.text(x0 + 24, ly, l, 15.5, True, INK); ly += 20
+        ly += 2
+        for l in wrap(t2, F(12.5), dw - 44):
+            s.text(x0 + 24, ly, l, 12.5, False, MUTED); ly += 17
+    s.g_close()
+    y = dyy + dh + 52
+
+    # ---- IA tree
+    y = section_title(s, y, "INFORMATION ARCHITECTURE", "One app, two roles, no dead ends",
+                      "The blueprint every screen — mid-fi prototype and coded build — still follows. Drawn once, argued over, kept.")
+    s.g_open("IA — sitemap")
+    # onboarding bar
+    bar_w = 900; bar_x = W/2 - bar_w/2
+    s.rect(bar_x, y, bar_w, 64, 16, fill=DARK)
+    s.text(W/2, y + 20, "SIGN UP / LOG IN", 12.5, True, PINK, anchor="middle", spacing="2")
+    s.text(W/2, y + 44, "choose role  →  account details  →  comfort preferences  →  review & done", 15, False, "#ffffff", anchor="middle")
+    # arrows down to three columns
+    colw3 = (CW - 56) / 3
+    heads = [("HOME", DARK, "your day at a glance"),
+             ("RIDE", MAROON, "find, book, go"),
+             ("DRIVE", GREEN, "post, pick, earn")]
+    hy = y + 64 + 56
+    for i, (h, c, sub) in enumerate(heads):
+        hx0 = M + i * (colw3 + 28) + colw3/2
+        s.line([(W/2, y + 64), (W/2, y + 84)], GRAY2, 2)
+        s.line([(hx0, y + 84), (hx0, hy - 10)], GRAY2, 2)
+        s.line([(W/2, y + 84), (hx0, y + 84)], GRAY2, 2)
+        s.poly([(hx0 - 7, hy - 12), (hx0 + 7, hy - 12), (hx0, hy)], fill=GRAY2)
+    # columns
+    flows = [
+        ["Upcoming rides", "Contribution banner", "Menu — everything below", "Settings & theme"],
+        ["Search — route, time, vibe", "Matches for you", "Ride details & fare split", "Confirm & pay", "Live ride + QR"],
+        ["Post a trip", "Ride requests — accept / decline", "Start ride — scan QRs", "Ratings & earnings"],
+    ]
+    col_h = 0
+    box_h = 52; box_gap = 12; head_h = 46
+    for i, flow in enumerate(flows):
+        col_h = max(col_h, head_h + len(flow) * (box_h + box_gap))
+    tree_h = head_h + max(len(f) for f in flows) * (box_h + box_gap) + 40
+    for i, (h, c, sub) in enumerate(heads):
+        x0 = M + i * (colw3 + 28)
+        s.rect(x0, hy, colw3, head_h, 14, fill=c)
+        s.text(x0 + colw3/2, hy + 10, h, 16, True, "#ffffff", anchor="middle", spacing="2")
+        s.text(x0 + colw3/2, hy + 30, sub, 12.5, False, blend("#ffffff", c, 0.3), anchor="middle")
+        byy = hy + head_h + 14
+        for j, item in enumerate(flows[i]):
+            s.rect(x0, byy, colw3, box_h, 12, fill=CARD, stroke=LINE, sw=1)
+            s.text(x0 + 20, byy + 15, item, 14.5, True if j == 0 else False, INK)
+            if j < len(flow) - 1:
+                s.line([(x0 + colw3/2, byy + box_h), (x0 + colw3/2, byy + box_h + box_gap)], GRAY2, 2)
+                s.poly([(x0 + colw3/2 - 5, byy + box_h + box_gap - 7),
+                        (x0 + colw3/2 + 5, byy + box_h + box_gap - 7),
+                        (x0 + colw3/2, byy + box_h + box_gap)], fill=GRAY2)
+            byy += box_h + box_gap
+        col_bottom = byy - box_gap
+    # persistent band
+    pb_y = hy + head_h + 14 + tree_h + 6
+    s.rect(M, pb_y, CW, 64, 16, fill=SOFT, stroke=SOFT2, sw=1)
+    s.text(M + 28, pb_y + 24, "REACHABLE FROM EVERY TAB — THE MENU", 12, True, MAROON, spacing="2")
+    s.text(M + 28, pb_y + 46, "Requests   ·   Wallet   ·   Profile   ·   Preferences   ·   Your impact   ·   Settings", 15, True, DARK)
+    for i in range(3):
+        x0 = M + i * (colw3 + 28) + colw3/2
+        s.line([(x0, pb_y - 14), (x0, pb_y)], GRAY2, 2, )
+        s.line([(x0, pb_y - 14), (x0, pb_y)], GRAY2, 2)
+    s.g_close()
+    y = pb_y + 64 + 24
+
+    # placeholder for original IA
+    phw = 460
+    placeholder(s, W - M - phw, y - 30, phw, 220,
+                "Your IA board", "Original Miro / Figma IA export — replace in Figma")
+    s.text(M, y, "THREE DECISIONS THAT SHAPED IT", 12.5, True, MAROON, spacing="2")
+    decisions = [
+        ("Two roles, one app", "Riders and drivers were never split into separate apps — one account, chosen role at registration."),
+        ("Nothing is more than two taps away", "Requests, Wallet and Impact live in the menu, reachable from every tab."),
+        ("Impact on the home screen", "The contribution banner sits on Home — progress seen daily, not hidden until asked."),
+    ]
+    dw2 = CW - phw - 48; dyy2 = y + 40
+    for t1, t2 in decisions:
+        ly = dyy2
+        s.rect(M, ly, 3, 52, 1.5, fill=MAROON)
+        s.text(M + 20, ly, t1, 16.5, True, INK)
+        ly += 24
+        for l in wrap(t2, F(14), dw2 - 40):
+            s.text(M + 20, ly, l, 14, False, SUB); ly += 20
+        dyy2 = ly + 18
+    y = max(dyy2, y - 30 + 220) + 40
+
+    # ---- blueprint to prototype band
+    s.g_open("Blueprint to prototype")
+    bh3 = 110
+    s.rect(M, y, CW, bh3, 20, fill=CARD, stroke=LINE, sw=1)
+    s.rect(M, y, 6, bh3, 3, fill=MAROON)
+    s.text(M + 32, y + 26, "THE BLUEPRINT BECAME A PROTOTYPE", 12.5, True, MAROON, spacing="2")
+    s.text(M + 32, y + 56, "Every box above became a screen — wired into our interactive", 16, False, BODY)
+    s.text(M + 32, y + 80, "mid-fidelity prototype in Figma:", 16, False, BODY)
+    fpx = F(14.5, True)
+    s.rect(W - M - 420, y + 38, 388, 36, 18, fill=SOFT, stroke=SOFT2, sw=1)
+    s.text(W - M - 404, y + 48, "figma.com/proto — Mid-Fidelity-V1", 14.5, True, MAROON)
+    s.text(W - M - 404, y + 92, "file Yy6GiGjt7mjARybH4nbQiL · node 1417.583", 12, False, MUTED)
+    s.g_close()
+    y += bh3 + 46
+    footer(s, y, "04", "Next — low-fi sketches to the tested prototype: the design process.")
+    s.save("behance/section4.svg", y + 100)
+
+page4()
