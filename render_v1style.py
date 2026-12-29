@@ -18,10 +18,14 @@ LINE = "#eadbdc"; GREEN = "#047857"; GSOFT = "#ecfdf5"; GLINE = "#a7f3d0"
 AMBER = "#b45309"; PINK = "#f0bfc4"; GRAY = "#d7ccce"; GRAY2 = "#b5a5a9"
 PLACE = "#101010"
 
+FS = 1.25; YS = 1.18
+def _eff(size):
+    return size * (FS if size < 40 else 1.08)
+
 _fc = {}
 def F(size, bold=False):
     k = (size, bold)
-    if k not in _fc: _fc[k] = ImageFont.truetype(BOLD if bold else REG, int(size * 2))
+    if k not in _fc: _fc[k] = ImageFont.truetype(BOLD if bold else REG, max(8, int(_eff(size) * 2)))
     return _fc[k]
 _meas = ImageDraw.Draw(Image.new("RGB", (8, 8)))
 def tl(s, f): return _meas.textlength(s, font=f) / 2
@@ -43,8 +47,12 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 class SVG:
-    def __init__(self, w):
-        self.w = w; self.defs = []; self.body = []; self._g = 0
+    def __init__(self, w, h=None):
+        self.w = w; self.h = h; self.defs = []; self.body = []; self._g = 0; self._maxy = 0
+    def _see(self, *ys):
+        for v in ys:
+            try: self._maxy = max(self._maxy, float(v))
+            except (TypeError, ValueError): pass
     def g_open(self, name=None):
         if name: self.body.append(f'<g id="{esc(name)}">')
         else:
@@ -52,6 +60,7 @@ class SVG:
     def g_close(self):
         self.body.append("</g>")
     def rect(self, x, y, w, h, r=0, fill=None, stroke=None, sw=1, opacity=None):
+        self._see(y, float(y) + float(h) if h else y)
         a = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}"'
         if r: a += f' rx="{r:.1f}"'
         if fill: a += f' fill="{fill}"'
@@ -60,6 +69,7 @@ class SVG:
         if opacity: a += f' opacity="{opacity}"'
         self.body.append(a + "/>")
     def circle(self, cx, cy, r, fill=None, stroke=None, sw=1, opacity=None):
+        self._see(float(cy) + float(r))
         a = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"'
         if fill: a += f' fill="{fill}"'
         else: a += ' fill="none"'
@@ -73,6 +83,7 @@ class SVG:
         if stroke: a += f' stroke="{stroke}" stroke-width="{sw}"'
         self.body.append(a + "/>")
     def poly(self, pts, fill=None, stroke=None, sw=1):
+        self._see(*[p[1] for p in pts])
         p = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         a = f'<polygon points="{p}"'
         if fill: a += f' fill="{fill}"'
@@ -80,6 +91,7 @@ class SVG:
         if stroke: a += f' stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"'
         self.body.append(a + "/>")
     def line(self, pts, stroke, sw=1):
+        self._see(*[p[1] for p in pts])
         d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
         self.body.append(f'<path d="{d}" fill="none" stroke="{stroke}" '
                          f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>')
@@ -91,19 +103,24 @@ class SVG:
         a += '/>'
         self.body.append(a)
     def text(self, x, y, s, size, bold=False, fill="#000", anchor="start", spacing=None):
+        size = _eff(size)
         ya = y + size * 0.75
+        self._see(y)
         sp = f' letter-spacing="{spacing}"' if spacing else ""
         self.body.append(f'<text x="{x:.1f}" y="{ya:.1f}" font-family="Inter, \'Segoe UI\', Arial, sans-serif" '
                          f'font-size="{size}" font-weight="{700 if bold else 400}" fill="{fill}" '
                          f'text-anchor="{anchor}"{sp}>{esc(s)}</text>')
     def image(self, x, y, w, h, data):
+        self._see(float(y) + float(h))
         b64 = base64.b64encode(data).decode()
         self.body.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
                          f'preserveAspectRatio="none" href="data:image/png;base64,{b64}"/>')
     def grad(self, gid, stops):
         s = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops)
         self.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">{s}</linearGradient>')
-    def save(self, path, h):
+    def save(self, path, h=None):
+        if h is None:
+            h = int(self._maxy + 56)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{h}" '
                f'viewBox="0 0 {self.w} {h}">'
                f'<defs>{"".join(self.defs)}</defs>'
@@ -115,7 +132,7 @@ class SVG:
 # ---------------------------------------------------------------- shared parts
 def topbar(s, pill_text):
     s.g_open("Top bar")
-    y = 26
+    y = 30.68
     s.rect(M, y, 38, 38, 11, fill=MAROON)
     s.text(M + 19, y + 9, "W", 19, True, "#ffffff", anchor="middle")
     s.text(M + 52, y + 3, "WayWeGo", 18, True, DARK)
@@ -143,7 +160,7 @@ def section_title(s, y, kicker, title, note=None):
         f = F(13.5)
         ny = yy + 8
         for l in wrap(note, f, 380):
-            s.text(W - M, ny, l, 13.5, False, MUTED, anchor="end"); ny += 20
+            s.text(W - M, ny, l, 13.5, False, MUTED, anchor="end"); ny += 23.60
         s.g_close()
         return max(yy + 44, ny + 6)
     s.g_close()
@@ -291,11 +308,11 @@ def face(s, cx, cy, r, mood, col):
 
 def page3():
     s = SVG(W)
-    y = 0
+    y = 0.00
     topbar(s, "Persona · Meet Ethan")
 
     # ---- hero
-    y = 88
+    y = 103.84
     hh = 400
     s.g_open("Hero band")
     s.grad("hero3", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
@@ -309,8 +326,8 @@ def page3():
     f = F(16)
     yy = y + 212
     for l in wrap("Fifty surveys and ten interviews later, the same person kept appearing in the data. So we gave that person a name, a face and a Monday morning — and designed every screen that follows to survive his commute.", f, 940):
-        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 25
-    yy += 16
+        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 29.50
+    yy += 18.88
     px = cx0
     for ptext in ["Cooper's method", "8 user stories", "6-stage journey"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -318,13 +335,13 @@ def page3():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 34
+    y += hh + 40.12
 
     # ---- persona card
     y = section_title(s, y, "THE PERSONA", "Ethan, in one card",
                       "Built with Cooper's goal-directed method: one archetypal user, designed for relentlessly.")
     s.g_open("Persona card")
-    ch_ = 470
+    ch_= 554.60
     s.rect(M, y, CW, ch_, 26, fill=CARD, stroke=LINE, sw=1)
     s.rect(M, y, 6, ch_, 3, fill=MAROON)
     # left identity block
@@ -336,8 +353,8 @@ def page3():
     yy = y + 200
     for l in ["21 · Computer Science student,", "Middlesex University Dubai",
               "Lives in Sharjah · 35 km to campus", "Valid UAE driving licence"]:
-        s.text(lx, yy, l, 14.5, False, SUB); yy += 23
-    yy += 14
+        s.text(lx, yy, l, 14.5, False, SUB); yy += 27.14
+    yy += 16.52
     px = lx
     for ptxt in ["Phone-first", "Plans Sundays", "Part-time job"]:
         fxx = F(12.5, True); pw = tl(ptxt, fxx) + 24
@@ -350,7 +367,7 @@ def page3():
     f = F(15.5)
     yy = qy + 22
     for l in wrap("\u201CI don't mind sharing my car. I mind paying for the whole trip alone — and arriving tired anyway.\u201D", f, 380):
-        s.text(lx, yy, l, 15.5, True, DARK); yy += 24
+        s.text(lx, yy, l, 15.5, True, DARK); yy += 28.32
     # middle: goals
     gx = lx + 440
     s.text(gx, y + 42, "GOALS", 12, True, GREEN, spacing="2")
@@ -370,15 +387,15 @@ def page3():
         else:
             off = 20
         s.text(gx + off, gy, g, 14.5, False, BODY)
-        gy += 24
-    gy += 26
+        gy += 28.32
+    gy += 30.68
     s.text(gx, gy, "MOTIVATIONS", 12, True, GREEN, spacing="2")
-    gy += 34
+    gy += 40.12
     px = gx
     for mot in ["Save money", "Green that pays back", "Good company", "Control & safety"]:
         fxx = F(12.5, True); pw = tl(mot, fxx) + 24
         if px + pw > M + CW - 40:
-            px = gx; gy += 40
+            px = gx; gy += 47.20
         s.rect(px, gy, pw, 32, 16, fill=GSOFT, stroke=GLINE, sw=1)
         s.text(px + 12, gy + 9, mot, 12.5, True, GREEN)
         px += pw + 10
@@ -403,13 +420,13 @@ def page3():
         else:
             off = 20
         s.text(fx + off, fy, fr, 14.5, False, BODY)
-        fy += 24
+        fy += 28.32
     s.g_close()
-    y += ch_ + 46
+    y += ch_ + 54.28
 
     # ---- how ethan was built + placeholder
     s.g_open("How the persona was built")
-    row_h = 250
+    row_h= 295.00
     phw = 430
     placeholder(s, W - M - phw, y, phw, row_h,
                 "Persona board", "Your Miro export — replace this box in Figma")
@@ -429,20 +446,20 @@ def page3():
         s.text(x0 + 20, byy + 22, str(i + 1), 24, True, PINK)
         ly = byy + 58
         for l in wrap(t1, F(15, True), bw2 - 36):
-            s.text(x0 + 20, ly, l, 15, True, INK); ly += 21
-        ly += 4
+            s.text(x0 + 20, ly, l, 15, True, INK); ly += 24.78
+        ly += 4.72
         for l in wrap(t2, F(13), bw2 - 36):
-            s.text(x0 + 20, ly, l, 13, False, MUTED); ly += 18
+            s.text(x0 + 20, ly, l, 13, False, MUTED); ly += 21.24
         if i < 3:
             s.line([(x0 + bw2 + 8, byy + 84), (x0 + bw2 + 34, byy + 84)], SOFT2, 3)
             s.poly([(x0 + bw2 + 30, byy + 78), (x0 + bw2 + 42, byy + 84), (x0 + bw2 + 30, byy + 90)], fill=SOFT2)
     s.text(M, y + row_h + 18, "Goal-directed design (Cooper): we didn't design for \u201Cusers\u201D — we designed for Ethan, then checked it against every story.", 14, False, MUTED)
     s.g_close()
-    y += row_h + 66
+    y += row_h + 77.88
 
     # ---- monday scenario band
     s.g_open("A Monday in Ethan's life")
-    bh2 = 190
+    bh2= 224.20
     s.rect(M, y, CW, bh2, 24, fill=SOFT, stroke=SOFT2, sw=1)
     s.text(M + 40, y + 34, "A MONDAY IN ETHAN'S LIFE", 12.5, True, MAROON, spacing="2")
     f = F(16.5)
@@ -451,9 +468,9 @@ def page3():
                   "Sharjah to campus, 9 AM class, music and A/C. By 7:26 he's matched with a third-year "
                   "design student in a maroon sedan. By 8:55 he's scanned a QR, split a fare three ways, "
                   "and earned his first eco credits. This is the journey we mapped — one he'd actually take.", f, CW - 96):
-        s.text(M + 40, yy, l, 16.5, False, BODY); yy += 27
+        s.text(M + 40, yy, l, 16.5, False, BODY); yy += 31.86
     s.g_close()
-    y += bh2 + 56
+    y += bh2 + 66.08
 
     # ---- user stories
     y = section_title(s, y, "USER STORIES", "From Ethan's world, eight promises",
@@ -477,10 +494,10 @@ def page3():
         ("08", "both", "As a user, I want my CO₂ saved and eco credits visible —",
          "so going green isn't just feel-good, it pays back.", "Objective 8"),
     ]
-    gw = (CW - 28) / 2; gh2 = 156
+    gw = (CW - 28) / 2; gh2= 184.08
     role_col = {"rider": (MAROON, SOFT, SOFT2), "driver": (GREEN, GSOFT, GLINE), "both": (DARK, BG, LINE)}
     for i, (num, role, line1, line2, obj) in enumerate(stories):
-        x0 = M + (i % 2) * (gw + 28); y0 = y + (i // 2) * (gh2 + 20)
+        x0 = M + (i % 2) * (gw + 28); y0 = y + (i // 2) * (gh2 + 23.60)
         col, cbg, cln = role_col[role]
         s.rect(x0, y0, gw, gh2, 18, fill=CARD, stroke=LINE, sw=1)
         s.text(x0 + 26, y0 + 18, num, 22, True, PINK)
@@ -489,21 +506,21 @@ def page3():
         s.text(x0 + 26 + tl(num, F(22, True)) + 29, y0 + 25, role.upper(), 11.5, True, col, spacing="1")
         ly = y0 + 62
         for l in wrap(line1, F(15), gw - 52):
-            s.text(x0 + 26, ly, l, 15, False, INK); ly += 22
-        ly += 2
+            s.text(x0 + 26, ly, l, 15, False, INK); ly += 25.96
+        ly += 2.36
         for l in wrap(line2, F(14), gw - 52):
-            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 20
+            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 23.60
         fxx = F(11, True); ow_ = tl(obj, fxx) + 22
         s.rect(x0 + 26, y0 + gh2 - 38, ow_, 24, 12, fill=BG, stroke=LINE, sw=1)
         s.text(x0 + 37, y0 + gh2 - 34, obj, 11, True, MUTED)
     s.g_close()
-    y += 4 * (gh2 + 20) + 44
+    y += 4.72 * (gh2 + 23.60) + 51.92
 
     # ---- journey map
     y = section_title(s, y, "JOURNEY MAP", "Ethan's Monday, end to end",
                       "What he does, what he thinks, how he feels — and where WayWeGo earns its place in his week.")
     s.g_open("Journey map")
-    jw = (CW - 56) / 3; jh = 330
+    jw = (CW - 56) / 3; jh= 389.40
     stages = [
         ("STAGE 01 · SUNDAY NIGHT", "The dread", -0.8, AMBER, "Annoyed",
          "Checks the week ahead: classes, work shifts, traffic guesswork. Prices the month's petrol in his head.",
@@ -531,7 +548,7 @@ def page3():
          "Every shared trip pays back in eco credits.", "Objective 8"),
     ]
     for i, (kick, title, mood, mcol, moodw, doing, think, ans, obj) in enumerate(stages):
-        x0 = M + (i % 3) * (jw + 28); y0 = y + (i // 3) * (jh + 56)
+        x0 = M + (i % 3) * (jw + 28); y0 = y + (i // 3) * (jh + 66.08)
         s.rect(x0, y0, jw, jh, 20, fill=CARD, stroke=LINE, sw=1)
         s.rect(x0, y0, jw, 5, 2, fill=mcol)
         s.text(x0 + 24, y0 + 22, kick, 11, True, MAROON, spacing="1")
@@ -541,17 +558,17 @@ def page3():
         s.text(x0 + 24, y0 + 96, "DOING", 10.5, True, MUTED, spacing="2")
         ly = y0 + 118
         for l in wrap(doing, F(13.5), jw - 120):
-            s.text(x0 + 24, ly, l, 13.5, False, BODY); ly += 19
-        ly += 8
+            s.text(x0 + 24, ly, l, 13.5, False, BODY); ly += 22.42
+        ly += 9.44
         s.text(x0 + 24, ly, "THINKING", 10.5, True, MUTED, spacing="2")
-        ly += 22
+        ly += 25.96
         for l in wrap(think, F(13.5), jw - 48):
-            s.text(x0 + 24, ly, l, 13.5, True, DARK); ly += 19
-        ly += 10
+            s.text(x0 + 24, ly, l, 13.5, True, DARK); ly += 22.42
+        ly += 11.80
         s.text(x0 + 24, ly, "OUR ANSWER", 10.5, True, MAROON, spacing="2")
-        ly += 22
+        ly += 25.96
         for l in wrap(ans, F(13.5), jw - 48):
-            s.text(x0 + 24, ly, l, 13.5, False, SUB); ly += 19
+            s.text(x0 + 24, ly, l, 13.5, False, SUB); ly += 22.42
         fxx = F(11, True); ow_ = tl(obj, fxx) + 22
         s.rect(x0 + 24, y0 + jh - 42, ow_, 26, 13, fill=SOFT)
         s.text(x0 + 35, y0 + jh - 36, obj, 11, True, MAROON)
@@ -561,9 +578,9 @@ def page3():
     s.line([(W / 2 - 180, ry + 22), (W / 2 + 180, ry + 22)], SOFT2, 3)
     s.poly([(W / 2 - 180, ry + 16), (W / 2 - 196, ry + 22), (W / 2 - 180, ry + 28)], fill=SOFT2)
     s.g_close()
-    y += 2 * (jh + 56) + 30
+    y += 2.36 * (jh + 66.08) + 35.40
     footer(s, y, "Ethan\u2019s world, mapped end to end.", "Next — turning Ethan\u2019s stories into screens: features & information architecture.")
-    s.save("behance/section3.svg", y + 100)
+    s.save("behance/section3.svg")
 
 page3()
 
@@ -598,11 +615,11 @@ def ic_star(s, cx, cy, r, col):
 # ================================================================ PAGE 4
 def page4():
     s = SVG(W)
-    y = 0
+    y = 0.00
     topbar(s, "Features & IA · Blueprint")
 
     # ---- hero
-    y = 88
+    y = 103.84
     hh = 400
     s.g_open("Hero band")
     s.grad("hero4", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
@@ -616,8 +633,8 @@ def page4():
     f = F(16)
     yy = y + 212
     for l in wrap("Research gave us requirements. Features gave them a shape. Information architecture gave them a home — every recurring pain point, organised into an app a stressed student could navigate at 7:20 in the morning.", f, 940):
-        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 25
-    yy += 16
+        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 29.50
+    yy += 18.88
     px = cx0
     for ptext in ["6 features, each with a receipt", "3 role flows", "1 sitemap"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -625,7 +642,7 @@ def page4():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 34
+    y += hh + 40.12
 
     # ---- feature generation
     y = section_title(s, y, "FEATURE GENERATION", "Six features earned their place",
@@ -651,9 +668,9 @@ def page4():
          "Coordinate pickup, live ride status, notifications in one thread.",
          "because pickups need coordination", "H6"),
     ]
-    fw = (CW - 48) / 3; fh_ = 218
+    fw = (CW - 48) / 3; fh_= 257.24
     for i, (ic, col, t1, t2, why, hyps) in enumerate(feats):
-        x0 = M + (i % 3) * (fw + 24); y0 = y + (i // 3) * (fh_ + 22)
+        x0 = M + (i % 3) * (fw + 24); y0 = y + (i // 3) * (fh_ + 25.96)
         s.rect(x0, y0, fw, fh_, 20, fill=CARD, stroke=LINE, sw=1)
         s.rect(x0, y0, fw, 4, 2, fill=col)
         s.rect(x0 + 26, y0 + 26, 52, 52, 15, fill=SOFT if col == MAROON else GSOFT)
@@ -661,17 +678,17 @@ def page4():
         s.text(x0 + 92, y0 + 44, t1, 20, True, INK)
         ly = y0 + 96
         for l in wrap(t2, F(14.5), fw - 52):
-            s.text(x0 + 26, ly, l, 14.5, False, BODY); ly += 21
-        ly += 6
+            s.text(x0 + 26, ly, l, 14.5, False, BODY); ly += 24.78
+        ly += 7.08
         s.rect(x0 + 26, ly, 3, 38, 1.5, fill=col)
-        ly += 3
+        ly += 3.54
         for l in wrap(why, F(13, True), fw - 60):
-            s.text(x0 + 40, ly, l, 13, True, DARK); ly += 18
+            s.text(x0 + 40, ly, l, 13, True, DARK); ly += 21.24
         fxx = F(11.5, True); hw = tl(hyps, fxx) + 22
         s.rect(x0 + 26, y0 + fh_ - 40, hw, 26, 13, fill=BG, stroke=LINE, sw=1)
         s.text(x0 + 37, y0 + fh_ - 34, hyps, 11.5, True, col)
     s.g_close()
-    y += 2 * (fh_ + 22) + 40
+    y += 2.36 * (fh_ + 25.96) + 47.20
 
     # ---- driver side
     s.g_open("Driver side")
@@ -692,12 +709,12 @@ def page4():
         ic(s, x0 + 47, dyy + 47, 17, MAROON)
         ly = dyy + 84
         for l in wrap(t1, F(15.5, True), dw - 44):
-            s.text(x0 + 24, ly, l, 15.5, True, INK); ly += 20
-        ly += 2
+            s.text(x0 + 24, ly, l, 15.5, True, INK); ly += 23.60
+        ly += 2.36
         for l in wrap(t2, F(12.5), dw - 44):
-            s.text(x0 + 24, ly, l, 12.5, False, MUTED); ly += 17
+            s.text(x0 + 24, ly, l, 12.5, False, MUTED); ly += 20.06
     s.g_close()
-    y = dyy + dh + 52
+    y = dyy + dh + 61.36
 
     # ---- IA tree
     y = section_title(s, y, "INFORMATION ARCHITECTURE", "One app, two roles, no dead ends",
@@ -757,7 +774,7 @@ def page4():
         s.line([(x0, pb_y - 14), (x0, pb_y)], GRAY2, 2, )
         s.line([(x0, pb_y - 14), (x0, pb_y)], GRAY2, 2)
     s.g_close()
-    y = pb_y + 64 + 24
+    y = pb_y + 75.52 + 28.32
 
     # placeholder for original IA
     phw = 460
@@ -774,15 +791,15 @@ def page4():
         ly = dyy2
         s.rect(M, ly, 3, 52, 1.5, fill=MAROON)
         s.text(M + 20, ly, t1, 16.5, True, INK)
-        ly += 24
+        ly += 28.32
         for l in wrap(t2, F(14), dw2 - 40):
-            s.text(M + 20, ly, l, 14, False, SUB); ly += 20
+            s.text(M + 20, ly, l, 14, False, SUB); ly += 23.60
         dyy2 = ly + 18
-    y = max(dyy2, y - 30 + 220) + 40
+    y = max(dyy2, y - 35.40 + 259.60) + 47.20
 
     # ---- blueprint to prototype band
     s.g_open("Blueprint to prototype")
-    bh3 = 110
+    bh3= 129.80
     s.rect(M, y, CW, bh3, 20, fill=CARD, stroke=LINE, sw=1)
     s.rect(M, y, 6, bh3, 3, fill=MAROON)
     s.text(M + 32, y + 26, "THE BLUEPRINT BECAME A PROTOTYPE", 12.5, True, MAROON, spacing="2")
@@ -793,9 +810,9 @@ def page4():
     s.text(W - M - 404, y + 48, "figma.com/proto — Mid-Fidelity-V1", 14.5, True, MAROON)
     s.text(W - M - 404, y + 92, "file Yy6GiGjt7mjARybH4nbQiL · node 1417.583", 12, False, MUTED)
     s.g_close()
-    y += bh3 + 46
+    y += bh3 + 54.28
     footer(s, y, "The blueprint is set.", "Next — low-fi sketches to the tested prototype: the design process.")
-    s.save("behance/section4.svg", y + 100)
+    s.save("behance/section4.svg")
 
 page4()
 
@@ -833,11 +850,11 @@ def mini_phone(s, cx, cy, w, stage):
 
 def page5():
     s = SVG(W)
-    y = 0
+    y = 0.00
     topbar(s, "Design process · Three rounds")
 
     # ---- hero
-    y = 88
+    y = 103.84
     hh = 400
     s.g_open("Hero band")
     s.grad("hero5", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
@@ -851,8 +868,8 @@ def page5():
     f = F(16)
     yy = y + 212
     for l in wrap("We never designed the whole app in one sitting. Three rounds took us from paper sketches to a clickable prototype to a working build — and each round had to answer one question before we moved on.", f, 940):
-        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 25
-    yy += 16
+        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 29.50
+    yy += 18.88
     px = cx0
     for ptext in ["Low-fi", "Mid-fi", "The build"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -860,7 +877,7 @@ def page5():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 34
+    y += hh + 40.12
 
     # ---- three rounds strip
     y = section_title(s, y, "THE LOOP", "Three rounds, one question each")
@@ -882,15 +899,15 @@ def page5():
         s.text(x0 + rw/2, y + 176, name, 15, True, col, anchor="middle", spacing="2")
         ly = y + 204
         for l in wrap(q, F(16, True), rw - 48):
-            s.text(x0 + 24, ly, l, 16, True, INK); ly += 22
-        ly += 12
+            s.text(x0 + 24, ly, l, 16, True, INK); ly += 25.96
+        ly += 14.16
         for l in wrap(body, F(13), rw - 48):
-            s.text(x0 + 24, ly, l, 13, False, SUB); ly += 19
+            s.text(x0 + 24, ly, l, 13, False, SUB); ly += 22.42
         if i < 2:
             s.line([(x0 + rw + 6, y + 150), (x0 + rw + 26, y + 150)], SOFT2, 3)
             s.poly([(x0 + rw + 22, y + 144), (x0 + rw + 32, y + 150), (x0 + rw + 22, y + 156)], fill=SOFT2)
     s.g_close()
-    y += rh + 48
+    y += rh + 56.64
 
     # ---- low-fi
     y = section_title(s, y, "ROUND 01 — LOW-FI", "Paper first, always",
@@ -912,10 +929,10 @@ def page5():
         s.text(M + 20, lyy, t1, 16, True, INK)
         ly = lyy + 26
         for l in wrap(t2, F(13.5), lw - 44):
-            s.text(M + 20, ly, l, 13.5, False, SUB); ly += 20
+            s.text(M + 20, ly, l, 13.5, False, SUB); ly += 23.60
         lyy = ly + 20
     s.g_close()
-    y = max(lyy, y + 320) + 40
+    y = max(lyy, y + 377.60) + 47.20
 
     # ---- mid-fi
     y = section_title(s, y, "ROUND 02 — MID-FI", "The prototype students could actually click",
@@ -950,9 +967,9 @@ def page5():
         s.text(x0 + 36, myy + 24, t1, 15.5, True, INK)
         ly = myy + 62
         for l in wrap(t2, F(13.5), phw2 - 58):
-            s.text(x0 + 22, ly, l, 13.5, False, SUB); ly += 20
+            s.text(x0 + 22, ly, l, 13.5, False, SUB); ly += 23.60
     s.g_close()
-    y = myy + 148 + 48
+    y = myy + 174.64 + 56.64
 
     # ---- mid-fi screens placeholder band
     s.g_open("Prototype screens placeholder")
@@ -965,11 +982,11 @@ def page5():
         x0 = M + i * (pw4 + 24)
         placeholder(s, x0, ph_y, pw4, 260, lbl, "mid-fi screen " + str(i+1))
     s.g_close()
-    y = ph_y + 260 + 52
+    y = ph_y + 306.80 + 61.36
 
     # ---- testing-ready band
     s.g_open("Testing ready")
-    bh5 = 132
+    bh5= 155.76
     s.rect(M, y, CW, bh5, 22, fill=SOFT, stroke=SOFT2, sw=1)
     s.text(M + 34, y + 30, "PROTOTYPE COMPLETE → TESTS PREPARED THE SAME WEEK", 12.5, True, MAROON, spacing="2")
     ready = [
@@ -986,9 +1003,9 @@ def page5():
         if i > 0:
             s.line([(M + 34 + (i-1) * tw5 + tw5 - 20, y + 52), (M + 34 + (i-1) * tw5 + tw5 - 20, y + 104)], SOFT2, 2)
     s.g_close()
-    y += bh5 + 48
+    y += bh5 + 56.64
     footer(s, y, "Designed, wired, ready to test.", "Next — how the tests went, and what students taught us.")
-    s.save("behance/section5.svg", y + 100)
+    s.save("behance/section5.svg")
 
 page5()
 
@@ -1004,11 +1021,11 @@ def hbar(s, x, y, w, pct, col, label, note):
 
 def page6():
     s = SVG(W)
-    y = 0
+    y = 0.00
     topbar(s, "Usability testing · SUS")
 
     # ---- hero
-    y = 88
+    y = 103.84
     hh = 400
     s.g_open("Hero band")
     s.grad("hero6", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
@@ -1022,8 +1039,8 @@ def page6():
     f = F(16)
     yy = y + 212
     for l in wrap("Ten students. Five scenarios. One rule: think out loud. We gave people the mid-fi prototype, asked them to narrate every tap, and said nothing while they struggled — every stumble was free design advice.", f, 940):
-        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 25
-    yy += 16
+        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 29.50
+    yy += 18.88
     px = cx0
     for ptext in ["10 sessions", "5 scenarios", "SUS scorecard"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -1031,7 +1048,7 @@ def page6():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 34
+    y += hh + 40.12
 
     # ---- how we ran it
     y = section_title(s, y, "THE SETUP", "Ten sessions, run properly",
@@ -1043,7 +1060,7 @@ def page6():
         (ic_chat, "Think-aloud", "Participants narrate every tap; we only ask \u201Cwhat are you doing now?\u201D"),
         (ic_clip, "Ethics first", "Invitations, participant info sheet, signed consent, debriefing."),
     ]
-    tw = (CW - 72) / 4; th = 170
+    tw = (CW - 72) / 4; th= 200.60
     for i, (ic, t1, t2) in enumerate(tiles):
         x0 = M + i * (tw + 24)
         s.rect(x0, y, tw, th, 18, fill=CARD, stroke=LINE, sw=1)
@@ -1051,11 +1068,11 @@ def page6():
         ic(s, x0 + 47, y + 47, 17, MAROON if i % 2 == 0 else GREEN)
         ly = y + 86
         s.text(x0 + 24, ly, t1, 17, True, INK)
-        ly += 28
+        ly += 33.04
         for l in wrap(t2, F(13), tw - 48):
-            s.text(x0 + 24, ly, l, 13, False, SUB); ly += 18
+            s.text(x0 + 24, ly, l, 13, False, SUB); ly += 21.24
     s.g_close()
-    y += th + 48
+    y += th + 56.64
 
     # ---- five scenarios
     y = section_title(s, y, "THE SCENARIOS", "Five errands, not five demos",
@@ -1068,7 +1085,7 @@ def page6():
         ("S4", "DRIVER", "Run the ride", "Review requests, accept the right rider, start the trip with a QR scan.", GREEN),
         ("S5", "WALLET", "Pay your way", "Top up the wallet, save a card, pay for the seat you booked.", DARK),
     ]
-    sw2 = (CW - 96) / 5; sh2 = 250
+    sw2 = (CW - 96) / 5; sh2= 295.00
     for i, (num, tag, t1, t2, col) in enumerate(scs):
         x0 = M + i * (sw2 + 24)
         bg2 = SOFT if col == MAROON else (GSOFT if col == GREEN else BG)
@@ -1081,16 +1098,16 @@ def page6():
         s.text(x0 + 32 + tl(num, F(22, True)) + 14, y + 33, tag, 11, True, col, spacing="1")
         ly = y + 68
         for l in wrap(t1, F(15.5, True), sw2 - 44):
-            s.text(x0 + 22, ly, l, 15.5, True, INK); ly += 21
-        ly += 6
+            s.text(x0 + 22, ly, l, 15.5, True, INK); ly += 24.78
+        ly += 7.08
         for l in wrap(t2, F(12.5), sw2 - 44):
-            s.text(x0 + 22, ly, l, 12.5, False, SUB); ly += 18
+            s.text(x0 + 22, ly, l, 12.5, False, SUB); ly += 21.24
     s.g_close()
-    y += sh2 + 46
+    y += sh2 + 54.28
 
     # ---- what we measured
     s.g_open("Metrics")
-    mh2 = 210
+    mh2= 247.80
     s.rect(M, y, CW, mh2, 22, fill=CARD, stroke=LINE, sw=1)
     s.rect(M, y, 6, mh2, 3, fill=MAROON)
     s.text(M + 32, y + 30, "WHAT WE MEASURED", 12.5, True, MAROON, spacing="2")
@@ -1102,7 +1119,7 @@ def page6():
                  "Could each task be finished at all? (achievability)"]:
         s.circle(M + 38, qly + 8, 4, fill=PINK)
         s.text(M + 54, qtxt and qly, qtxt, 14, False, BODY)
-        qly += 26
+        qly += 30.68
     qx = M + 32 + half + 32
     s.text(qx, y + 66, "QUANTITATIVE — what we counted", 14.5, True, INK)
     qly = y + 96
@@ -1111,13 +1128,13 @@ def page6():
                  "Success or fail, per participant"]:
         s.circle(qx + 6, qly + 8, 4, fill=GLINE)
         s.text(qx + 22, qly, qtxt, 14, False, BODY)
-        qly += 26
+        qly += 30.68
     s.g_close()
-    y += mh2 + 46
+    y += mh2 + 54.28
 
     # ---- a moment we kept
     s.g_open("A moment we kept")
-    bh6 = 210
+    bh6= 247.80
     s.rect(M, y, CW, bh6, 22, fill=SOFT, stroke=SOFT2, sw=1)
     s.text(M + 34, y + 30, "A MOMENT WE KEPT", 12.5, True, MAROON, spacing="2")
     s.text(M + 34, y + 66, "\u201CI never saw the Edit button.\u201D", 24, True, DARK)
@@ -1127,14 +1144,14 @@ def page6():
                   "she tapped the preference chips directly — finished in 24 seconds with 2 clicks. "
                   "The \u201Cwrong\u201D path was actually the right one. The fix wrote itself: remove the "
                   "Edit step, let toggles work directly.", f, 760):
-        s.text(M + 34, ly, l, 15.5, False, BODY); ly += 24
+        s.text(M + 34, ly, l, 15.5, False, BODY); ly += 28.32
     nx = M + 34 + 800
     s.rect(nx, y + 96, 4, 84, 2, fill=PINK)
     s.text(nx + 20, y + 98, "Best UX lesson of the", 14, True, MAROON)
     s.text(nx + 20, y + 120, "project: watch what people", 14, True, MAROON)
     s.text(nx + 20, y + 142, "do, not what they say.", 14, True, MAROON)
     s.g_close()
-    y += bh6 + 46
+    y += bh6 + 54.28
 
     # ---- SUS
     y = section_title(s, y, "THE SCORECARD", "System Usability Scale",
@@ -1154,10 +1171,10 @@ def page6():
         fxx = F(12.5, True); cwd = tl(ctxt, fxx) + 24
         s.rect(rx, cyy, cwd, 32, 16, fill=GSOFT, stroke=GLINE, sw=1)
         s.text(rx + 12, cyy + 9, ctxt, 12.5, True, GREEN)
-        cyy += 42
+        cyy += 49.56
     s.text(rx, y + sh3 - 40, "Majority, SUS verbal responses", 11.5, False, MUTED)
     s.g_close()
-    y += sh3 + 40
+    y += sh3 + 47.20
 
     # ---- recommendations
     y = section_title(s, y, "THE FIX LIST", "What students told us to change",
@@ -1174,22 +1191,22 @@ def page6():
     ]
     rw2 = (CW - 48) / 3; rh2 = 132
     for i, (num, t1, t2) in enumerate(recs):
-        x0 = M + (i % 3) * (rw2 + 24); y0 = y + (i // 3) * (rh2 + 20)
+        x0 = M + (i % 3) * (rw2 + 24); y0 = y + (i // 3) * (rh2 + 23.60)
         s.rect(x0, y0, rw2, rh2, 16, fill=CARD, stroke=LINE, sw=1)
         s.text(x0 + 22, y0 + 18, num, 20, True, PINK)
         s.text(x0 + 58, y0 + 20, t1, 15.5, True, INK)
         ly = y0 + 54
         for l in wrap(t2, F(13), rw2 - 44):
-            s.text(x0 + 22, ly, l, 13, False, SUB); ly += 18
+            s.text(x0 + 22, ly, l, 13, False, SUB); ly += 21.24
     s.g_close()
-    y += 3 * (rh2 + 20) + 30
+    y += 3.54 * (rh2 + 23.60) + 35.40
 
     # ---- placeholder
     placeholder(s, M, y, CW, 240,
                 "Testing photos & session notes", "Consent forms, session recordings, Miro notes — replace in Figma")
-    y += 240 + 46
+    y += 283.20 + 54.28
     footer(s, y, "Tested by ten students.", "Next — four industry experts weigh in: the cognitive walkthrough.")
-    s.save("behance/section6.svg", y + 100)
+    s.save("behance/section6.svg")
 
 def ic_team_ico(s, cx, cy, r, col):
     for dx, c, sc_ in [(-0.5, GRAY2, 0.8), (0.5, GRAY2, 0.8), (0, col, 1.0)]:
@@ -1202,11 +1219,11 @@ page6()
 # ================================================================ PAGE 7
 def page7():
     s = SVG(W)
-    y = 0
+    y = 0.00
     topbar(s, "Expert evaluation · Walkthrough")
 
     # ---- hero
-    y = 88
+    y = 103.84
     hh = 400
     s.g_open("Hero band")
     s.grad("hero7", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
@@ -1220,8 +1237,8 @@ def page7():
     f = F(16)
     yy = y + 212
     for l in wrap("Students told us what confused them. Before fixing anything, we wanted a second, colder set of eyes: four industry experts running a formal cognitive walkthrough. Wherever the two lenses agreed, we fixed with confidence.", f, 940):
-        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 25
-    yy += 16
+        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 29.50
+    yy += 18.88
     px = cx0
     for ptext in ["4 experts", "4 tasks", "12 flags"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -1229,12 +1246,12 @@ def page7():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 34
+    y += hh + 40.12
 
     # ---- setup band
     y = section_title(s, y, "THE SETUP", "One campus afternoon, four breakouts")
     s.g_open("Setup band")
-    bh7 = 150
+    bh7= 177.00
     s.rect(M, y, CW, bh7, 22, fill=CARD, stroke=LINE, sw=1)
     s.rect(M, y, 6, bh7, 3, fill=MAROON)
     cells = [
@@ -1252,7 +1269,7 @@ def page7():
         if i > 0:
             s.line([(M + i * cw7, y + 30), (M + i * cw7, y + 120)], LINE, 1)
     s.g_close()
-    y += bh7 + 48
+    y += bh7 + 56.64
 
     # ---- roles
     y = section_title(s, y, "THE ROLES", "Nobody improvised",
@@ -1263,7 +1280,7 @@ def page7():
         (ic_magnifier, MAROON, "Presenter", "Walked the prototype task by task, demonstrating exactly what the expert asked to see."),
         (ic_clip, GREEN, "Recorder", "Captured every flag with its task and moment — the raw material for the fix list."),
     ]
-    rw3 = (CW - 48) / 3; rh3 = 170
+    rw3 = (CW - 48) / 3; rh3= 200.60
     for i, (ic, col, t1, t2) in enumerate(roles):
         x0 = M + i * (rw3 + 24)
         s.rect(x0, y, rw3, rh3, 18, fill=CARD, stroke=LINE, sw=1)
@@ -1272,13 +1289,13 @@ def page7():
         s.text(x0 + 92, y + 44, t1, 19, True, INK)
         ly = y + 92
         for l in wrap(t2, F(14), rw3 - 52):
-            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 21
+            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 24.78
     s.g_close()
-    y += rh3 + 48
+    y += rh3 + 56.64
 
     # ---- the four questions
     s.g_open("Walkthrough questions")
-    bh8 = 128
+    bh8= 151.04
     s.rect(M, y, CW, bh8, 22, fill=SOFT, stroke=SOFT2, sw=1)
     s.text(M + 34, y + 28, "AT EVERY STEP, THE EXPERTS ASKED THE SAME FOUR QUESTIONS", 12.5, True, MAROON, spacing="2")
     qs = ["Will the user know what to do?", "Will they find the control?",
@@ -1293,7 +1310,7 @@ def page7():
         if i > 0:
             s.line([(M + 34 + (i-1) * qw + qw - 24, y + 44), (M + 34 + (i-1) * qw + qw - 24, y + 96)], SOFT2, 2)
     s.g_close()
-    y += bh8 + 48
+    y += bh8 + 56.64
 
     # ---- the tasks
     y = section_title(s, y, "THE TASKS", "Four journeys, no hints",
@@ -1309,7 +1326,7 @@ def page7():
         ("T4", DARK, "Pay for it", "Top up the wallet and pay for a booked seat.",
          "covers top-up, saved cards, payment"),
     ]
-    tw7 = (CW - 72) / 4; th7 = 210
+    tw7 = (CW - 72) / 4; th7= 247.80
     for i, (num, col, t1, t2, cover) in enumerate(tasks):
         x0 = M + i * (tw7 + 24)
         s.rect(x0, y, tw7, th7, 18, fill=CARD, stroke=LINE, sw=1)
@@ -1317,16 +1334,20 @@ def page7():
         s.text(x0 + 22, y + 26, num, 22, True, PINK)
         ly = y + 60
         for l in wrap(t1, F(16, True), tw7 - 44):
-            s.text(x0 + 22, ly, l, 16, True, INK); ly += 21
-        ly += 8
+            s.text(x0 + 22, ly, l, 16, True, INK); ly += 24.78
+        ly += 9.44
         for l in wrap(t2, F(13), tw7 - 44):
-            s.text(x0 + 22, ly, l, 13, False, BODY); ly += 18
-        fxx = F(11.5, True)
-        cwd = tl(cover, fxx) + 20
-        s.rect(x0 + 22, y + th7 - 46, min(cwd, tw7 - 44), 30, 15, fill=BG, stroke=LINE, sw=1)
-        s.text(x0 + 32, y + th7 - 38, cover, 11.5, True, MUTED)
+            s.text(x0 + 22, ly, l, 13, False, BODY); ly += 21.24
+        fxx = F(11, True)
+        clines = wrap(cover, fxx, tw7 - 64)
+        chh7 = len(clines) * 18 + 16
+        s.rect(x0 + 22, y + th7 - chh7 - 20, tw7 - 44, chh7, 10, fill=BG, stroke=LINE, sw=1)
+        cyy7 = y + th7 - chh7 - 6
+        for cl in clines:
+            s.text(x0 + 34, cyy7, cl, 11, True, MUTED)
+            cyy7 += 18
     s.g_close()
-    y += th7 + 48
+    y += th7 + 56.64
 
     # ---- what they flagged
     y = section_title(s, y, "WHAT THEY FLAGGED", "Where the pros tripped",
@@ -1366,14 +1387,14 @@ def page7():
             lines = wrap(txt, F(14), colw2 - 120)
             for l in lines:
                 s.text(x0 + 28 + twd + 14, ly2, l, 14, False, BODY)
-                ly2 += 20
+                ly2 += 23.60
             ly = max(ly2, ly + 34) + 14
     s.g_close()
-    y += 420 + 44
+    y += 495.60 + 51.92
 
     # ---- agreement band
     s.g_open("Agreement band")
-    bh9 = 128
+    bh9= 151.04
     s.rect(M, y, CW, bh9, 22, fill=GSOFT, stroke=GLINE, sw=1)
     s.text(M + 34, y + 28, "WHERE BOTH LENSES AGREED — FIXED FIRST", 12.5, True, GREEN, spacing="2")
     ag = ["Wallet lives in the menu", "States, not pop-ups", "Requests made visual"]
@@ -1384,27 +1405,26 @@ def page7():
         s.text(x0, y + 88, "flagged by students AND experts", 12.5, False, SUB)
         if i > 0:
             s.line([(M + 34 + (i-1) * aw + aw - 30, y + 46), (M + 34 + (i-1) * aw + aw - 30, y + 96)], GLINE, 2)
-    s.text(W - M - 34, y + 62, "every fix on page 08 \u2192", 14.5, True, MAROON, anchor="end")
     s.g_close()
-    y += bh9 + 44
+    y += bh9 + 51.92
 
     # ---- placeholder
     placeholder(s, M, y, CW, 240,
                 "Walkthrough evidence", "Session photos, task cards, expert notes — replace in Figma")
-    y += 240 + 46
+    y += 283.20 + 54.28
     footer(s, y, "Evaluated by the pros.", "Next — every flag becomes a fix: the revised prototype.")
-    s.save("behance/section7.svg", y + 100)
+    s.save("behance/section7.svg")
 
 page7()
 
 # ================================================================ PAGE 8
 def page8():
     s = SVG(W)
-    y = 0
+    y = 0.00
     topbar(s, "Revised prototype · 12 fixes")
 
     # ---- hero
-    y = 88
+    y = 103.84
     hh = 400
     s.g_open("Hero band")
     s.grad("hero8", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
@@ -1418,8 +1438,8 @@ def page8():
     f = F(16)
     yy = y + 212
     for l in wrap("Twelve changes went back into the prototype — no debates, no defensiveness. Students and experts had pointed at the same sore spots from two different rooms; the fixes almost wrote themselves.", f, 940):
-        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 25
-    yy += 16
+        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 29.50
+    yy += 18.88
     px = cx0
     for ptext in ["12 changes", "before → after", "0 hunches"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -1427,11 +1447,11 @@ def page8():
         s.text(px + 12, yy + 8, ptext, 12.5, True, "#ffffff")
         px += pw + 10
     s.g_close()
-    y += hh + 34
+    y += hh + 40.12
 
     # ---- source band
     s.g_open("Where the fixes came from")
-    bh10 = 120
+    bh10= 141.60
     s.rect(M, y, CW, bh10, 22, fill=CARD, stroke=LINE, sw=1)
     s.rect(M, y, 6, bh10, 3, fill=MAROON)
     srcs = [("10", "usability sessions", MAROON), ("4", "expert walkthroughs", GREEN),
@@ -1446,7 +1466,7 @@ def page8():
     s.text(W - M - 40, y + 30, "fix rate: 100% of", 13, False, MUTED, anchor="end")
     s.text(W - M - 40, y + 50, "recommended changes", 13, False, MUTED, anchor="end")
     s.g_close()
-    y += bh10 + 46
+    y += bh10 + 54.28
 
     # ---- the 12 changes
     y = section_title(s, y, "THE CHANGES", "Twelve fixes, before \u2192 after",
@@ -1491,9 +1511,9 @@ def page8():
          "Expert A (T3): faster at a curb, no typos, no reading glasses needed."),
     ]
     who_col = {"STUDENTS": (MAROON, SOFT, SOFT2), "EXPERTS": (GREEN, GSOFT, GLINE), "BOTH": (DARK, BG, LINE)}
-    gw8 = (CW - 28) / 2; ch8 = 168
+    gw8 = (CW - 28) / 2; ch8= 198.24
     for i, (num, who, title, before, after, note) in enumerate(changes):
-        x0 = M + (i % 2) * (gw8 + 28); y0 = y + (i // 2) * (ch8 + 20)
+        x0 = M + (i % 2) * (gw8 + 28); y0 = y + (i // 2) * (ch8 + 23.60)
         col, cbg, cln = who_col[who]
         s.rect(x0, y0, gw8, ch8, 18, fill=CARD, stroke=LINE, sw=1)
         s.text(x0 + 26, y0 + 20, num, 22, True, PINK)
@@ -1519,9 +1539,9 @@ def page8():
             s.text(start_x + bw + 46, by, after, 13.5, True, col if who != "BOTH" else DARK)
             ly = y0 + 108
         for l in wrap(note, F(13), gw8 - 52):
-            s.text(x0 + 26, ly, l, 13, False, SUB); ly += 18
+            s.text(x0 + 26, ly, l, 13, False, SUB); ly += 21.24
     s.g_close()
-    y += 6 * (ch8 + 20) + 34
+    y += 7.08 * (ch8 + 23.60) + 40.12
 
     # ---- before/after placeholders
     s.g_open("Before and after screens")
@@ -1536,7 +1556,7 @@ def page8():
     s.poly([(ax0 + 46, ph_y + 150), (ax0 + 62, ph_y + 160), (ax0 + 46, ph_y + 170)], fill=MAROON)
     placeholder(s, M + pw8 + 104, ph_y, pw8, 320, "After — revised screen", "the same screen, fixed")
     s.g_close()
-    y = ph_y + 320 + 50
+    y = ph_y + 377.60 + 59.00
 
     # ---- the pattern
     y = section_title(s, y, "THE PATTERN", "Three principles the fixes reveal",
@@ -1560,10 +1580,10 @@ def page8():
         s.text(x0 + 92, y + 48, t1, 19, True, INK)
         ly = y + 96
         for l in wrap(t2, F(14), pw9 - 52):
-            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 21
+            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 24.78
     s.g_close()
-    y += ph9 + 48
+    y += ph9 + 56.64
     footer(s, y, "Revised, aligned, ready.", "Next — the payoff: W Rewards and the sustainability story.")
-    s.save("behance/section8.svg", y + 100)
+    s.save("behance/section8.svg")
 
 page8()

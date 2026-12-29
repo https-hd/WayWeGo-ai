@@ -15,10 +15,14 @@ INK = "#2b2024"; BODY = "#4a3a3f"; SUB = "#5a4a4f"; MUTED = "#806d73"
 LINE = "#eadbdc"; GREEN = "#047857"; GSOFT = "#ecfdf5"; GLINE = "#a7f3d0"
 AMBER = "#b45309"; PINK = "#f0bfc4"; GRAY = "#d7ccce"; GRAY2 = "#b5a5a9"
 
+FS = 1.25; YS = 1.18
+def _eff(size):
+    return size * (FS if size < 40 else 1.08)
+
 _fc = {}
 def F(size, bold=False):
     k = (size, bold)
-    if k not in _fc: _fc[k] = ImageFont.truetype(BOLD if bold else REG, int(size * 2))
+    if k not in _fc: _fc[k] = ImageFont.truetype(BOLD if bold else REG, max(8, int(_eff(size) * 2)))
     return _fc[k]
 _meas = ImageDraw.Draw(Image.new("RGB", (8, 8)))
 def tl(s, f): return _meas.textlength(s, font=f) / 2
@@ -41,10 +45,16 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 class SVG:
-    def __init__(self, w, h):
+    def __init__(self, w, h=None):
         self.w, self.h = w, h
         self.defs = []; self.body = []
+        self._maxy = 0
+    def _see(self, *ys):
+        for v in ys:
+            try: self._maxy = max(self._maxy, float(v))
+            except (TypeError, ValueError): pass
     def rect(self, x, y, w, h, r=0, fill=None, stroke=None, sw=1, opacity=None):
+        self._see(y, float(y) + float(h) if h else y)
         a = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}"'
         if r: a += f' rx="{r:.1f}"'
         if fill: a += f' fill="{fill}"'
@@ -53,6 +63,7 @@ class SVG:
         if opacity: a += f' opacity="{opacity}"'
         self.body.append(a + "/>")
     def circle(self, cx, cy, r, fill=None, stroke=None, sw=1, opacity=None):
+        self._see(float(cy) + float(r))
         a = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"'
         if fill: a += f' fill="{fill}"'
         else: a += ' fill="none"'
@@ -66,6 +77,7 @@ class SVG:
         if stroke: a += f' stroke="{stroke}" stroke-width="{sw}"'
         self.body.append(a + "/>")
     def poly(self, pts, fill=None, stroke=None, sw=1):
+        self._see(*[p[1] for p in pts])
         p = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         a = f'<polygon points="{p}"'
         if fill: a += f' fill="{fill}"'
@@ -73,15 +85,26 @@ class SVG:
         if stroke: a += f' stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"'
         self.body.append(a + "/>")
     def line(self, pts, stroke, sw=1):
+        self._see(*[p[1] for p in pts])
         d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
         self.body.append(f'<path d="{d}" fill="none" stroke="{stroke}" '
                          f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>')
+    def path(self, d, fill=None, stroke=None, sw=1):
+        a = f'<path d="{d}"'
+        if fill: a += f' fill="{fill}"'
+        else: a += ' fill="none"'
+        if stroke: a += f' stroke="{stroke}" stroke-width="{sw}"'
+        a += '/>'
+        self.body.append(a)
     def text(self, x, y, s, size, bold=False, fill="#000", anchor="start"):
+        size = _eff(size)
         ya = y + size * 0.75
+        self._see(y + size * 1.15)
         self.body.append(f'<text x="{x:.1f}" y="{ya:.1f}" font-family="Inter" '
                          f'font-size="{size}" font-weight="{700 if bold else 400}" fill="{fill}" '
                          f'text-anchor="{anchor}">{esc(s)}</text>')
     def image(self, x, y, w, h, data):
+        self._see(float(y) + float(h))
         b64 = base64.b64encode(data).decode()
         self.body.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
                          f'preserveAspectRatio="none" href="data:image/png;base64,{b64}"/>')
@@ -89,10 +112,11 @@ class SVG:
         s = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops)
         self.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">{s}</linearGradient>')
     def save(self, path):
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-               f'viewBox="0 0 {self.w} {self.h}">'
+        h = int(self._maxy + 48) if self._maxy > 0 else self.h
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{h}" '
+               f'viewBox="0 0 {self.w} {h}">'
                f'<defs>{"".join(self.defs)}</defs>'
-               f'<rect width="{self.w}" height="{self.h}" fill="{BG}"/>'
+               f'<rect width="{self.w}" height="{h}" fill="{BG}"/>'
                + "".join(self.body) + "</svg>")
         with open(path, "w") as f: f.write(svg)
         print("saved", path, len(svg) // 1024, "KB")
@@ -112,7 +136,7 @@ def sec_head(svg, y, label, title, note, fg=MAROON, bg=SOFT, ln=SOFT2):
     f = F(13.5)
     ny = yy + 6
     for l in wrap(note, f, 380):
-        svg.text(W - M, ny, l, 13.5, False, MUTED, anchor="end"); ny += 20
+        svg.text(W - M, ny, l, 13.5, False, MUTED, anchor="end"); ny += 23.60
     return max(yy + 44, ny + 8)
 
 def footer(svg, y, title, sub):
@@ -147,10 +171,16 @@ def ic_car(svg, cx, cy, w, body, roof, heads=(), wheel="#2b2024"):
         hx_ = rx0 + (rx1 - rx0) * (i + 1) / (n + 1)
         svg.circle(hx_, ry - h * 0.1 + w * 0.038, w * 0.038, fill=c)
 
-def ic_heart(svg, cx, cy, r, col):
-    svg.ellipse(cx - r, cy - r * 0.9, r, r * 0.625, fill=col)
-    svg.ellipse(cx, cy - r * 0.9, r, r * 0.625, fill=col)
-    svg.poly([(cx - r * 0.92, cy + r * 0.1), (cx + r * 0.92, cy + r * 0.1), (cx, cy + r * 1.05)], fill=col)
+def ic_heart(s, cx, cy, r, col):
+    d = (f"M {cx:.1f} {cy+r*0.95:.1f} "
+         f"C {cx-r*1.4:.1f} {cy+r*0.1:.1f}, {cx-r*1.05:.1f} {cy-r*0.95:.1f}, {cx-r*0.42:.1f} {cy-r*0.78:.1f} "
+         f"C {cx-r*0.12:.1f} {cy-r*0.68:.1f}, {cx:.1f} {cy-r*0.42:.1f}, {cx:.1f} {cy-r*0.22:.1f} "
+         f"C {cx:.1f} {cy-r*0.42:.1f}, {cx+r*0.12:.1f} {cy-r*0.68:.1f}, {cx+r*0.42:.1f} {cy-r*0.78:.1f} "
+         f"C {cx+r*1.05:.1f} {cy-r*0.95:.1f}, {cx+r*1.4:.1f} {cy+r*0.1:.1f}, {cx:.1f} {cy+r*0.95:.1f} Z")
+    s.path(d, fill=col)
+    # ECG pulse line across the middle
+    s.line([(cx-r*0.62, cy-r*0.02), (cx-r*0.22, cy-r*0.02), (cx-r*0.06, cy-r*0.38),
+            (cx+r*0.12, cy+r*0.34), (cx+r*0.28, cy-r*0.14), (cx+r*0.62, cy-r*0.02)], "#ffffff", max(1.6, r*0.14))
 
 def ic_book(svg, cx, cy, r, col):
     svg.rect(cx - r, cy - r * 0.8, r * 1.05, r * 1.6, 3, stroke=col, sw=2.4)
@@ -243,7 +273,7 @@ def ic_triangle(svg, cx, cy, r, col):
         svg.circle(px, py, 6, fill=col)
 
 def topbar(svg, pill_text):
-    y = 26
+    y = 30.68
     svg.rect(M, y, 38, 38, 11, fill=MAROON)
     svg.text(M + 19, y + 9, "W", 19, True, "#ffffff", anchor="middle")
     svg.text(M + 52, y + 3, "WayWeGo", 18, True, DARK)
@@ -254,9 +284,9 @@ def topbar(svg, pill_text):
 
 # ================================================================ SECTION 1
 def build_s1():
-    s = SVG(W, 3226)
+    s = SVG(W, 1)
     topbar(s, "Sustainable carpooling · UAE")
-    y = 88
+    y = 103.84
     hh = 460
     grad_hero(s, y, hh, "g1")
     cx0 = M + 36
@@ -267,8 +297,8 @@ def build_s1():
     yy = y + 240
     f = F(16.5)
     for l in wrap("WayWeGo is a carpooling app for university students in the UAE. One app, two ways to travel — ride with someone, or drive and share your seats.", f, 500):
-        s.text(cx0, yy, l, 16.5, False, blend("#ffffff", DEEP, 0.12)); yy += 26
-    yy += 18
+        s.text(cx0, yy, l, 16.5, False, blend("#ffffff", DEEP, 0.12)); yy += 30.68
+    yy += 21.24
     px = cx0
     for ptext in ["Middlesex University Dubai", "CST3180 · UX Design", "7 emirates"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -294,7 +324,7 @@ def build_s1():
     panel_x = W - M - 36 - pw_full; py0 = y + (hh - ph_full) // 2
     s.rect(panel_x, py0, pw_full, ph_full, 18, fill="#ffffff")
     s.image(panel_x + ppad, py0 + ppad, panel_w, ih, buf.getvalue())
-    y += hh + 34
+    y += hh + 40.12
 
     # intro
     y = sec_head(s, y, "INTRODUCTION", "What is WayWeGo?",
@@ -310,8 +340,8 @@ def build_s1():
         "WayWeGo started as a classroom project. It became a working app after research, user testing, expert feedback, and competition pitching.",
     ]:
         for l in wrap(para, f, main_w - 56):
-            s.text(M + 28, py, l, 15.5, False, BODY); py += 24
-        py += 12
+            s.text(M + 28, py, l, 15.5, False, BODY); py += 28.32
+        py += 14.16
     fx0 = M + main_w + 20
     s.rect(fx0, y, fact_w, 268, 22, fill=blend(SOFT, "#ffffff", 0.45), stroke=LINE, sw=1)
     facts = [
@@ -326,14 +356,14 @@ def build_s1():
         s.text(fx0 + 76, fy - 1, t1, 14.5, True, INK)
         ly = fy + 20
         for l in wrap(t2, F(12.5), fact_w - 92):
-            s.text(fx0 + 76, ly, l, 12.5, False, MUTED); ly += 17
+            s.text(fx0 + 76, ly, l, 12.5, False, MUTED); ly += 20.06
         fy = max(ly + 18, fy + 78)
-    y += 268 + 34
+    y += 316.24 + 40.12
 
     # problems
     y = sec_head(s, y, "PROBLEM STATEMENT", "Why students need a better commute",
                  "Traffic in Dubai and Sharjah is not just a delay. It costs time, money, and health.")
-    cw3 = (CW - 40) / 3; ph = 330
+    cw3 = (CW - 40) / 3; ph= 389.40
     probs = [
         ("PROBLEM 01", "jam", MAROON, SOFT, "Daily traffic congestion",
          "Most drivers face traffic every day. Students lose hours on the road before class even starts.",
@@ -358,20 +388,20 @@ def build_s1():
         icf()
         ty = y + 112
         for l in wrap(t1, F(18, True), cw3 - 48):
-            s.text(x0 + 24, ty, l, 18, True, INK); ty += 25
-        ty += 6
+            s.text(x0 + 24, ty, l, 18, True, INK); ty += 29.50
+        ty += 7.08
         for l in wrap(t2, F(13.5), cw3 - 48):
-            s.text(x0 + 24, ty, l, 13.5, False, SUB); ty += 20
+            s.text(x0 + 24, ty, l, 13.5, False, SUB); ty += 23.60
         sy = y + ph - 78
         f1 = F(13, True); w1 = tl(s1, f1) + 24; w2 = tl(s2, F(10.5)) + 24
         sw_ = max(w1, w2) + 8
         s.rect(x0 + 24, sy, sw_, 54, 12, fill=cbg2)
         s.text(x0 + 36, sy + 9, s1, 13, True, "#ffffff")
         s.text(x0 + 36, sy + 30, s2, 10.5, False, blend("#ffffff", cbg2, 0.35))
-    y += ph + 22
+    y += ph + 25.96
 
     # compare strip
-    ch = 372
+    ch= 438.96
     s.rect(M, y, CW, ch, 22, fill=blend(SOFT, "#ffffff", 0.5), stroke=LINE, sw=1)
     t = "Solo driving vs. shared driving"
     s.text(W / 2, y + 24, t, 18, True, INK, anchor="middle")
@@ -396,7 +426,7 @@ def build_s1():
         s.circle(lx + 5, ly + 5, 5, fill=c)
         s.text(lx + 18, ly - 3, lbl, 13, True, SUB)
         lx += tl(lbl, F(13, True)) + 56
-    y += ch + 34
+    y += ch + 40.12
 
     # objectives
     y = sec_head(s, y, "OBJECTIVES", "What WayWeGo must do well",
@@ -411,23 +441,23 @@ def build_s1():
         ("7", "Convenient matching", "Rides matched by route and time."),
         ("8", "Reward sustainability", "Earn rewards based on carbon saved."),
     ]
-    oh = 104; ow = (CW - 16) / 2
+    oh= 122.72; ow = (CW - 16) / 2
     for i, (n, t1, t2) in enumerate(objs):
-        x0 = M + (i % 2) * (ow + 16); y0 = y + (i // 2) * (oh + 12)
+        x0 = M + (i % 2) * (ow + 16); y0 = y + (i // 2) * (oh + 14.16)
         s.rect(x0, y0, ow, oh, 18, fill=CARD, stroke=LINE, sw=1)
         s.circle(x0 + 39, y0 + oh / 2, 17, fill=MAROON)
         s.text(x0 + 39, y0 + oh / 2 - 11, n, 15, True, "#ffffff", anchor="middle")
         s.text(x0 + 70, y0 + 22, t1, 15, True, INK)
         ly = y0 + 48
         for l in wrap(t2, F(13), ow - 96):
-            s.text(x0 + 70, ly, l, 13, False, MUTED); ly += 18
-    y += 4 * (oh + 12) + 34
+            s.text(x0 + 70, ly, l, 13, False, MUTED); ly += 21.24
+    y += 4.72 * (oh + 14.16) + 40.12
 
     # target market
     y = sec_head(s, y, "TARGET MARKET", "Start with students. Grow to everyone.",
                  "Students first — because they commute daily and give honest feedback.",
                  fg=GREEN, bg=GSOFT, ln=GLINE)
-    mw2 = (CW - 20) / 2; mh = 240
+    mw2 = (CW - 20) / 2; mh= 283.20
     mk = [
         (ic_grad_cap, MAROON, SOFT, "Initially — University students",
          "Students travelling from different places across the UAE. They face diverse commuting issues and are the best critics to test the idea.", "NOW", DARK),
@@ -442,11 +472,11 @@ def build_s1():
         s.text(x0 + 26, y + 94, t1, 18, True, INK)
         ly = y + 128
         for l in wrap(t2, F(14), mw2 - 52):
-            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 21
+            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 24.78
         tf = F(11.5, True); twd = tl(tag, tf) + 20
         s.rect(x0 + 26, ly + 10, twd, 26, 13, fill=tagc)
         s.text(x0 + 36, ly + 16, tag, 11.5, True, "#ffffff")
-    y += mh + 34
+    y += mh + 40.12
 
     # business model
     y = sec_head(s, y, "BUSINESS MODEL", "Free to use. Fair to run.",
@@ -463,17 +493,17 @@ def build_s1():
         s.text(x0 + bw3 / 2, y + 98, t1, 16, True, INK, anchor="middle")
         ly = y + 128
         for l in wrap(t2, F(13), bw3 - 56):
-            s.text(x0 + bw3 / 2, ly, l, 13, False, MUTED, anchor="middle"); ly += 19
-    y += bh + 36
+            s.text(x0 + bw3 / 2, ly, l, 13, False, MUTED, anchor="middle"); ly += 22.42
+    y += bh + 42.48
     footer(s, y, "WayWeGo — Your seat is waiting.",
            "Next: Research — how we listened to students before designing anything.")
     s.save("behance/section1.svg")
 
 # ================================================================ SECTION 2
 def build_s2():
-    s = SVG(W, 2142)
+    s = SVG(W, 1)
     topbar(s, "Research · Listening first")
-    y = 88
+    y = 103.84
     hh = 400
     grad_hero(s, y, hh, "g2")
     cx0 = M + 36
@@ -484,8 +514,8 @@ def build_s2():
     yy = y + 212
     f = F(16)
     for l in wrap("Before designing a single screen, we ran six research steps — from a fishbone of congestion causes to surveys, interviews, and a heuristics review of existing apps.", f, 520):
-        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 25
-    yy += 16
+        s.text(cx0, yy, l, 16, False, blend("#ffffff", DEEP, 0.12)); yy += 29.50
+    yy += 18.88
     px = cx0
     for ptext in ["Microsoft Teams", "Miro boards", "SurveyMonkey", "Excel"]:
         fx = F(12.5, True); pw = tl(ptext, fx) + 24
@@ -510,7 +540,7 @@ def build_s2():
         ic(s, tx + 44, ty + thh / 2 - 8, 18, MAROON if i % 2 == 0 else GREEN)
         s.text(tx + 78, ty + thh / 2 - 24, t1, 14, True, INK)
         s.text(tx + 78, ty + thh / 2 + 2, t2, 12, False, MUTED)
-    y += hh + 34
+    y += hh + 40.12
 
     y = sec_head(s, y, "RESEARCH PROCESS", "How the research ran",
                  "Six steps, from a raw problem to design requirements.")
@@ -528,9 +558,9 @@ def build_s2():
         (ic_triangle, "STEP 06 · Triangulation",
          "Survey, interview, and heuristic findings analysed together (Denzin, 2015). Where all three agreed, they became design requirements."),
     ]
-    sw3 = (CW - 40) / 3; shh = 268
+    sw3 = (CW - 40) / 3; shh= 316.24
     for i, (ic, num, body) in enumerate(steps):
-        x0 = M + (i % 3) * (sw3 + 20); y0 = y + (i // 3) * (shh + 18)
+        x0 = M + (i % 3) * (sw3 + 20); y0 = y + (i // 3) * (shh + 21.24)
         acc = MAROON if i // 3 == 0 else GREEN
         accbg = SOFT if i // 3 == 0 else GSOFT
         s.rect(x0, y0, sw3, shh, 20, fill=CARD, stroke=LINE, sw=1)
@@ -540,8 +570,8 @@ def build_s2():
         ic(s, x0 + 50, y0 + 72, 20, acc)
         ly = y0 + 116
         for l in wrap(body, F(13.5), sw3 - 48):
-            s.text(x0 + 24, ly, l, 13.5, False, SUB); ly += 20
-    y += 2 * (shh + 18) + 34
+            s.text(x0 + 24, ly, l, 13.5, False, SUB); ly += 23.60
+    y += 2.36 * (shh + 21.24) + 40.12
 
     # stat band
     bh = 132
@@ -555,10 +585,10 @@ def build_s2():
         s.text(sx, y + 82, lbl, 13, False, blend("#ffffff", DARK, 0.3), anchor="middle")
         if i > 0:
             s.line([(M + i * colw, y + 30), (M + i * colw, y + 102)], blend("#ffffff", DARK, 0.72), 1)
-    y += bh + 34
+    y += bh + 40.12
 
     # key finding
-    fh_ = 300
+    fh_= 354.00
     s.rect(M, y, CW, fh_, 22, fill=CARD, stroke=LINE, sw=1)
     s.rect(M, y, 6, fh_, 2, fill=MAROON)
     chip(s, M + 30, y + 26, "WHAT WE HEARD", 11.5, True, MAROON, SOFT, SOFT2)
@@ -576,7 +606,7 @@ def build_s2():
         s.circle(bx + 9, by + 11, 9, fill=GSOFT)
         s.text(bx + 5, by + 4, "✓", 11, True, GREEN)
         s.text(bx + 30, by, txt, 14, False, BODY)
-    y += fh_ + 34
+    y += fh_ + 40.12
 
     y = sec_head(s, y, "FROM FINDINGS TO FEATURES", "Every insight became a feature",
                  "Research didn't sit in a report — it turned into the app's core.")
@@ -592,17 +622,17 @@ def build_s2():
         s.rect(x0, y, cw4, chh, 18, fill=CARD, stroke=LINE, sw=1)
         ly = y + 24
         for l in wrap(f1, F(13), cw4 - 48):
-            s.text(x0 + 24, ly, l, 13, False, MUTED); ly += 19
+            s.text(x0 + 24, ly, l, 13, False, MUTED); ly += 22.42
         ay = ly + 14
         s.line([(x0 + 24, ay), (x0 + 56, ay)], MAROON, 4)
         s.poly([(x0 + 52, ay - 8), (x0 + 68, ay), (x0 + 52, ay + 8)], fill=MAROON)
         ty = ay + 24
         for l in wrap(f2, F(15.5, True), cw4 - 44):
-            s.text(x0 + 24, ty, l, 15.5, True, DARK); ty += 22
+            s.text(x0 + 24, ty, l, 15.5, True, DARK); ty += 25.96
         tf = F(10.5, True)
         s.rect(x0 + 24, y + chh - 34, tl("Feature", tf) + 20, 24, 12, fill=SOFT)
         s.text(x0 + 32, y + chh - 30, "Feature", 10.5, True, MAROON)
-    y += chh + 36
+    y += chh + 42.48
     footer(s, y, "Research done. Requirements locked.",
            "Next: Persona, user stories & journey map — meet Ethan.")
     s.save("behance/section2.svg")
