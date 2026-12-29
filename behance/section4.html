@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo — 04 Features & Information Architecture</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:24px}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px 13px;box-shadow:0 6px 16px rgba(45,16,24,.06)}
+  .mini .h{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:3px 8px;margin-bottom:8px}
+  .mini b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+  .mini span{font-size:12px;color:var(--muted)}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* feature cards */
+  .featcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fcard{padding:22px;display:flex;flex-direction:column}
+  .fcard .h{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:4px 9px;margin-bottom:12px}
+  .fcard h3{font-size:18px;letter-spacing:-.02em;margin-bottom:7px}
+  .fcard p{font-size:14px;color:#4a3a3f;line-height:1.55}
+  .fcard .need{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);line-height:1.5}
+  .fcard .need b{color:var(--maroon-dark);font-weight:700}
+
+  /* image placeholders */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:230px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.wide{min-height:300px}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
+  /* IA flow */
+  .ia{padding:26px}
+  .ia h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:16px}
+  .flow{display:flex;align-items:stretch;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+  .node{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+  .node b{display:block;font-size:13.5px;letter-spacing:-.01em;color:var(--ink)}
+  .node span{font-size:11px;color:var(--muted)}
+  .node.root{background:var(--maroon);border-color:var(--maroon)}
+  .node.root b{color:#fff}
+  .node.root span{color:rgba(255,255,255,.7)}
+  .node.dest{background:var(--green-soft);border-color:var(--green-line)}
+  .node.dest b{color:#065f46}
+  .arrow{display:flex;align-items:center;color:var(--maroon);font-weight:800;font-size:15px;flex:0 0 auto}
+  .branch{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .branch .node{background:#fff}
+  .ia-notes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .ia-notes span{font-size:12.5px;font-weight:700;color:var(--maroon-dark);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:7px 12px}
+  .ia-notes span.g{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .featcards{grid-template-columns:1fr}
+    .flow{flex-direction:column}
+    .arrow{transform:rotate(90deg);justify-content:center}
+    .branch{grid-template-columns:1fr 1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Features &amp; IA · Blueprint</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">04 &nbsp;·&nbsp; Features &amp; Information Architecture</span>
+        <h1>Findings became features.<br /><em>Features became a blueprint.</em></h1>
+        <p>Nothing here was brainstormed in a vacuum. Every feature earns its place by answering a research hypothesis — and every screen has a home in an architecture built so a rider or driver never gets lost between steps.</p>
+        <div class="hero-meta">
+          <span>6 core features</span>
+          <span>9 linked screens</span>
+          <span>Hypotheses H1–H8</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="mini-grid">
+          <div class="mini"><span class="h">H1 · H7</span><b>Booking Rides</b><span>flexible, matched rides</span></div>
+          <div class="mini"><span class="h">H4</span><b>Preferences</b><span>comfort matching</span></div>
+          <div class="mini"><span class="h">H3</span><b>Wallet</b><span>split fares, in-app</span></div>
+          <div class="mini"><span class="h">H8</span><b>W Rewards</b><span>eco credits for sharing</span></div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Feature generation -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Feature Generation</span><h2>Every feature earns its place</h2></div>
+      <p>Generated from the analysed research data — each one answers a hypothesis, not a hunch.</p>
+    </div>
+    <div class="featcards">
+      <div class="card fcard">
+        <span class="h">H1 · H2 · H3 · H7</span>
+        <h3>Booking Rides</h3>
+        <p>Search, match and book rides by route, date, time and seats — one flow that plans a week, not just a trip.</p>
+        <div class="need"><b>Answers:</b> flexible, affordable rides matched to real schedules.</div>
+      </div>
+      <div class="card fcard">
+        <span class="h">H4</span>
+        <h3>Preferences</h3>
+        <p>Comfort matching: music, A/C, chatting, luggage, gender — down to eating, reading, sleeping or socialising rides.</p>
+        <div class="need"><b>Answers:</b> riders choose who — and what — they ride with.</div>
+      </div>
+      <div class="card fcard">
+        <span class="h">H3 · H4</span>
+        <h3>Wallet</h3>
+        <p>Top up, pay from the app, split fares automatically and transfer credits — no cash awkwardness in the car.</p>
+        <div class="need"><b>Answers:</b> flexible payments and clean cost-splitting.</div>
+      </div>
+      <div class="card fcard">
+        <span class="h">H8</span>
+        <h3>W Rewards</h3>
+        <p>Eco credits for every shared trip, redeemable on future rides — going green that literally pays back.</p>
+        <div class="need"><b>Answers:</b> recognising sustainable action with points.</div>
+      </div>
+      <div class="card fcard">
+        <span class="h">H8</span>
+        <h3>Sustainability</h3>
+        <p>CO₂ saved per trip, a monthly savings graph and complete ride history — impact you can see, not just feel.</p>
+        <div class="need"><b>Answers:</b> making green behaviour visible and trackable.</div>
+      </div>
+      <div class="card fcard">
+        <span class="h">H6</span>
+        <h3>Chats</h3>
+        <p>Coordinate with carpool buddies before pickup — live updates, gates, delays — without the WhatsApp chaos.</p>
+        <div class="need"><b>Answers:</b> coordination and live updates between riders and drivers.</div>
+      </div>
+    </div>
+    <div class="ph" style="margin-top:16px">
+      <img src="assets/features-brainstorm.png" alt="Feature generation brainstorm board" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — Feature brainstorm</b>
+        <span class="file">behance/assets/features-brainstorm.png</span>
+        <span>Drop your feature-generation board (Miro / notes) here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">Six features, eight hypotheses, zero passengers. <b>If a feature answered nothing, it didn't ship.</b></p>
+  </section>
+
+  <!-- Information architecture -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label green">Information Architecture</span><h2>Nine screens, one path</h2></div>
+      <p>Navigation mapped across linked pages — the blueprint for both the prototype and the coded app.</p>
+    </div>
+    <div class="card ia">
+      <h3>The rider's core flow</h3>
+      <div class="flow">
+        <div class="node root"><b>Home</b><span>start here</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Search</b><span>route · date · seats</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Matches</b><span>compare rides</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Ride Details</b><span>car · prefs · price</span></div>
+        <div class="arrow">→</div>
+        <div class="node dest"><b>Requests</b><span>book &amp; confirm</span></div>
+      </div>
+      <h3 style="margin-top:20px">Always one tap away</h3>
+      <div class="branch">
+        <div class="node"><b>Wallet</b><span>top up · split · credits</span></div>
+        <div class="node"><b>Profile</b><span>rating · car · history</span></div>
+        <div class="node"><b>Preferences</b><span>music · A/C · rules</span></div>
+        <div class="node dest"><b>Impact</b><span>CO₂ · savings graph</span></div>
+      </div>
+      <div class="ia-notes">
+        <span>Bottom bar — Home · Ride · Drive</span>
+        <span class="g">Hamburger menu — Requests + account tools</span>
+      </div>
+    </div>
+    <div class="ph wide" style="margin-top:16px">
+      <img src="assets/ia-sitemap.png" alt="Information architecture sitemap" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — IA / sitemap</b>
+        <span class="file">behance/assets/ia-sitemap.png</span>
+        <span>Drop your full sitemap diagram here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">The IA became the blueprint for <b>both the Figma prototype and the working app's navigation</b> — same bones, two builds.</p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>Blueprint locked.</strong><span>Next: sketches, wireframes and the road to hi-fi — the design process.</span></div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
+</body>
+</html>
