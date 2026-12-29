@@ -1554,3 +1554,195 @@ def ic_team_ico(s, cx, cy, r, col):
         s.circle(hx_, cy - r * 0.45, r * 0.24 * sc_, fill=c)
 
 page6()
+
+# ================================================================ PAGE 7
+def page7():
+    s = SVG(W)
+    y = 0
+    header(s, "07")
+
+    # ---- hero
+    y = 128
+    hh = 360
+    s.g_open("Hero band")
+    s.grad("hero7", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
+    s.rect(M, y, CW, hh, 28, fill="url(#hero7)")
+    s.circle(W - 150, y + hh / 2, 200, fill="#ffffff", opacity=0.05)
+    cx0 = M + 48
+    s.text(cx0, y + 52, "07 — EXPERT EVALUATION", 13, True, PINK, spacing="3")
+    s.text(cx0, y + 104, "Then the pros picked it apart.", 50, True, "#ffffff")
+    f = F(17)
+    yy = y + 154
+    for l in wrap("Students told us what confused them. Before we fixed anything, we wanted a second, "
+                  "colder set of eyes: four industry experts in UX and business, running a formal "
+                  "cognitive walkthrough of the same prototype. Two different lenses on one design — "
+                  "and wherever they agreed, we fixed with confidence.", f, 1000):
+        s.text(cx0, yy, l, 17, False, blend("#ffffff", DEEP, 0.14)); yy += 27
+    s.g_close()
+    y += hh + 64
+
+    # ---- setup band
+    y = section_title(s, y, "THE SETUP", "One campus afternoon, four breakouts")
+    s.g_open("Setup band")
+    bh7 = 150
+    s.rect(M, y, CW, bh7, 22, fill=CARD, stroke=LINE, sw=1)
+    s.rect(M, y, 6, bh7, 3, fill=MAROON)
+    cells = [
+        ("4", "industry experts", "UX + business backgrounds"),
+        ("4", "breakout rooms", "~30 minutes per team pair"),
+        ("1", "briefing first", "persona & target users introduced"),
+        ("100%", "recorded, with consent", "audio + screen, forms signed"),
+    ]
+    cw7 = CW / 4
+    for i, (n, t1, t2) in enumerate(cells):
+        sx = M + i * cw7 + 40
+        s.text(sx, y + 34, n, 34, True, MAROON)
+        s.text(sx, y + 74, t1, 15.5, True, INK)
+        s.text(sx, y + 98, t2, 13, False, MUTED)
+        if i > 0:
+            s.line([(M + i * cw7, y + 30), (M + i * cw7, y + 120)], LINE, 1)
+    s.g_close()
+    y += bh7 + 48
+
+    # ---- roles
+    y = section_title(s, y, "THE ROLES", "Nobody improvised",
+                      "Every breakout ran on three assigned roles — set before the session, so the walkthrough stayed disciplined.")
+    s.g_open("Roles")
+    roles = [
+        (ic_target, MAROON, "Facilitator", "Kept the session moving and neutral — no hints, no leading questions, no rescue."),
+        (ic_magnifier, MAROON, "Presenter", "Walked the prototype task by task, demonstrating exactly what the expert asked to see."),
+        (ic_clip, GREEN, "Recorder", "Captured every flag with its task and moment — the raw material for the fix list."),
+    ]
+    rw3 = (CW - 48) / 3; rh3 = 170
+    for i, (ic, col, t1, t2) in enumerate(roles):
+        x0 = M + i * (rw3 + 24)
+        s.rect(x0, y, rw3, rh3, 18, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0 + 26, y + 26, 50, 50, 15, fill=SOFT if col == MAROON else GSOFT)
+        ic(s, x0 + 51, y + 51, 18, col)
+        s.text(x0 + 92, y + 44, t1, 19, True, INK)
+        ly = y + 92
+        for l in wrap(t2, F(14), rw3 - 52):
+            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 21
+    s.g_close()
+    y += rh3 + 48
+
+    # ---- the four questions
+    s.g_open("Walkthrough questions")
+    bh8 = 128
+    s.rect(M, y, CW, bh8, 22, fill=SOFT, stroke=SOFT2, sw=1)
+    s.text(M + 34, y + 28, "AT EVERY STEP, THE EXPERTS ASKED THE SAME FOUR QUESTIONS", 12.5, True, MAROON, spacing="2")
+    qs = ["Will the user know what to do?", "Will they find the control?",
+          "Will they connect it to the goal?", "Will they understand the feedback?"]
+    qw = (CW - 68) / 4
+    for i, q in enumerate(qs):
+        x0 = M + 34 + i * qw
+        s.circle(x0 + 10, y + 62, 12, fill="#ffffff", stroke=MAROON, sw=2)
+        s.text(x0 + 10, y + 54, str(i + 1), 14, True, MAROON, anchor="middle")
+        s.text(x0 + 32, y + 54, q, 14.5, True, DARK)
+        s.text(x0 + 32, y + 78, "if not \u2192 flag it, note the task", 12.5, False, SUB)
+        if i > 0:
+            s.line([(M + 34 + (i-1) * qw + qw - 24, y + 44), (M + 34 + (i-1) * qw + qw - 24, y + 96)], SOFT2, 2)
+    s.g_close()
+    y += bh8 + 48
+
+    # ---- the tasks
+    y = section_title(s, y, "THE TASKS", "Four journeys, no hints",
+                      "The experts saw the prototype cold. Each task covered a lane we had tested with students — or hadn't.")
+    s.g_open("Task cards")
+    tasks = [
+        ("T1", MAROON, "Rider, end to end", "Register as a rider, set preferences, find and book a ride.",
+         "covers onboarding + search + booking"),
+        ("T2", GREEN, "Driver, end to end", "Register as a driver with the car, post a ride, accept a rider.",
+         "covers car registration + posting + requests"),
+        ("T3", GREEN, "Start the ride", "As the driver: begin the trip and verify riders at pickup.",
+         "covers the start-ride flow and rider verification"),
+        ("T4", DARK, "Pay for it", "Top up the wallet and pay for a booked seat.",
+         "covers top-up, saved cards, payment"),
+    ]
+    tw7 = (CW - 72) / 4; th7 = 210
+    for i, (num, col, t1, t2, cover) in enumerate(tasks):
+        x0 = M + i * (tw7 + 24)
+        s.rect(x0, y, tw7, th7, 18, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0, y, tw7, 4, 2, fill=col)
+        s.text(x0 + 22, y + 26, num, 22, True, PINK)
+        ly = y + 60
+        for l in wrap(t1, F(16, True), tw7 - 44):
+            s.text(x0 + 22, ly, l, 16, True, INK); ly += 21
+        ly += 8
+        for l in wrap(t2, F(13), tw7 - 44):
+            s.text(x0 + 22, ly, l, 13, False, BODY); ly += 18
+        fxx = F(11.5, True)
+        cwd = tl(cover, fxx) + 20
+        s.rect(x0 + 22, y + th7 - 46, min(cwd, tw7 - 44), 30, 15, fill=BG, stroke=LINE, sw=1)
+        s.text(x0 + 32, y + th7 - 38, cover, 11.5, True, MUTED)
+    s.g_close()
+    y += th7 + 48
+
+    # ---- what they flagged
+    y = section_title(s, y, "WHAT THEY FLAGGED", "Where the pros tripped",
+                      "Every flag came with a task and a reason. These became the backbone of the revised prototype.")
+    s.g_open("Expert findings")
+    exA = [
+        ("T1", "\u201CSave\u201D what? The confirm button never explained preferences had been set."),
+        ("T1", "Registration ends at a login wall — after signing up, you should land on Home."),
+        ("T2", "Car registration has no Emirate field — every platform asks for it."),
+        ("T2", "Ride / Drive buttons read like a toggle, not two different worlds."),
+        ("T3", "OTP codes are slow. Riders should just show a QR; drivers scan."),
+        ("T4", "The wallet hides in the profile — experts looked for it in the menu first."),
+    ]
+    exB = [
+        ("T1", "\u201CRequest Sent\u201D as a pop-up needs a second click — make it a button state."),
+        ("T1", "Matches are text walls. Show the car photo and preference icons."),
+        ("T1", "Declined matches still appear — hide them."),
+        ("T2", "Requests need visuals too: car picture, icons, not paragraphs."),
+        ("T2", "Accepting should change colour instantly — feedback has to be visible."),
+        ("T2", "Accept / Decline inside a pop-up — give each its own button."),
+    ]
+    colw2 = (CW - 32) / 2
+    for ci, (title, col, items) in enumerate([
+        ("EXPERT A — the UX lens", MAROON, exA),
+        ("EXPERT B — the product lens", GREEN, exB),
+    ]):
+        x0 = M + ci * (colw2 + 32)
+        s.rect(x0, y, colw2, 420, 20, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0, y, colw2, 4, 2, fill=col)
+        s.text(x0 + 28, y + 30, title, 13, True, col, spacing="1")
+        ly = y + 62
+        for tag, txt in items:
+            tf = F(11.5, True); twd = tl(tag, tf) + 20
+            s.rect(x0 + 28, ly - 2, twd, 24, 12, fill=BG, stroke=LINE, sw=1)
+            s.text(x0 + 38, ly + 4, tag, 11.5, True, col)
+            ly2 = ly
+            lines = wrap(txt, F(14), colw2 - 120)
+            for l in lines:
+                s.text(x0 + 28 + twd + 14, ly2, l, 14, False, BODY)
+                ly2 += 20
+            ly = max(ly2, ly + 34) + 14
+    s.g_close()
+    y += 420 + 44
+
+    # ---- agreement band
+    s.g_open("Agreement band")
+    bh9 = 128
+    s.rect(M, y, CW, bh9, 22, fill=GSOFT, stroke=GLINE, sw=1)
+    s.text(M + 34, y + 28, "WHERE BOTH LENSES AGREED — FIXED FIRST", 12.5, True, GREEN, spacing="2")
+    ag = ["Wallet lives in the menu", "States, not pop-ups", "Requests made visual"]
+    aw = (CW - 68) / 3
+    for i, a in enumerate(ag):
+        x0 = M + 34 + i * aw
+        s.text(x0, y + 62, a, 16.5, True, DARK)
+        s.text(x0, y + 88, "flagged by students AND experts", 12.5, False, SUB)
+        if i > 0:
+            s.line([(M + 34 + (i-1) * aw + aw - 30, y + 46), (M + 34 + (i-1) * aw + aw - 30, y + 96)], GLINE, 2)
+    s.text(W - M - 34, y + 62, "every fix on page 08 \u2192", 14.5, True, MAROON, anchor="end")
+    s.g_close()
+    y += bh9 + 44
+
+    # ---- placeholder
+    placeholder(s, M, y, CW, 240,
+                "Walkthrough evidence", "Session photos, task cards, expert notes — replace in Figma")
+    y += 240 + 46
+    footer(s, y, "07", "Next — every flag becomes a fix: the revised prototype.")
+    s.save("behance/section7.svg", y + 100)
+
+page7()
