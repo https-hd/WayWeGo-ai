@@ -657,3 +657,288 @@ def page2():
 
 page1()
 page2()
+
+# ================================================================ PAGE 3
+def face(s, cx, cy, r, mood, col):
+    """Simple mood face: mood -1 (frustrated) .. +1 (delighted)."""
+    s.circle(cx, cy, r, fill="#ffffff", stroke=col, sw=2.5)
+    for ex in (-0.35, 0.35):
+        s.circle(cx + r*ex, cy - r*0.25, r*0.11, fill=col)
+    pts = []
+    for t in [i/8 for i in range(9)]:
+        dx = -0.5*r + r*t
+        dy = cy + r*0.38 + mood*r*0.42 * (4*t*(1-t))
+        pts.append((cx+dx, dy))
+    s.line(pts, col, 2.5)
+
+def page3():
+    s = SVG(W)
+    y = 0
+    header(s, "03")
+
+    # ---- hero
+    y = 128
+    hh = 380
+    s.g_open("Hero band")
+    s.grad("hero3", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
+    s.rect(M, y, CW, hh, 28, fill="url(#hero3)")
+    s.circle(W - 150, y + hh / 2, 200, fill="#ffffff", opacity=0.05)
+    cx0 = M + 48
+    s.text(cx0, y + 52, "03 — PERSONA, STORIES & JOURNEY", 13, True, PINK, spacing="3")
+    s.text(cx0, y + 104, "Meet Ethan.", 56, True, "#ffffff")
+    f = F(17)
+    yy = y + 156
+    for l in wrap("Fifty surveys and ten interviews later, the same person kept appearing in the data. "
+                  "So we gave that person a name, a face and a Monday morning. Ethan Kapoor is not a real "
+                  "student — he is everyone we interviewed, folded into one, and every screen that follows "
+                  "is built to survive his commute.", f, 900):
+        s.text(cx0, yy, l, 17, False, blend("#ffffff", DEEP, 0.14)); yy += 27
+    s.g_close()
+    y += hh + 64
+
+    # ---- persona card
+    y = section_title(s, y, "THE PERSONA", "Ethan, in one card",
+                      "Built with Cooper's goal-directed method: one archetypal user, designed for relentlessly.")
+    s.g_open("Persona card")
+    ch_ = 470
+    s.rect(M, y, CW, ch_, 26, fill=CARD, stroke=LINE, sw=1)
+    s.rect(M, y, 6, ch_, 3, fill=MAROON)
+    # left identity block
+    lx = M + 44
+    s.circle(lx + 55, y + 76, 55, fill=SOFT, stroke=SOFT2, sw=2)
+    s.text(lx + 55, y + 58, "EK", 34, True, MAROON, anchor="middle")
+    s.text(lx, y + 162, "Ethan Kapoor", 27, True, INK)
+    f = F(14.5)
+    yy = y + 200
+    for l in ["21 · Computer Science student,", "Middlesex University Dubai",
+              "Lives in Sharjah · 35 km to campus", "Valid UAE driving licence"]:
+        s.text(lx, yy, l, 14.5, False, SUB); yy += 23
+    yy += 14
+    px = lx
+    for ptxt in ["Phone-first", "Plans Sundays", "Part-time job"]:
+        fxx = F(12.5, True); pw = tl(ptxt, fxx) + 24
+        s.rect(px, yy, pw, 30, 15, fill=BG, stroke=LINE, sw=1)
+        s.text(px + 12, yy + 8, ptxt, 12.5, True, DARK)
+        px += pw + 10
+    # quote under identity
+    qy = yy + 44
+    s.rect(lx, qy, 30, 3, fill=MAROON)
+    f = F(15.5)
+    yy = qy + 22
+    for l in wrap("\u201CI don't mind sharing my car. I mind paying for the whole trip alone — and arriving tired anyway.\u201D", f, 380):
+        s.text(lx, yy, l, 15.5, True, DARK); yy += 24
+    # middle: goals
+    gx = lx + 440
+    s.text(gx, y + 42, "GOALS", 12, True, GREEN, spacing="2")
+    goals = [
+        "Get to campus on time, without the day",
+        "starting inside a traffic jam",
+        "Keep the monthly fuel budget alive",
+        "Know who he rides with before booking",
+        "Make the commute hours feel worth it",
+    ]
+    gy = y + 78
+    for g in goals:
+        if g.startswith(("Get", "Keep", "Know", "Make")):
+            s.circle(gx + 9, gy + 10, 9, fill=GSOFT)
+            s.text(gx + 5, gy + 4, "✓", 12, True, GREEN)
+            off = 26
+        else:
+            off = 20
+        s.text(gx + off, gy, g, 14.5, False, BODY)
+        gy += 24
+    gy += 26
+    s.text(gx, gy, "MOTIVATIONS", 12, True, GREEN, spacing="2")
+    gy += 34
+    px = gx
+    for mot in ["Save money", "Green that pays back", "Good company", "Control & safety"]:
+        fxx = F(12.5, True); pw = tl(mot, fxx) + 24
+        if px + pw > M + CW - 40:
+            px = gx; gy += 40
+        s.rect(px, gy, pw, 32, 16, fill=GSOFT, stroke=GLINE, sw=1)
+        s.text(px + 12, gy + 9, mot, 12.5, True, GREEN)
+        px += pw + 10
+    # right: frustrations
+    fx = gx + 420
+    s.text(fx, y + 42, "FRUSTRATIONS", 12, True, MAROON, spacing="2")
+    frs = [
+        "Driving alone five days a week — and",
+        "paying the full petrol bill for it",
+        "Buses: crowded, slow, never door-to-door",
+        "Carpool WhatsApp groups: no trust,",
+        "no structure, no backup plan",
+        "Apps that move people, not people",
+        "with music, A/C and no-smoking needs",
+    ]
+    fy = y + 78
+    for fr in frs:
+        if fr.startswith(("Driving", "Buses", "Carpool", "Apps")):
+            s.circle(fx + 9, fy + 10, 9, fill=SOFT)
+            s.text(fx + 5, fy + 3, "✗", 12, True, MAROON)
+            off = 26
+        else:
+            off = 20
+        s.text(fx + off, fy, fr, 14.5, False, BODY)
+        fy += 24
+    s.g_close()
+    y += ch_ + 46
+
+    # ---- how ethan was built + placeholder
+    s.g_open("How the persona was built")
+    row_h = 250
+    phw = 430
+    placeholder(s, W - M - phw, y, phw, row_h,
+                "Persona board", "Your Miro export — replace this box in Figma")
+    bw_ = CW - phw - 40
+    s.text(M, y + 8, "HOW ETHAN WAS BUILT", 12.5, True, MAROON, spacing="2")
+    build = [
+        ("50 surveys", "quantitative clustering in Excel"),
+        ("10 interviews", "transcribed, coded by behaviour"),
+        ("One archetypal user", "goals, pains, motivations fused"),
+        ("Design for Ethan", "if it works for him, it scales"),
+    ]
+    byy = y + 44
+    bw2 = (bw_ - 3 * 46) / 4
+    for i, (t1, t2) in enumerate(build):
+        x0 = M + i * (bw2 + 46)
+        s.rect(x0, byy, bw2, 168, 18, fill=CARD, stroke=LINE, sw=1)
+        s.text(x0 + 20, byy + 22, str(i + 1), 24, True, PINK)
+        ly = byy + 58
+        for l in wrap(t1, F(15, True), bw2 - 36):
+            s.text(x0 + 20, ly, l, 15, True, INK); ly += 21
+        ly += 4
+        for l in wrap(t2, F(13), bw2 - 36):
+            s.text(x0 + 20, ly, l, 13, False, MUTED); ly += 18
+        if i < 3:
+            s.line([(x0 + bw2 + 8, byy + 84), (x0 + bw2 + 34, byy + 84)], SOFT2, 3)
+            s.poly([(x0 + bw2 + 30, byy + 78), (x0 + bw2 + 42, byy + 84), (x0 + bw2 + 30, byy + 90)], fill=SOFT2)
+    s.text(M, y + row_h + 18, "Goal-directed design (Cooper): we didn't design for \u201Cusers\u201D — we designed for Ethan, then checked it against every story.", 14, False, MUTED)
+    s.g_close()
+    y += row_h + 66
+
+    # ---- monday scenario band
+    s.g_open("A Monday in Ethan's life")
+    bh2 = 190
+    s.rect(M, y, CW, bh2, 24, fill=SOFT, stroke=SOFT2, sw=1)
+    s.text(M + 40, y + 34, "A MONDAY IN ETHAN'S LIFE", 12.5, True, MAROON, spacing="2")
+    f = F(16.5)
+    yy = y + 68
+    for l in wrap("Sunday night, Ethan prices the week's petrol and sighs. Monday 7:20, he's on the app: "
+                  "Sharjah to campus, 9 AM class, music and A/C. By 7:26 he's matched with a third-year "
+                  "design student in a maroon sedan. By 8:55 he's scanned a QR, split a fare three ways, "
+                  "and earned his first eco credits. This is the journey we mapped — one he'd actually take.", f, CW - 96):
+        s.text(M + 40, yy, l, 16.5, False, BODY); yy += 27
+    s.g_close()
+    y += bh2 + 56
+
+    # ---- user stories
+    y = section_title(s, y, "USER STORIES", "From Ethan's world, eight promises",
+                      "Every story is tied to an objective from page 01. If a story didn't serve an objective, it didn't make the cut.")
+    s.g_open("User stories")
+    stories = [
+        ("01", "rider", "As a rider, I want to search rides by route, date, time and seats —",
+         "so planning my week takes minutes, not mornings.", "Objectives 1 · 7"),
+        ("02", "rider", "As a rider, I want to see the car, preferences and rating before I request —",
+         "so I know exactly what I'm signing up for.", "Objective 4"),
+        ("03", "rider", "As a rider, I want to pay from the wallet with the fare split shown —",
+         "so there's no cash awkwardness in the car.", "Objective 3"),
+        ("04", "driver", "As a driver, I want to post my trip with seats and a fair price —",
+         "so my empty seats never commute empty again.", "Objective 5"),
+        ("05", "driver", "As a driver, I want to accept or decline each request myself —",
+         "so I always choose who sits in my car.", "Objectives 4 · 5"),
+        ("06", "both", "As a user, I want chat and updates before pickup —",
+         "so nobody waits at the wrong gate.", "Objective 6"),
+        ("07", "both", "As a user, I want boarding verified with a quick QR scan —",
+         "so pickups take seconds, not explanations.", "Objective 6"),
+        ("08", "both", "As a user, I want my CO₂ saved and eco credits visible —",
+         "so going green isn't just feel-good, it pays back.", "Objective 8"),
+    ]
+    gw = (CW - 28) / 2; gh2 = 156
+    role_col = {"rider": (MAROON, SOFT, SOFT2), "driver": (GREEN, GSOFT, GLINE), "both": (DARK, BG, LINE)}
+    for i, (num, role, line1, line2, obj) in enumerate(stories):
+        x0 = M + (i % 2) * (gw + 28); y0 = y + (i // 2) * (gh2 + 20)
+        col, cbg, cln = role_col[role]
+        s.rect(x0, y0, gw, gh2, 18, fill=CARD, stroke=LINE, sw=1)
+        s.text(x0 + 26, y0 + 18, num, 22, True, PINK)
+        tf = F(11.5, True); twd = tl(role.upper(), tf) + 22
+        s.rect(x0 + 26 + tl(num, F(22, True)) + 18, y0 + 20, twd, 26, 13, fill=cbg, stroke=cln, sw=1)
+        s.text(x0 + 26 + tl(num, F(22, True)) + 29, y0 + 25, role.upper(), 11.5, True, col, spacing="1")
+        ly = y0 + 62
+        for l in wrap(line1, F(15), gw - 52):
+            s.text(x0 + 26, ly, l, 15, False, INK); ly += 22
+        ly += 2
+        for l in wrap(line2, F(14), gw - 52):
+            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 20
+        fxx = F(11, True); ow_ = tl(obj, fxx) + 22
+        s.rect(x0 + 26, y0 + gh2 - 38, ow_, 24, 12, fill=BG, stroke=LINE, sw=1)
+        s.text(x0 + 37, y0 + gh2 - 34, obj, 11, True, MUTED)
+    s.g_close()
+    y += 4 * (gh2 + 20) + 44
+
+    # ---- journey map
+    y = section_title(s, y, "JOURNEY MAP", "Ethan's Monday, end to end",
+                      "What he does, what he thinks, how he feels — and where WayWeGo earns its place in his week.")
+    s.g_open("Journey map")
+    jw = (CW - 56) / 3; jh = 330
+    stages = [
+        ("STAGE 01 · SUNDAY NIGHT", "The dread", -0.8, AMBER, "Annoyed",
+         "Checks the week ahead: classes, work shifts, traffic guesswork. Prices the month's petrol in his head.",
+         "\u201CThere has to be a cheaper way to do this five times a week.\u201D",
+         "WayWeGo lets him schedule the whole week in advance.", "Objective 2"),
+        ("STAGE 02 · MONDAY 7:20", "The search", 0.1, GRAY2, "Curious",
+         "Opens the app. Sets Sharjah → campus, 9 AM class, one seat, vibe: music + strong A/C.",
+         "\u201CLet's see who's actually going my way today.\u201D",
+         "Search matches route, time, seats and vibe — not just distance.", "Objectives 1 · 7"),
+        ("STAGE 03 · THE MATCH", "The shortlist", 0.5, GREEN, "Relieved",
+         "Compares matches: car photo, preference icons, driver rating, exact fare split. Picks one.",
+         "\u201CSame music taste, decent rating, half the petrol cost.\u201D",
+         "Matches show the human first — car, preferences, price.", "Objective 4"),
+        ("STAGE 04 · THE BOOKING", "The handshake", 0.7, GREEN, "Happy",
+         "Sends one request. Driver accepts. Wallet pays the split; chat fixes the pickup gate.",
+         "\u201CAccepted in a minute. Gate 3 — no endless texting.\u201D",
+         "Request → accept → chat, all in one thread.", "Objective 6"),
+        ("STAGE 05 · THE RIDE", "The carpool", 1.0, GREEN, "Loving it",
+         "QR scanned at pickup in seconds. Two other students, music on, fare split automatically.",
+         "\u201CHalf the cost, none of the driving stress.\u201D",
+         "QR boarding and silent wallet settlement.", "Objectives 3 · 6"),
+        ("STAGE 06 · ARRIVAL", "The reward", 1.0, GREEN, "Proud",
+         "Rates the driver. Opens the app: CO₂ saved, eco credits earned, streak intact.",
+         "\u201CSaved money — and the planet pinged me for it.\u201D",
+         "Every shared trip pays back in eco credits.", "Objective 8"),
+    ]
+    for i, (kick, title, mood, mcol, moodw, doing, think, ans, obj) in enumerate(stages):
+        x0 = M + (i % 3) * (jw + 28); y0 = y + (i // 3) * (jh + 56)
+        s.rect(x0, y0, jw, jh, 20, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0, y0, jw, 5, 2, fill=mcol)
+        s.text(x0 + 24, y0 + 22, kick, 11, True, MAROON, spacing="1")
+        s.text(x0 + 24, y0 + 50, title, 20, True, INK)
+        face(s, x0 + jw - 58, y0 + 52, 26, mood, mcol)
+        s.text(x0 + jw - 58, y0 + 92, moodw, 10.5, True, mcol, anchor="middle")
+        s.text(x0 + 24, y0 + 96, "DOING", 10.5, True, MUTED, spacing="2")
+        ly = y0 + 118
+        for l in wrap(doing, F(13.5), jw - 120):
+            s.text(x0 + 24, ly, l, 13.5, False, BODY); ly += 19
+        ly += 8
+        s.text(x0 + 24, ly, "THINKING", 10.5, True, MUTED, spacing="2")
+        ly += 22
+        for l in wrap(think, F(13.5), jw - 48):
+            s.text(x0 + 24, ly, l, 13.5, True, DARK); ly += 19
+        ly += 10
+        s.text(x0 + 24, ly, "OUR ANSWER", 10.5, True, MAROON, spacing="2")
+        ly += 22
+        for l in wrap(ans, F(13.5), jw - 48):
+            s.text(x0 + 24, ly, l, 13.5, False, SUB); ly += 19
+        fxx = F(11, True); ow_ = tl(obj, fxx) + 22
+        s.rect(x0 + 24, y0 + jh - 42, ow_, 26, 13, fill=SOFT)
+        s.text(x0 + 35, y0 + jh - 36, obj, 11, True, MAROON)
+    # connector between rows
+    ry = y + jh + 24
+    s.text(W / 2, ry, "the same Monday, continued", 13, True, MUTED, anchor="middle")
+    s.line([(W / 2 - 180, ry + 22), (W / 2 + 180, ry + 22)], SOFT2, 3)
+    s.poly([(W / 2 - 180, ry + 16), (W / 2 - 196, ry + 22), (W / 2 - 180, ry + 28)], fill=SOFT2)
+    s.g_close()
+    y += 2 * (jh + 56) + 30
+    footer(s, y, "03", "Next — turning Ethan's stories into screens: features & information architecture.")
+    s.save("behance/section3.svg", y + 100)
+
+page3()
