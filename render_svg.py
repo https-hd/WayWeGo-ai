@@ -1746,3 +1746,167 @@ def page7():
     s.save("behance/section7.svg", y + 100)
 
 page7()
+
+# ================================================================ PAGE 8
+def page8():
+    s = SVG(W)
+    y = 0
+    header(s, "08")
+
+    # ---- hero
+    y = 128
+    hh = 360
+    s.g_open("Hero band")
+    s.grad("hero8", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
+    s.rect(M, y, CW, hh, 28, fill="url(#hero8)")
+    s.circle(W - 150, y + hh / 2, 200, fill="#ffffff", opacity=0.05)
+    cx0 = M + 48
+    s.text(cx0, y + 52, "08 — THE REVISED PROTOTYPE", 13, True, PINK, spacing="3")
+    s.text(cx0, y + 104, "Every flag became a fix.", 50, True, "#ffffff")
+    f = F(17)
+    yy = y + 154
+    for l in wrap("Twelve changes went back into the prototype — no debates, no defensiveness. "
+                  "Students and experts had pointed at the same sore spots from two different rooms; "
+                  "the fixes almost wrote themselves. Here's every one, before and after.", f, 1000):
+        s.text(cx0, yy, l, 17, False, blend("#ffffff", DEEP, 0.14)); yy += 27
+    s.g_close()
+    y += hh + 64
+
+    # ---- source band
+    s.g_open("Where the fixes came from")
+    bh10 = 120
+    s.rect(M, y, CW, bh10, 22, fill=CARD, stroke=LINE, sw=1)
+    s.rect(M, y, 6, bh10, 3, fill=MAROON)
+    srcs = [("10", "usability sessions", MAROON), ("4", "expert walkthroughs", GREEN),
+            ("12", "changes shipped", DARK), ("0", "hunches", PINK)]
+    sw10 = CW / 4
+    for i, (n, t, col) in enumerate(srcs):
+        sx = M + i * sw10 + 40
+        s.text(sx, y + 30, n, 34, True, col)
+        s.text(sx, y + 70, t, 15, True, INK)
+        if i > 0:
+            s.line([(M + i * sw10, y + 26), (M + i * sw10, y + 94)], LINE, 1)
+    s.text(W - M - 40, y + 30, "fix rate: 100% of", 13, False, MUTED, anchor="end")
+    s.text(W - M - 40, y + 50, "recommended changes", 13, False, MUTED, anchor="end")
+    s.g_close()
+    y += bh10 + 46
+
+    # ---- the 12 changes
+    y = section_title(s, y, "THE CHANGES", "Twelve fixes, before \u2192 after",
+                      "Each tagged with who asked for it — students, experts, or both agreeing.")
+    s.g_open("Change cards")
+    changes = [
+        ("01", "BOTH", "A button that admits its job",
+         "\u201CConfirm\u201D", "\u201CSave My Preferences\u201D",
+         "The button never said what it was saving. P1 & P3 hesitated; Expert A called it unclear."),
+        ("02", "EXPERTS", "Where is your car, exactly?",
+         "No Emirate field", "Emirate added to car registration",
+         "Expert A: every similar platform asks — it also anchors the driver's local area."),
+        ("03", "EXPERTS", "Sign up, then… sign in?",
+         "Registration ends in \u201CLogin\u201D", "\u201COK\u201D \u2192 straight to Home",
+         "Experts A & B: why authenticate someone who just registered? Home, immediately."),
+        ("04", "BOTH", "Two worlds, not one toggle",
+         "Ride / Drive looked like a toggle", "Two separate widgets on Home",
+         "P1, P6, P8, P9 hesitated here; both experts flagged it the same afternoon."),
+        ("05", "EXPERTS", "The wallet moves house",
+         "Buried in the profile", "One tap in the menu",
+         "Both experts went looking for it in the menu first. The menu is where money lives."),
+        ("06", "BOTH", "Toggle, don't edit",
+         "Edit button \u2192 then change", "Chips switch directly",
+         "Five participants missed Edit entirely (P1, P2, P5, P7, P9). The \u201Cwrong\u201D path won."),
+        ("07", "EXPERTS", "Paying like it's this decade",
+         "Long card forms", "Apple Pay + Google Pay, default card, last 4 digits",
+         "Experts A & B. Faster top-ups, and no full card number ever on screen."),
+        ("08", "BOTH", "Matches you can judge at a glance",
+         "Text list, declined rides shown", "Car photo, preference icons, map, declined hidden",
+         "Expert A wanted visuals; Expert B wanted the flow tightened. Both happened."),
+        ("09", "BOTH", "A state, not a pop-up",
+         "\u201CRequest Sent\u201D dialog (extra click)", "Button switches state instantly",
+         "P1 & P3 tapped twice and wondered why. One tap, visible confirmation."),
+        ("10", "BOTH", "Requests with a face",
+         "Paragraphs of text", "Preference icons + car photo",
+         "P1, P3, P9, P10 skimmed past the text. Now the decision is visual."),
+        ("11", "EXPERTS", "Decisions deserve buttons",
+         "Accept / Decline inside a pop-up", "Two separate buttons + colour change",
+         "Expert A wanted separation; Expert B wanted visible feedback. Both."),
+        ("12", "EXPERTS", "QR kills the OTP",
+         "Type a one-time code", "Rider shows QR \u2014 driver scans",
+         "Expert A (T3): faster at a curb, no typos, no reading glasses needed."),
+    ]
+    who_col = {"STUDENTS": (MAROON, SOFT, SOFT2), "EXPERTS": (GREEN, GSOFT, GLINE), "BOTH": (DARK, BG, LINE)}
+    gw8 = (CW - 28) / 2; ch8 = 168
+    for i, (num, who, title, before, after, note) in enumerate(changes):
+        x0 = M + (i % 2) * (gw8 + 28); y0 = y + (i // 2) * (ch8 + 20)
+        col, cbg, cln = who_col[who]
+        s.rect(x0, y0, gw8, ch8, 18, fill=CARD, stroke=LINE, sw=1)
+        s.text(x0 + 26, y0 + 20, num, 22, True, PINK)
+        tf = F(11, True); twd = tl(who, tf) + 22
+        s.rect(x0 + gw8 - twd - 26, y0 + 22, twd, 26, 13, fill=cbg, stroke=cln, sw=1)
+        s.text(x0 + gw8 - twd - 26 + 11, y0 + 28, who, 11, True, col, spacing="1")
+        s.text(x0 + 64, y0 + 24, title, 17, True, INK)
+        # before -> after
+        by = y0 + 62
+        fbx = F(13.5, True); fax = F(13.5, True)
+        bw = tl(before, fbx); aw = tl(after, fax)
+        ax_w = bw + 46 + aw
+        start_x = x0 + 26
+        if ax_w > gw8 - 52:
+            s.text(start_x, by, before, 13.5, True, MUTED)
+            s.text(start_x, by + 22, "\u2193  became", 11.5, True, PINK)
+            s.text(start_x, by + 44, after, 13.5, True, col if who != "BOTH" else DARK)
+            ly = y0 + 132
+        else:
+            s.text(start_x, by, before, 13.5, True, MUTED)
+            s.line([(start_x + bw + 12, by + 5), (start_x + bw + 34, by + 5)], PINK, 3)
+            s.poly([(start_x + bw + 30, by), (start_x + bw + 42, by + 5), (start_x + bw + 30, by + 10)], fill=PINK)
+            s.text(start_x + bw + 46, by, after, 13.5, True, col if who != "BOTH" else DARK)
+            ly = y0 + 108
+        for l in wrap(note, F(13), gw8 - 52):
+            s.text(x0 + 26, ly, l, 13, False, SUB); ly += 18
+    s.g_close()
+    y += 6 * (ch8 + 20) + 34
+
+    # ---- before/after placeholders
+    s.g_open("Before and after screens")
+    s.text(M, y, "SEE IT YOURSELF", 12.5, True, MAROON, spacing="2")
+    s.text(M, y + 24, "Drop the same screen, before and after — the arrows tell the story.", 14.5, False, MUTED)
+    pw8 = (CW - 104) / 2
+    ph_y = y + 44
+    placeholder(s, M, ph_y, pw8, 320, "Before — mid-fi screen", "e.g. original Home or Matches")
+    # arrow between
+    ax0 = M + pw8 + 18
+    s.line([(ax0, ph_y + 160), (ax0 + 52, ph_y + 160)], MAROON, 4)
+    s.poly([(ax0 + 46, ph_y + 150), (ax0 + 62, ph_y + 160), (ax0 + 46, ph_y + 170)], fill=MAROON)
+    placeholder(s, M + pw8 + 104, ph_y, pw8, 320, "After — revised screen", "the same screen, fixed")
+    s.g_close()
+    y = ph_y + 320 + 50
+
+    # ---- the pattern
+    y = section_title(s, y, "THE PATTERN", "Three principles the fixes reveal",
+                      "Twelve changes look like a list. Read together, they're a philosophy.")
+    s.g_open("Principles")
+    prins = [
+        (ic_magnifier, MAROON, "Show, don't ask",
+         "Pop-ups became states. Text became photos and icons. The interface answers before the user has to."),
+        (ic_down, GREEN, "Fewer taps everywhere",
+         "Sign-up lands on Home. Toggles toggle. Requests send in one tap. Every removed step was a win."),
+        (ic_qr, DARK, "Trust lives in details",
+         "An Emirate field. Last 4 digits only. A QR at the curb. Small things that make strangers feel safe."),
+    ]
+    pw9 = (CW - 48) / 3; ph9 = 200
+    for i, (ic, col, t1, t2) in enumerate(prins):
+        x0 = M + i * (pw9 + 24)
+        s.rect(x0, y, pw9, ph9, 20, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0, y, pw9, 4, 2, fill=col)
+        s.rect(x0 + 26, y + 28, 50, 50, 15, fill=SOFT if col == MAROON else (GSOFT if col == GREEN else BG))
+        ic(s, x0 + 51, y + 53, 18, col)
+        s.text(x0 + 92, y + 48, t1, 19, True, INK)
+        ly = y + 96
+        for l in wrap(t2, F(14), pw9 - 52):
+            s.text(x0 + 26, ly, l, 14, False, SUB); ly += 21
+    s.g_close()
+    y += ph9 + 48
+    footer(s, y, "08", "Next — the payoff: W Rewards and the sustainability story.")
+    s.save("behance/section8.svg", y + 100)
+
+page8()
