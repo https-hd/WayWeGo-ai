@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo — 06 Usability Testing</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:24px}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px 13px;box-shadow:0 6px 16px rgba(45,16,24,.06)}
+  .mini svg{width:20px;height:20px;margin-bottom:9px}
+  .mini b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+  .mini span{font-size:12px;color:var(--muted)}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* aims */
+  .aims{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .aim{padding:24px}
+  .aim h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px}
+  .aim.green h3{color:var(--green)}
+  .aim ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .aim li{display:flex;gap:10px;font-size:14.5px;color:#4a3a3f;line-height:1.5}
+  .aim li svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px}
+
+  /* setup steps */
+  .setup{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sstep{padding:20px}
+  .sstep .n{width:34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:12px}
+  .sstep b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
+  .sstep span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+
+  /* scenarios */
+  .scen{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .sc{padding:18px;position:relative;overflow:hidden}
+  .sc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--maroon)}
+  .sc.d::before{background:var(--green)}
+  .sc.w::before{background:var(--amber)}
+  .sc .tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;display:inline-block;margin-bottom:10px}
+  .sc.r .tag{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .sc.d .tag{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .sc.w .tag{background:#fff7ed;color:var(--amber);border:1px solid #fed7aa}
+  .sc b{display:block;font-size:14px;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+  .sc span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .metric{padding:24px}
+  .metric h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px}
+  .metric ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .metric li{display:flex;gap:10px;font-size:14.5px;color:#4a3a3f;line-height:1.5}
+  .metric li svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px}
+  .metric .num svg{stroke:var(--maroon)}
+  .metric .qual svg{stroke:var(--green)}
+
+  /* sus */
+  .sus{margin-top:18px;border-radius:22px;background:linear-gradient(135deg,#4e1220,#761f31);color:#fff;padding:26px 28px;box-shadow:0 14px 34px rgba(78,18,32,.18)}
+  .sus h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:10px}
+  .sus .big{font-size:24px;letter-spacing:-.02em;line-height:1.3;max-width:720px}
+  .sus .big em{font-style:normal;color:#f0bfc4}
+  .sus-finds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .sus-finds div{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.45}
+  .sus-finds svg{flex:0 0 16px;width:16px;height:16px;margin-top:3px}
+  .sus-note{margin-top:16px;font-size:12.5px;color:rgba(255,255,255,.65)}
+
+  /* moment */
+  .moment{margin-top:18px;padding:26px 30px;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:22px;background:linear-gradient(180deg,#fff,#fff7ed)}
+  .moment h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  .moment p{font-size:15.5px;color:#3f3338;line-height:1.55;max-width:760px}
+  .moment p b{color:var(--maroon-dark)}
+  .moment .fix{margin-top:14px;display:inline-flex;gap:10px;align-items:center;background:#fff;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#7c2d12}
+  .moment .fix b{color:var(--amber)}
+
+  /* recos */
+  .recos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .reco{padding:20px}
+  .reco .n{font-size:12px;font-weight:800;color:var(--maroon);margin-bottom:8px;display:block}
+  .reco b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:5px}
+  .reco span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+
+  /* placeholders */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:230px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.wide{min-height:300px}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .aims,.metrics,.sus-finds{grid-template-columns:1fr}
+    .setup{grid-template-columns:1fr 1fr}
+    .scen{grid-template-columns:1fr 1fr}
+    .recos{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Usability testing · Think Aloud</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">06 &nbsp;·&nbsp; Usability Testing</span>
+        <h1>We watched.<br /><em>We listened.</em></h1>
+        <p>Ten university students. Five scenarios. One rule: keep talking. We handed people the mid-fi prototype, asked them to think aloud, and said nothing while they struggled — because every stumble was free design advice.</p>
+        <div class="hero-meta">
+          <span>10 sessions</span>
+          <span>5 scenarios</span>
+          <span>Think Aloud Protocol</span>
+          <span>SUS scorecard</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="mini-grid">
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="#8f2c3e" stroke-width="2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="9" r="2.6" stroke="#047857" stroke-width="2"/><path d="M15.5 14.4c2.8.2 4.6 1.9 5 4.6" stroke="#047857" stroke-width="2" stroke-linecap="round"/></svg>
+            <b>10 sessions</b><span>2 per team member</span>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H9l-5 4V5Z" stroke="#8f2c3e" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round"/></svg>
+            <b>Think Aloud</b><span>confusion heard live</span>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z" stroke="#047857" stroke-width="2" stroke-linejoin="round"/><path d="m9 11.5 2.2 2.2L15.5 9" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <b>Ethics first</b><span>consent signed every time</span>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#047857" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#047857" stroke-width="2" stroke-linecap="round"/></svg>
+            <b>SUS + metrics</b><span>clicks, time, reaction</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Aims -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Aims &amp; Objectives</span><h2>Why we put it in front of students</h2></div>
+      <p>Validate assumptions and expose errors before the design was finalised — not after.</p>
+    </div>
+    <div class="aims">
+      <div class="card aim">
+        <h3>Aims</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#8f2c3e" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#8f2c3e"/></svg>Assess ease of use — for drivers and for riders</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#8f2c3e" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#8f2c3e"/></svg>Gather feedback to improve the app around real needs and preferences</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#8f2c3e" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#8f2c3e"/></svg>Ensure every feature works as intended</li>
+        </ul>
+      </div>
+      <div class="card aim green">
+        <h3>Objectives</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Observe how easily users navigate features and task flows</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Test functionality without glitches getting in the way</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Collect qualitative and quantitative feedback for concrete improvements</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">The Setup</span><h2>Ten sessions, run properly</h2></div>
+      <p>Formal invitations, signed consent, a debrief sheet — every session, no exceptions.</p>
+    </div>
+    <div class="setup">
+      <div class="card sstep"><span class="n">1</span><b>Formal invitations</b><span>purpose of the app and the Think Aloud Protocol explained upfront</span></div>
+      <div class="card sstep"><span class="n">2</span><b>Ethics pack</b><span>participant info sheet, debriefing sheet, signed consent forms</span></div>
+      <div class="card sstep"><span class="n">3</span><b>2 sessions per member</b><span>five-member team, ten sessions in total</span></div>
+      <div class="card sstep"><span class="n">4</span><b>Right participants</b><span>university students open to ride-sharing — riders and drivers both</span></div>
+    </div>
+    <div class="ph" style="margin-top:16px">
+      <img src="assets/usability-session-photos.png" alt="Usability testing sessions" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — Sessions in progress</b>
+        <span class="file">behance/assets/usability-session-photos.png</span>
+        <span>Drop your session photos / notes here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">Hypotheses and tasks were written around <b>Ethan's pain points</b> — so every scenario tested a real commuter problem.</p>
+  </section>
+
+  <!-- Scenarios -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Scenarios</span><h2>Five errands, not five demos</h2></div>
+      <p>Two rider scenarios, two driver scenarios, one wallet scenario — mapped to real tasks.</p>
+    </div>
+    <div class="scen">
+      <div class="card sc r"><span class="tag">Scenario 01 · Rider</span><b>Find and book a ride that fits a Monday morning</b><span>search → compare matches → send request</span></div>
+      <div class="card sc r"><span class="tag">Scenario 02 · Rider</span><b>Set comfort preferences and pay without cash</b><span>preferences → wallet payment flow</span></div>
+      <div class="card sc d"><span class="tag">Scenario 03 · Driver</span><b>Post a trip and choose who comes along</b><span>post ride → review and accept requests</span></div>
+      <div class="card sc d"><span class="tag">Scenario 04 · Driver</span><b>Run the trip from pickup to drop-off</b><span>start ride → boarding → completion</span></div>
+      <div class="card sc w"><span class="tag">Scenario 05 · Wallet</span><b>Top up and check what the wallet holds</b><span>top-up → balance → activity</span></div>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Metrics</span><h2>Every task, measured twice</h2></div>
+      <p>What they said and did — and what the interface counted.</p>
+    </div>
+    <div class="metrics">
+      <div class="card metric">
+        <h3>Qualitative — what they said</h3>
+        <ul>
+          <li class="qual"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Audio feedback — positive and negative reactions, live</li>
+          <li class="qual"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Screen interaction — how easily they navigated</li>
+          <li class="qual"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Issues reported — problems and confusion, unfiltered</li>
+          <li class="qual"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Task achievability — completed or abandoned</li>
+        </ul>
+      </div>
+      <div class="card metric">
+        <h3>Quantitative — what we counted</h3>
+        <ul>
+          <li class="num"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4 5 12l4 8M15 4l4 8-4 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Clicks — how many taps each task really took</li>
+          <li class="num"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4 5 12l4 8M15 4l4 8-4 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Time — seconds from prompt to done</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUS -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label green">Satisfaction</span><h2>The SUS scorecard</h2></div>
+      <p>10 questions, 5-point Likert scale — ease, efficiency, confidence, learnability.</p>
+    </div>
+    <div class="sus">
+      <h3>After testing, every participant completed the System Usability Scale</h3>
+      <p class="big">"It was <em>easy to use</em>" — all participants agreed.</p>
+      <div class="sus-finds">
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Majority would use it <b>&nbsp;frequently — and confidently</b></div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Most found it <b>&nbsp;easy for people to learn</b></div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>60% said no onboarding is needed</b>&nbsp;— 60% disagreed that learning was required first</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Most felt the app was <b>&nbsp;well-integrated and consistent</b></div>
+      </div>
+      <p class="sus-note">SUS covered ease of use, efficiency, confidence and learnability — scored Strongly Disagree → Strongly Agree.</p>
+    </div>
+    <div class="ph wide" style="margin-top:16px">
+      <img src="assets/sus-results-chart.png" alt="SUS results chart" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — SUS results chart</b>
+        <span class="file">behance/assets/sus-results-chart.png</span>
+        <span>Drop your SUS chart / questionnaire results here with this exact filename.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Struggles -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Analysis</span><h2>What users struggled with</h2></div>
+      <p>Notes compiled into analysis tables: each problem, how many hit it, how severe, and what to redesign.</p>
+    </div>
+    <div class="moment">
+      <h3>A moment we kept</h3>
+      <p><b>Scenario 1 · Task 4 · Participant 7.</b> Instead of tapping the Edit button to change preferences, she tapped the preferences directly — and finished in <b>24 seconds with 2 clicks</b>. The "wrong" way was faster than the right one.</p>
+      <div class="fix"><b>Fix:</b>&nbsp;remove the Edit step — let users toggle preferences directly.</div>
+    </div>
+    <div class="recos" style="margin-top:16px">
+      <div class="card reco"><span class="n">01</span><b>Wallet vs. rewards felt like twins</b><span>distinct colours and a rider/driver badge requested</span></div>
+      <div class="card reco"><span class="n">02</span><b>Add Apple Pay</b><span>broader payment access for iPhone users</span></div>
+      <div class="card reco"><span class="n">03</span><b>Fare breakdown needs a way home</b><span>add a Home button; highlight arrival times and destinations</span></div>
+      <div class="card reco"><span class="n">04</span><b>"Start Ride" was too shy</b><span>make it bigger and more visible; ease chat and bank-transfer access</span></div>
+      <div class="card reco"><span class="n">05</span><b>Show driver gender too</b><span>alongside reviews and ratings, for rider comfort</span></div>
+      <div class="card reco"><span class="n">06</span><b>Kill the Edit step</b><span>preferences should toggle directly — the way P7 already used them</span></div>
+    </div>
+    <p class="caption">Every finding became a row in the analysis tables — <b>and a candidate fix for the revised prototype</b>.</p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>Tested by ten students. Heard loud and clear.</strong><span>Next: four experts walk through it twice — the cognitive walkthrough.</span></div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
+</body>
+</html>
