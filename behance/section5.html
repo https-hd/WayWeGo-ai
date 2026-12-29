@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo — 05 Design Process</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:26px}
+  .fid-stack{width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px}
+  .fid{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 20px rgba(45,16,24,.08)}
+  .fid .tag{flex:0 0 58px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:10px;padding:8px 0}
+  .fid.lo .tag{background:var(--bg);color:var(--muted);border:1px dashed var(--gray, #d7ccce)}
+  .fid.mid .tag{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .fid.hi .tag{background:var(--green);color:#fff}
+  .fid b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+  .fid span{font-size:12px;color:var(--muted)}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* three levels */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .lvl{padding:24px;position:relative;overflow:hidden}
+  .lvl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--maroon)}
+  .lvl.green::before{background:var(--green)}
+  .lvl .step{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .lvl h3{font-size:19px;letter-spacing:-.02em;margin:8px 0 8px}
+  .lvl p{font-size:14px;color:#4a3a3f;line-height:1.55}
+  .lvl .q{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:#4a3a3f;line-height:1.5}
+  .lvl .q b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:5px}
+  .lvl.green .q b{color:var(--green)}
+
+  /* image placeholders */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:230px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.wide{min-height:300px}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
+  /* mid-fi prototype card */
+  .proto{padding:26px}
+  .proto h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px}
+  .proto .big{font-size:17px;letter-spacing:-.015em;color:var(--ink);line-height:1.5;max-width:720px}
+  .proto .big b{color:var(--maroon-dark)}
+  .real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .real{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .real b{display:block;font-size:13.5px;color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
+  .real span{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .proto-link{margin-top:18px;display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-wrap:wrap}
+  .proto-link .fig{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+  .proto-link b{font-size:14px;color:var(--maroon-dark)}
+  .proto-link a{font-size:12.5px;color:var(--muted);word-break:break-all;text-decoration:none;border-bottom:1px dotted var(--line)}
+  .proto-link a:hover{color:var(--maroon)}
+
+  /* high-fi build */
+  .build{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .bcard{padding:20px}
+  .bcard .icon{width:44px;height:44px;border-radius:13px;background:var(--green-soft);border:1px solid var(--green-line);display:grid;place-items:center;margin-bottom:12px}
+  .bcard .icon svg{width:24px;height:24px}
+  .bcard b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
+  .bcard span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+  .flow-arrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;color:var(--muted);font-size:13px;font-weight:700}
+  .flow-arrow .arr{color:var(--maroon);font-weight:800;font-size:16px}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .levels,.build,.real-grid{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Design process · Low → Mid → High</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">05 &nbsp;·&nbsp; Design Process</span>
+        <h1>Sketch it. Wire it.<br /><em>Build it.</em></h1>
+        <p>An agile, iterative methodology carried the blueprint through three fidelity levels — each with one job: explore fast, look real, then become the product.</p>
+        <div class="hero-meta">
+          <span>3 fidelity levels</span>
+          <span>Agile &amp; iterative</span>
+          <span>1 prototype → 1 shipped app</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="fid-stack">
+          <div class="fid lo"><span class="tag">Lo-fi</span><div><b>Sketches &amp; wireframes</b><span>explore flows fast, fail cheap</span></div></div>
+          <div class="fid mid"><span class="tag">Mid-fi</span><div><b>Mid-Fidelity-V1 prototype</b><span>real content, ready to be tested</span></div></div>
+          <div class="fid hi"><span class="tag">High-fi</span><div><b>The app, in code</b><span>real maps, QR, installable PWA</span></div></div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Three levels -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Methodology</span><h2>Three levels, three jobs</h2></div>
+      <p>Each level existed to answer a different question — and testing never waited for design to "finish".</p>
+    </div>
+    <div class="levels">
+      <div class="card lvl">
+        <span class="step">Level 01 · Low fidelity</span>
+        <h3>Explore the flows</h3>
+        <p>Sketches and wireframes to try ideas quickly — before any pixel investment. Cheap to change, fast to throw away.</p>
+        <div class="q"><b>The questions</b>Can a student find a ride in under a minute? Can a driver post a ride without confusion?</div>
+      </div>
+      <div class="card lvl">
+        <span class="step">Level 02 · Mid fidelity</span>
+        <h3>Make it look real</h3>
+        <p>Structured screens with real content — actual routes, real driver names, cars and prices. This became <b>Mid-Fidelity-V1</b>, the prototype students and experts tested first.</p>
+        <div class="q"><b>The job</b>Behave like the product, so testing would expose real problems — not prototype artefacts.</div>
+      </div>
+      <div class="card lvl green">
+        <span class="step">Level 03 · High fidelity</span>
+        <h3>Become the product</h3>
+        <p>The tested design was implemented in code — the high-fidelity build. Not a polished mock: a working app with real maps, real payments and real rides.</p>
+        <div class="q"><b>The proof</b>Every fix from testing (12 changes) shipped into the build you can install and use.</div>
+      </div>
+    </div>
+    <div class="ph" style="margin-top:16px">
+      <img src="assets/lowfi-sketches.png" alt="Low-fidelity sketches and wireframes" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — Low-fi sketches</b>
+        <span class="file">behance/assets/lowfi-sketches.png</span>
+        <span>Drop your paper sketches / wireframe photos here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">Fidelity followed risk: <b>sketch the uncertain parts first, polish only what survived testing.</b></p>
+  </section>
+
+  <!-- Mid-fi prototype -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">The Mid-Fi Prototype</span><h2>Mid-Fidelity-V1, in real content</h2></div>
+      <p>No lorem ipsum anywhere — every screen ran on routes, names and prices a Dubai student would recognise.</p>
+    </div>
+    <div class="card proto">
+      <h3>What made it test-ready</h3>
+      <p class="big">Structured screens carrying <b>real routes (Al Nahda → Dubai Internet City)</b>, real driver names and cars, real prices — so the ten students and four experts who tested it reacted to the experience, not to placeholder filler. Its screens became the test scripts for the next two chapters: <b>usability testing</b> and the <b>expert evaluation</b>.</p>
+      <div class="real-grid">
+        <div class="real"><b>Home</b><span>greeting, Ride &amp; Drive entries, upcoming rides</span></div>
+        <div class="real"><b>Search</b><span>route, date, time, seats, preferences</span></div>
+        <div class="real"><b>Matches</b><span>driver photo, car, rating, price, preferences</span></div>
+        <div class="real"><b>Ride details</b><span>route map between pickup and destination</span></div>
+        <div class="real"><b>Wallet</b><span>balance, top-up, payment methods</span></div>
+        <div class="real"><b>Impact</b><span>CO₂ saved and eco-credit activity</span></div>
+      </div>
+      <div class="proto-link">
+        <span class="fig"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="12" r="4.5" stroke="#8f2c3e" stroke-width="2"/><circle cx="15" cy="12" r="4.5" stroke="#b45309" stroke-width="2"/></svg></span>
+        <div>
+          <b>Interactive mid-fi prototype (Figma)</b><br />
+          <a href="https://www.figma.com/proto/Yy6GiGjt7mjARybH4nbQiL/Mid-Fidelity-V1?node-id=1417-1181&page-id=1417%3A583" target="_blank" rel="noreferrer">figma.com/proto/…/Mid-Fidelity-V1</a>
+        </div>
+      </div>
+    </div>
+    <div class="ph wide" style="margin-top:16px">
+      <img src="assets/midfi-prototype-frames.png" alt="Mid-fidelity prototype frames" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — Mid-fi prototype frames</b>
+        <span class="file">behance/assets/midfi-prototype-frames.png</span>
+        <span>Drop your Figma frame exports here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">On Behance, the prototype itself can sit right here as an <b>embedded, clickable Figma frame</b> — readers try the mid-fi without leaving the page.</p>
+  </section>
+
+  <!-- High-fi: the code build -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label green">High Fidelity — The Build</span><h2>Where the design became real</h2></div>
+      <p>Implemented as an installable web app — the tested design, running in code.</p>
+    </div>
+    <div class="build">
+      <div class="card bcard">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6 3 12l5 6M16 6l5 6-5 6" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <b>Design system in code</b><span>brand palette, cards, chips and type scale rebuilt as a real component library</span>
+      </div>
+      <div class="card bcard">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z" stroke="#047857" stroke-width="2"/></svg></div>
+        <b>Real route maps</b><span>pickup → destination with live Google Maps directions context</span>
+      </div>
+      <div class="card bcard">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#047857" stroke-width="2"/><path d="M7 8h3M7 12h3M7 16h3M13 8h4M13 12h4M13 16h4" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <b>Generated QR boarding</b><span>every ride issues a real scannable QR — the flow tested in walkthroughs</span>
+      </div>
+      <div class="card bcard">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#047857" stroke-width="2"/><path d="M11 18h2" stroke="#047857" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <b>Installable PWA</b><span>manifest, service worker, install prompt and splash screen — on a phone's home screen</span>
+      </div>
+      <div class="card bcard">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#047857" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <b>Light &amp; dark themes</b><span>full theme toggle across every screen</span>
+      </div>
+      <div class="card bcard">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17l4-8 4 5 3-6 5 9" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <b>Live demo accounts</b><span>rider and driver personas with wallet, rides and eco history to explore</span>
+      </div>
+    </div>
+    <div class="ph wide" style="margin-top:16px">
+      <img src="assets/hifi-app-screens.png" alt="High-fidelity implemented app screens" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE — High-fi app screens</b>
+        <span class="file">behance/assets/hifi-app-screens.png</span>
+        <span>Drop your implemented-app screenshots here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">The design didn't get "hifi-ified" — <b>it got shipped</b>, and testing had already happened at mid-fi.</p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>Designed in three levels. Proven in testing.</strong><span>Next: ten students, five errands, one scorecard — usability testing.</span></div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
+</body>
+</html>
