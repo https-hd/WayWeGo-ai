@@ -1168,3 +1168,189 @@ def page4():
     s.save("behance/section4.svg", y + 100)
 
 page4()
+
+# ================================================================ PAGE 5
+def mini_phone(s, cx, cy, w, stage):
+    """Abstract wireframe thumbnail: stage 0 low-fi, 1 mid-fi, 2 build. Proportional layout."""
+    h = w * 1.85
+    x0, y0 = cx - w/2, cy - h/2
+    if stage == 0:
+        s.rect(x0, y0, w, h, 8, fill="#ffffff", stroke=GRAY2, sw=2.5)
+        s.line([(x0+w*0.15, y0+h*0.12), (x0+w*0.85, y0+h*0.12)], GRAY, 4)
+        for i in range(3):
+            s.rect(x0+w*0.15, y0+h*(0.22+i*0.17), w*0.7, h*0.11, 5,
+                   fill="#ffffff", stroke=GRAY, sw=2)
+        s.rect(x0+w*0.15, y0+h*0.82, w*0.7, h*0.10, 8, fill=GRAY)
+    elif stage == 1:
+        s.rect(x0, y0, w, h, 10, fill="#ffffff", stroke=SOFT2, sw=2)
+        s.rect(x0, y0, w, h*0.16, 10, fill=SOFT)
+        s.line([(x0+w*0.15, y0+h*0.08), (x0+w*0.55, y0+h*0.08)], "#c8757f", 4)
+        s.rect(x0+w*0.13, y0+h*0.24, w*0.74, h*0.22, 8, fill=SOFT)
+        s.circle(x0+w*0.28, y0+h*0.35, w*0.10, fill=MAROON)
+        s.line([(x0+w*0.42, y0+h*0.31), (x0+w*0.8, y0+h*0.31)], GRAY, 3)
+        s.line([(x0+w*0.42, y0+h*0.39), (x0+w*0.68, y0+h*0.39)], GRAY, 3)
+        s.rect(x0+w*0.13, y0+h*0.54, w*0.48, h*0.09, 9, fill=MAROON)
+        s.rect(x0+w*0.13, y0+h*0.80, w*0.74, h*0.10, 8, fill=SOFT)
+    else:
+        s.rect(x0, y0, w, h, 12, fill=DARK)
+        s.rect(x0+w*0.05, y0+h*0.03, w*0.9, h*0.94, 9, fill="#ffffff")
+        s.rect(x0+w*0.05, y0+h*0.03, w*0.9, h*0.16, 9, fill=MAROON)
+        s.line([(x0+w*0.15, y0+h*0.11), (x0+w*0.6, y0+h*0.11)], PINK, 4)
+        for i in range(2):
+            s.rect(x0+w*0.13, y0+h*(0.26+i*0.15), w*0.74, h*0.10, 7, fill=BG)
+            s.circle(x0+w*0.25, y0+h*(0.31+i*0.15), w*0.08, fill=MAROON)
+        s.rect(x0+w*0.13, y0+h*0.80, w*0.74, h*0.09, 8, fill=MAROON)
+
+def page5():
+    s = SVG(W)
+    y = 0
+    header(s, "05")
+
+    # ---- hero
+    y = 128
+    hh = 360
+    s.g_open("Hero band")
+    s.grad("hero5", [("0", DARK), ("0.55", "#761f31"), ("1", MAROON)])
+    s.rect(M, y, CW, hh, 28, fill="url(#hero5)")
+    s.circle(W - 150, y + hh / 2, 200, fill="#ffffff", opacity=0.05)
+    cx0 = M + 48
+    s.text(cx0, y + 52, "05 — DESIGN PROCESS", 13, True, PINK, spacing="3")
+    s.text(cx0, y + 104, "Sketch it. Wire it. Test it.", 50, True, "#ffffff")
+    f = F(17)
+    yy = y + 154
+    for l in wrap("We never designed the whole app in one sitting. Three rounds took us from paper "
+                  "sketches to a clickable prototype to a working build — and each round had to answer "
+                  "one question before we moved on. Agile in practice: build a little, test it, revise, repeat.", f, 1020):
+        s.text(cx0, yy, l, 17, False, blend("#ffffff", DEEP, 0.14)); yy += 27
+    s.g_close()
+    y += hh + 64
+
+    # ---- three rounds strip
+    y = section_title(s, y, "THE LOOP", "Three rounds, one question each")
+    s.g_open("Three rounds")
+    rounds = [
+        (0, "LOW-FI", GRAY2, "Can a student find a ride in under a minute?",
+         "Paper sketches and wireframes. No colours, no brands — just flow. If the path wasn't obvious here, polish wouldn't save it later."),
+        (1, "MID-FI", MAROON, "Does it survive contact with real content?",
+         "Real routes, real drivers, cars, prices and preferences — wired into a clickable Figma prototype and made ready for testing."),
+        (2, "THE BUILD", GREEN, "Does it work in students' hands?",
+         "The design turned into a working app — registration, matching, wallet, rewards — tested by real users and industry experts."),
+    ]
+    rw = (CW - 64) / 3; rh = 372
+    for i, (stage, name, col, q, body) in enumerate(rounds):
+        x0 = M + i * (rw + 32)
+        s.rect(x0, y, rw, rh, 20, fill=CARD, stroke=LINE, sw=1)
+        s.rect(x0, y, rw, 4, 2, fill=col)
+        mini_phone(s, x0 + rw/2, y + 96, 56, stage)
+        s.text(x0 + rw/2, y + 176, name, 15, True, col, anchor="middle", spacing="2")
+        ly = y + 204
+        for l in wrap(q, F(16, True), rw - 48):
+            s.text(x0 + 24, ly, l, 16, True, INK); ly += 22
+        ly += 12
+        for l in wrap(body, F(13), rw - 48):
+            s.text(x0 + 24, ly, l, 13, False, SUB); ly += 19
+        if i < 2:
+            s.line([(x0 + rw + 6, y + 150), (x0 + rw + 26, y + 150)], SOFT2, 3)
+            s.poly([(x0 + rw + 22, y + 144), (x0 + rw + 32, y + 150), (x0 + rw + 22, y + 156)], fill=SOFT2)
+    s.g_close()
+    y += rh + 48
+
+    # ---- low-fi
+    y = section_title(s, y, "ROUND 01 — LOW-FI", "Paper first, always",
+                      "Twelve screens sketched before a single pixel was styled. The goal was flow, not beauty.")
+    s.g_open("Low-fi")
+    phw = 760
+    placeholder(s, W - M - phw, y, phw, 320,
+                "Low-fi sketches", "Your paper wireframes / Figma low-fi — replace in Figma")
+    lw = CW - phw - 40
+    s.text(M, y + 8, "WHAT LOW-FI DECIDED", 12.5, True, MAROON, spacing="2")
+    ldec = [
+        ("Search before account", "The ride search is the front door — value first, sign-up after."),
+        ("Two tabs, not ten", "Ride and Drive as two clear worlds; everything else lives in the menu."),
+        ("Fare split on the card", "Price visibility moved from the payment screen to the match card."),
+    ]
+    lyy = y + 44
+    for t1, t2 in ldec:
+        s.rect(M, lyy, 3, 64, 1.5, fill=MAROON)
+        s.text(M + 20, lyy, t1, 16, True, INK)
+        ly = lyy + 26
+        for l in wrap(t2, F(13.5), lw - 44):
+            s.text(M + 20, ly, l, 13.5, False, SUB); ly += 20
+        lyy = ly + 20
+    s.g_close()
+    y = max(lyy, y + 320) + 40
+
+    # ---- mid-fi
+    y = section_title(s, y, "ROUND 02 — MID-FI", "The prototype students could actually click",
+                      "Real routes across the seven emirates, real cars, real fares — the version we put in front of users and experts.")
+    s.g_open("Mid-fi")
+    bw4 = 460
+    s.rect(M, y, CW, 190, 20, fill=CARD, stroke=LINE, sw=1)
+    s.rect(M, y, 6, 190, 3, fill=MAROON)
+    s.text(M + 32, y + 30, "TRY THE MID-FIDELITY PROTOTYPE", 12.5, True, MAROON, spacing="2")
+    s.text(M + 32, y + 62, "Clickable end-to-end: search → matches → booking", 16.5, True, DARK)
+    s.text(M + 32, y + 88, "→ wallet → ride. This is the version tested on page 06.", 16.5, True, DARK)
+    s.rect(M + 32, y + 116, 500, 42, 21, fill=SOFT, stroke=SOFT2, sw=1)
+    s.text(M + 48, y + 129, "figma.com/proto/Yy6GiGjt7mjARybH4nbQiL", 14.5, True, MAROON)
+    s.text(M + 32, y + 176, "Mid-Fidelity-V1 · page \u201CRider Flow\u201D (node 1417.583)", 12.5, False, MUTED)
+    # QR-ish tile
+    qxr = W - M - 32 - 96
+    s.rect(qxr, y + 40, 96, 96, 14, fill=DARK)
+    s.text(qxr + 48, y + 80, "SCAN", 11, True, PINK, anchor="middle", spacing="2")
+    s.text(qxr + 48, y + 98, "TO OPEN", 11, True, PINK, anchor="middle", spacing="2")
+    s.text(M, y + 214, " WHAT THE PROTOTYPE LOCKED IN", 12.5, True, MAROON, spacing="2")
+    mdec = [
+        ("The match card became sacred", "Car photo, preference icons, rating, fare split — one card, one decision."),
+        ("States, not pop-ups", "Buttons change state instead of stacking dialogs — learned later, designed for here."),
+        ("One primary action per screen", "Every screen answers \u201Cwhat do I do next?\u201D in a single tap."),
+    ]
+    phw2 = (CW - 48) / 3
+    myy = y + 246
+    for i, (t1, t2) in enumerate(mdec):
+        x0 = M + i * (phw2 + 24)
+        s.rect(x0, myy, phw2, 148, 16, fill=BG, stroke=LINE, sw=1)
+        s.rect(x0 + 22, myy + 22, 3, 34, 1.5, fill=MAROON)
+        s.text(x0 + 36, myy + 24, t1, 15.5, True, INK)
+        ly = myy + 62
+        for l in wrap(t2, F(13.5), phw2 - 58):
+            s.text(x0 + 22, ly, l, 13.5, False, SUB); ly += 20
+    s.g_close()
+    y = myy + 148 + 48
+
+    # ---- mid-fi screens placeholder band
+    s.g_open("Prototype screens placeholder")
+    s.text(M, y, "PROTOTYPE SCREENS", 12.5, True, MAROON, spacing="2")
+    s.text(M, y + 24, "Drop your mid-fi screenshots here — one row, four screens.", 14.5, False, MUTED)
+    pw4 = (CW - 72) / 4
+    ph_y = y + 44
+    labels = ["Home", "Search", "Matches", "Wallet"]
+    for i, lbl in enumerate(labels):
+        x0 = M + i * (pw4 + 24)
+        placeholder(s, x0, ph_y, pw4, 260, lbl, "mid-fi screen " + str(i+1))
+    s.g_close()
+    y = ph_y + 260 + 52
+
+    # ---- testing-ready band
+    s.g_open("Testing ready")
+    bh5 = 132
+    s.rect(M, y, CW, bh5, 22, fill=SOFT, stroke=SOFT2, sw=1)
+    s.text(M + 34, y + 30, "PROTOTYPE COMPLETE → TESTS PREPARED THE SAME WEEK", 12.5, True, MAROON, spacing="2")
+    ready = [
+        ("5 scenarios", "2 rider · 2 driver · 1 wallet"),
+        ("Metrics chosen", "clicks, time, task success"),
+        ("Think-aloud script", "with consent & ethics forms"),
+        ("10 sessions booked", "2 per team member"),
+    ]
+    tw5 = (CW - 68) / 4
+    for i, (t1, t2) in enumerate(ready):
+        x0 = M + 34 + i * tw5
+        s.text(x0, y + 66, t1, 17, True, DARK)
+        s.text(x0, y + 92, t2, 13.5, False, SUB)
+        if i > 0:
+            s.line([(M + 34 + (i-1) * tw5 + tw5 - 20, y + 52), (M + 34 + (i-1) * tw5 + tw5 - 20, y + 104)], SOFT2, 2)
+    s.g_close()
+    y += bh5 + 48
+    footer(s, y, "05", "Next — how the tests went, and what students taught us.")
+    s.save("behance/section5.svg", y + 100)
+
+page5()
