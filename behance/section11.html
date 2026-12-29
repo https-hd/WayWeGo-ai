@@ -86,6 +86,17 @@
   .stackbar .chips{display:flex;flex-wrap:wrap;gap:9px}
   .stackbar .chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
 
+  /* authorship */
+  .author{margin-top:18px;padding:24px 28px;border:1px solid var(--green-line);border-left:5px solid var(--green);border-radius:22px;background:linear-gradient(180deg,#fff,#ecfdf5)}
+  .author h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+  .author-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .author .a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .author .a b{display:block;font-size:24px;letter-spacing:-.02em;margin-bottom:4px}
+  .author .a span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+  .author .human b{color:var(--maroon)}
+  .author .ai b{color:var(--green)}
+  .author .a-note{margin-top:12px;font-size:13px;color:#3f4a44;line-height:1.5;max-width:760px}
+
   /* honesty note */
   .honest{margin-top:18px;padding:24px 28px;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:22px;background:linear-gradient(180deg,#fff,#fff7ed)}
   .honest h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
@@ -214,8 +225,17 @@
     <div class="stackbar">
       <h3>Built with</h3>
       <div class="chips">
-        <span>React 18</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Zustand</span><span>Leaflet</span><span>html5-qrcode</span><span>qrcode</span>
+        <span>React 18</span><span>TypeScript</span><span>Tailwind CSS</span><span>Zustand</span><span>Leaflet</span><span>html5-qrcode</span>
       </div>
+    </div>
+
+    <div class="author">
+      <h3>How it was built — semi vibe-coded</h3>
+      <div class="author-grid">
+        <div class="a human"><b>60–70%</b><span>my contribution — product thinking, UX flows, UI design, architecture, integration and debugging</span></div>
+        <div class="a ai"><b>30–40%</b><span>AI-assisted — generated code, reviewed and corrected by me, then folded into the design system</span></div>
+      </div>
+      <p class="a-note">The AI accelerated the typing. The decisions, the design system and the taste are human — every AI-written line shipped only after it earned its place.</p>
     </div>
   </section>
 
