@@ -158,6 +158,11 @@
     .section-head p{text-align:left}
     .topbar{flex-direction:column;align-items:flex-start}
   }
+
+  /* image and caption rhythm: small gap image to caption, clear gap before the next figure */
+  .ph{margin:22px 0 10px}
+  .ph.fit{margin:20px 0 6px}
+  .caption{margin-top:8px;margin-bottom:20px}
 </style>
 </head>
 <body>
@@ -254,7 +259,7 @@
       <div class="card task"><span class="t">Task 3 · Driver</span><b>Start a ride as a driver</b><span>6 steps: find the ride → inform the driver → OTP pickup → fare breakdown</span></div>
       <div class="card task"><span class="t">Task 4 · Wallet</span><b>Top up your wallet</b><span>3 steps: find the wallet → find top-up → load AED 100</span></div>
     </div>
-    <div class="ph fit" style="margin-top:16px">
+    <div class="ph fit">
       <img src="assets/cognitive-walkthrough-tasks.png" alt="Walkthrough tasks with their numbered steps" />
       <div class="ph-fallback">
         <b>Tasks and steps</b>
@@ -302,7 +307,7 @@
         <div><b>Students alone</b>Apple Pay, fare-breakdown Home button, bigger Start Ride, driver gender visible</div>
       </div>
     </div>
-    <div class="ph fit" style="margin-top:16px">
+    <div class="ph fit">
       <img src="assets/walkthrough-evidence.png" alt="Cognitive walkthrough evidence" />
       <div class="ph-fallback">
         <b>Walkthrough evidence</b>
