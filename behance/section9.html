@@ -108,6 +108,11 @@
   .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
   .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
   .caption b{color:var(--maroon-dark)}
 
@@ -222,7 +227,7 @@
       <h3>Concept → shipped</h3>
       <p>The original concept earned <b>points redeemed at 100 points = 1 AED</b>. The implemented app simplified the math so students feel it instantly: <b>1 eco credit per estimated kilogram of CO₂ saved, and 1 credit offsets AED 1</b> of a future ride payment. Same idea, carbon turned into currency, with numbers a commuter can do in their head.</p>
     </div>
-    <div class="ph" style="margin-top:16px">
+    <div class="ph fit" style="margin-top:16px">
       <img src="assets/eco-impact-screens.png" alt="Eco impact and rewards screens" />
       <div class="ph-fallback">
         <b>YOUR IMAGE: Impact &amp; rewards screens</b>
@@ -230,6 +235,7 @@
         <span>Drop your Impact / eco-credit screens here with this exact filename.</span>
       </div>
     </div>
+    <p class="caption">Your eco impact, live in the app: CO₂ saved, eco credits banked, and the Carbon Cruiser quest. The dashboard keeps the number one glance away.</p>
     <p class="caption">The loop is the strategy: <b>every journey ends with a visible impact, and pays for the next one.</b></p>
   </section>
 

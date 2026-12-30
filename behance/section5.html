@@ -94,6 +94,11 @@
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.wide{min-height:300px}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
   .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
   .caption b{color:var(--maroon-dark)}
 
@@ -200,7 +205,7 @@
         <div class="q"><b>The proof</b>Every fix from testing (12 changes) shipped into the build you can install and use.</div>
       </div>
     </div>
-    <div class="ph" style="margin-top:16px">
+    <div class="ph fit" style="margin-top:16px">
       <img src="assets/lowfi-sketches.png" alt="Low-fidelity sketches and wireframes" />
       <div class="ph-fallback">
         <b>YOUR IMAGE: Low-fi sketches</b>
@@ -208,7 +213,7 @@
         <span>Drop your paper sketches / wireframe photos here with this exact filename.</span>
       </div>
     </div>
-    <p class="caption">Fidelity followed risk: <b>sketch the uncertain parts first, polish only what survived testing.</b></p>
+    <p class="caption">The real paper trail: four Home page variations from the first scribble (Drive, Ride, Rewards, CO₂ reduced) to the final sketch (wallet balance, requests, upcoming rides, carbon emissions gauge), plus the wallet, upcoming rides, rewards and chats flows.</p>
   </section>
 
   <!-- Mid-fi prototype -->
@@ -237,7 +242,7 @@
         </div>
       </div>
     </div>
-    <div class="ph wide" style="margin-top:16px">
+    <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/midfi-prototype-frames.png" alt="Mid-fidelity prototype frames" />
       <div class="ph-fallback">
         <b>YOUR IMAGE: Mid-fi prototype frames</b>
@@ -245,7 +250,7 @@
         <span>Drop your Figma frame exports here with this exact filename.</span>
       </div>
     </div>
-    <p class="caption">On Behance, the prototype itself can sit right here as an <b>embedded, clickable Figma frame</b>, so readers try the mid-fi without leaving the page.</p>
+    <p class="caption">The five boards, exactly as tested: driver posting, rider booking, registration with OTP verification, ride matching and confirmation, and during the ride: live traffic updates, OTP boarding, route map, ride end, fare breakdown.</p>
   </section>
 
   <!-- High-fi: the code build -->
@@ -280,7 +285,7 @@
         <b>Live demo accounts</b><span>rider and driver personas with wallet, rides and eco history to explore</span>
       </div>
     </div>
-    <div class="ph wide" style="margin-top:16px">
+    <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/hifi-app-screens.png" alt="High-fidelity implemented app screens" />
       <div class="ph-fallback">
         <b>YOUR IMAGE: High-fi app screens</b>
@@ -288,7 +293,7 @@
         <span>Drop your implemented-app screenshots here with this exact filename.</span>
       </div>
     </div>
-    <p class="caption">The design didn't get "hifi-ified". <b>It got shipped</b>, and testing had already happened at mid-fi.</p>
+    <p class="caption">Eight screens, captured from the shipped build: Home, search, matches, requests, ride details, wallet, eco impact, and driver ride management. The design didn't get "hifi-ified". <b>It got shipped</b>, and testing had already happened at mid-fi.</p>
   </section>
 
   <!-- Footer -->

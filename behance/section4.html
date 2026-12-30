@@ -88,6 +88,11 @@
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.wide{min-height:300px}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
   .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
   .caption b{color:var(--maroon-dark)}
 
@@ -222,10 +227,20 @@
   </section>
 
   <!-- Information architecture -->
+    <div class="ph wide fit">
+      <img src="assets/features-brainstorm.png" alt="Feature brainstorm board from the design prototype phase" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Features brainstorm</b>
+        <span class="file">behance/assets/features-brainstorm.png</span>
+        <span>Drop your brainstorm board here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">The brainstorm board behind the list: drivers features, riders features, chat with route plan, safety ratings, preferences, calendar, fare splitting, the three payment options, and cancelling rides.</p>
+
   <section class="section">
     <div class="section-head">
-      <div><span class="label green">Information Architecture</span><h2>Nine screens, one path</h2></div>
-      <p>Navigation mapped across linked pages. The blueprint for both the prototype and the coded app.</p>
+      <div><span class="label green">Information Architecture</span><h2>One hub, every spoke</h2></div>
+      <p>The Hub &amp; Spoke map: every page ties back to Home, so one tap always finds the way back.</p>
     </div>
     <div class="card ia">
       <h3>The rider's core flow</h3>
@@ -252,7 +267,7 @@
         <span class="g">Hamburger menu: Requests + account tools</span>
       </div>
     </div>
-    <div class="ph wide" style="margin-top:16px">
+    <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/ia-sitemap.png" alt="Information architecture sitemap" />
       <div class="ph-fallback">
         <b>YOUR IMAGE: IA / sitemap</b>
@@ -260,6 +275,7 @@
         <span>Drop your full sitemap diagram here with this exact filename.</span>
       </div>
     </div>
+    <p class="caption">The real Hub &amp; Spoke board: sign up and login, rider and driver ride flows with pickup, dropoff and scheduling, requests sent and received, the wallet family (top up, transactions history, transfer credits), ride details, ride chat, notifications, rewards, and the ride itself from live traffic updates to fare breakdown.</p>
     <p class="caption">The IA became the blueprint for <b>both the Figma prototype and the working app's navigation</b>: same bones, two builds.</p>
   </section>
 

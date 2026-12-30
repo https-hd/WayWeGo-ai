@@ -98,6 +98,11 @@
   .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
   .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
   .caption b{color:var(--maroon-dark)}
 
@@ -250,6 +255,7 @@
         <span>Drop the same screens, before and after, here with this exact filename.</span>
       </div>
     </div>
+    <p class="caption">Grey boards to shipped app: the requests review flow and the ride details screen, before and after.</p>
     <p class="caption">The arrows tell the story: <b>pop-ups became states, text became pictures, extra steps disappeared.</b></p>
   </section>
 
