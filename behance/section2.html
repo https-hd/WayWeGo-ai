@@ -158,18 +158,15 @@
   .fam li{position:relative;padding-left:16px;font-size:12.5px;color:#5a4a4f;line-height:1.5}
   .fam li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:2px;background:var(--maroon);opacity:.55}
 
-  /* data analysis flow (native) */
+  /* data analysis flow (native flowchart) */
   .dflow{padding:22px}
-  .dflow-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-  .dflow-head b{font-size:16px;color:var(--maroon-dark);letter-spacing:-.01em}
-  .dflow-steps{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr 24px 1.2fr;gap:10px;align-items:stretch}
-  .dstep{background:var(--soft);border:1px solid var(--soft2);border-radius:16px;padding:14px}
-  .dstep .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--maroon);color:#fff;font-size:13px;font-weight:800;margin-bottom:9px}
-  .dstep b{display:block;font-size:14.5px;color:var(--maroon-dark);letter-spacing:-.01em;margin-bottom:5px}
-  .dstep span{display:block;font-size:12.5px;color:#5a4a4f;line-height:1.5}
-  .darr{align-self:center;text-align:center;color:var(--maroon);font-weight:800}
-  .dflow-end{margin-top:16px;background:var(--green-soft);border:1px solid var(--green-line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--green)}
-  .dflow-end b{color:var(--green)}
+  .df-canvas{position:relative;height:560px}
+  .df-svg{position:absolute;inset:0;width:100%;height:100%}
+  .dfbox{position:absolute;background:var(--soft);border:1px solid var(--soft2);border-radius:14px;display:grid;place-items:center;padding:8px 12px;font-size:12.5px;color:#5a4a4f;text-align:center;line-height:1.45}
+  .dfbox.hub{background:var(--maroon);border-color:var(--maroon);color:#fff;font-weight:700;font-size:14px;letter-spacing:-.01em}
+  .dfbox.fin{background:var(--maroon-dark);border-color:var(--maroon-dark);color:#fff;font-weight:700;font-size:14px;letter-spacing:-.01em}
+  .dfbox.fin span{display:block;font-weight:400;font-size:11px;color:rgba(255,255,255,.75);margin-top:3px}
+  .dv{display:none;text-align:center;color:var(--maroon);font-weight:800;font-size:16px;margin:6px 0}
 
   @media (max-width:860px){
     .fish-canvas{padding:0}
@@ -179,8 +176,10 @@
     .fish-row.top{margin-bottom:12px}
     .fish-row.bot{margin-top:12px}
     .fish-row.top .fam::after,.fish-row.bot .fam::before{display:none}
-    .dflow-steps{grid-template-columns:1fr}
-    .darr{transform:rotate(90deg)}
+    .df-canvas{height:auto}
+    .df-svg{display:none}
+    .dfbox{position:static;width:100%;margin:6px 0}
+    .dv{display:block}
   }
 
 
@@ -345,21 +344,45 @@
     <p class="caption">Parking attitudes from the same analysis: what drives the parking decision, willingness to pay for parking, and the appetite for an app that finds parking.</p>
 
     <div class="dflow card" style="margin-top:16px">
-      <div class="dflow-head"><span class="label">Data analysis</span><b>From raw responses to the journey map</b></div>
-      <div class="dflow-steps">
-        <div class="dstep"><span class="n">1</span><b>Clean &amp; code</b><span>Survey export cleaned, colour-coded column by column, clustered against our hypotheses.</span></div>
-        <div class="darr">→</div>
-        <div class="dstep"><span class="n">2</span><b>Interview findings</b><span>The 10 interviews discussed, then merged with the survey clusters.</span></div>
-        <div class="darr">→</div>
-        <div class="dstep"><span class="n">3</span><b>Behavioural variables</b><span>Variables identified and mapped into the relevant clusters.</span></div>
-        <div class="darr">→</div>
-        <div class="dstep"><span class="n">4</span><b>Requirements</b><span>Functional and non-functional requirements drawn from the research.</span></div>
-        <div class="darr">→</div>
-        <div class="dstep"><span class="n">5</span><b>Personas &amp; journey</b><span>Personas from useful clusters, primary and secondary chosen, user stories and scenarios written, journey map built.</span></div>
+      <div class="df-canvas">
+        <svg class="df-svg" viewBox="0 0 1030 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs><marker id="dfah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10 z" fill="#8f2c3e"/></marker></defs>
+          <g fill="none" stroke="#8f2c3e" stroke-width="2.2" stroke-linecap="round">
+            <path d="M515,48 V79 H100 V106" marker-end="url(#dfah)"/>
+            <path d="M200,159 H220" marker-end="url(#dfah)"/>
+            <path d="M200,250 H212 V194 H220" marker-end="url(#dfah)"/>
+            <path d="M414,194 H430 V154 H440" marker-end="url(#dfah)"/>
+            <path d="M414,194 H430 V238 H440" marker-end="url(#dfah)"/>
+            <path d="M644,154 H656" marker-end="url(#dfah)"/>
+            <path d="M644,238 H656" marker-end="url(#dfah)"/>
+            <path d="M830,196 H840 V149 H846" marker-end="url(#dfah)"/>
+            <path d="M940,188 V196" marker-end="url(#dfah)"/>
+            <path d="M940,278 V286" marker-end="url(#dfah)"/>
+            <path d="M940,368 V376" marker-end="url(#dfah)"/>
+            <path d="M940,458 V516 H649" marker-end="url(#dfah)"/>
+          </g>
+        </svg>
+        <div class="dfbox hub" style="left:400px;top:0;width:230px;height:48px">Data Analysis</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:0;top:112px;width:200px;height:94px">Export Survey Data, Data Cleaning, and Colour Coding Columns</div>
+        <div class="dfbox" style="left:0;top:218px;width:200px;height:64px">Clustered data based on hypotheses</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:224px;top:158px;width:190px;height:72px">Discussed findings of the interviews</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:444px;top:118px;width:200px;height:72px">Identified behavioural variables and map them</div>
+        <div class="dfbox" style="left:444px;top:202px;width:200px;height:72px">Compare and place behavioural variables in the relevant clusters</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:660px;top:150px;width:170px;height:92px">Identified the Functional and Non-Functional requirements from the research conducted</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:850px;top:110px;width:180px;height:78px">Created personas after identifying useful clusters</div>
+        <div class="dfbox" style="left:850px;top:200px;width:180px;height:78px">Decided primary and secondary persona</div>
+        <div class="dfbox" style="left:850px;top:290px;width:180px;height:78px">Created user stories and scenarios for primary persona</div>
+        <div class="dfbox" style="left:850px;top:380px;width:180px;height:78px">Created a user journey map for the primary persona</div>
+        <div class="dv">↓</div>
+        <div class="dfbox fin" style="left:385px;top:484px;width:260px;height:64px"><div>End of Data Analysis<span>personas, stories, and the journey map hand over to Section 03</span></div></div>
       </div>
-      <div class="dflow-end"><b>End of data analysis.</b> Requirements, personas, stories, and the journey map hand over to Section 03.</div>
     </div>
-    <p class="caption">The data analysis flow, rebuilt on the page itself: five steps from cleaned survey data to requirements, personas, stories, and the journey map.</p>
+    <p class="caption">The data analysis flow, redrawn on the page itself in the case study's own style: survey data cleaned, colour coded, and clustered on our hypotheses, interview findings discussed, behavioural variables mapped, functional and non-functional requirements drawn, then <b>personas, user stories, scenarios, and the journey map</b>.</p>
   </section>
 
   <!-- Findings to features -->
