@@ -112,6 +112,10 @@
   .flag li .who{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--green)}
   .flag li .who.students{color:var(--maroon)}
 
+  /* overall expert suggestions */
+  .overall{margin-top:16px;padding:14px 18px;border:1px dashed var(--line);border-radius:14px;background:#fff;font-size:13.5px;color:#4a3a3f}
+  .overall b{color:var(--maroon-dark)}
+
   /* triangulation band */
   .tri{margin-top:18px;border-radius:22px;background:linear-gradient(135deg,#4e1220,#761f31);color:#fff;padding:26px 28px;box-shadow:0 14px 34px rgba(78,18,32,.18)}
   .tri h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:10px}
@@ -239,10 +243,18 @@
       <p>Written instructions covered the core features, the same tasks the experts scored.</p>
     </div>
     <div class="tasks">
-      <div class="card task"><span class="t">Task 1 · Rider</span><b>Register as a rider and book a ride</b><span>registration → search → request</span></div>
-      <div class="card task"><span class="t">Task 2 · Driver</span><b>Register as a driver, post a ride, accept riders</b><span>car details → post ride → requests</span></div>
-      <div class="card task"><span class="t">Task 3 · Driver</span><b>Start a ride as a driver</b><span>verify riders → begin the trip</span></div>
-      <div class="card task"><span class="t">Task 4 · Wallet</span><b>Top up your wallet</b><span>open wallet → add funds → pay</span></div>
+      <div class="card task"><span class="t">Task 1 · Rider</span><b>Register as a rider and book a ride</b><span>16 steps: register (OTP) → set preferences → send requests</span></div>
+      <div class="card task"><span class="t">Task 2 · Driver</span><b>Register as a driver, post a ride, accept riders</b><span>20 steps: licence + car upload → post the ride → accept riders</span></div>
+      <div class="card task"><span class="t">Task 3 · Driver</span><b>Start a ride as a driver</b><span>6 steps: find the ride → inform the driver → OTP pickup → fare breakdown</span></div>
+      <div class="card task"><span class="t">Task 4 · Wallet</span><b>Top up your wallet</b><span>3 steps: find the wallet → find top-up → load AED 100</span></div>
+    </div>
+    <div class="ph" style="margin-top:16px">
+      <img src="assets/cognitive-walkthrough-tasks.png" alt="Walkthrough tasks with their numbered steps" />
+      <div class="ph-fallback">
+        <b>Tasks and steps</b>
+        <span class="file">behance/assets/cognitive-walkthrough-tasks.png</span>
+        <span>Every task broken into numbered steps, from the walkthrough board.</span>
+      </div>
     </div>
   </section>
 
@@ -268,9 +280,12 @@
           <li><span class="tn">T2</span><div>Requests were <b>walls of text</b>: preferences hard to notice, cars hard to imagine without photos.<span class="who">Experts A &amp; B · Task 2</span></div></li>
           <li><span class="tn">T3</span><div>Manual <b>OTP entry is slow</b> for boarding; a QR code riders show and drivers scan is faster and cleaner.<span class="who">Expert A · Task 3</span></div></li>
           <li><span class="tn">T4</span><div><b>Wallet looked for in the menu first</b>, and card payment needed a default card, Apple Pay, Google Pay, and last-4-digits only.<span class="who">Experts A &amp; B · Task 4</span></div></li>
+          <li><span class="tn">T2</span><div><b>Upcoming rides and requests blended together</b>, so they need clear visual separation on the ride page.<span class="who">Expert B · Task 2</span></div></li>
+          <li><span class="tn">T3</span><div><b>Carbon emissions is the main feature</b>, so it should be visible right on the Home page.<span class="who">Expert B · Task 3</span></div></li>
         </ul>
       </div>
     </div>
+    <div class="overall"><b>Overall from the experts:</b> "Try maximum to reduce steps" · "The W Rewards should be more visible" · "Onboarding for the rewards app"</div>
     <div class="tri">
       <h3>Triangulation, again</h3>
       <p>Feedback was summarised <em>per task, per expert</em>, then compared against the usability findings. Where students and experts independently agreed, the fix jumped the queue.</p>
