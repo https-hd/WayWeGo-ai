@@ -121,6 +121,23 @@
     .section-head p{text-align:left}
     .topbar{flex-direction:column;align-items:flex-start}
   }
+  /* evidence frames */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:230px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.wide{min-height:300px}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
 </style>
 </head>
 <body>
@@ -189,7 +206,7 @@
         <span class="num">Step 02 · Fishbone diagram</span>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 18 4M9 4h9v9M9 9h4M6 13h4M13 13l5 5M13 18h6" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Mapping root causes</h3>
-        <p>Mapped the root causes of UAE traffic congestion (solo driving habits, costs, infrastructure) to the big traffic issues, not symptoms.</p>
+        <p>Mapped the root causes of UAE traffic congestion across six factor families: tourists, public transport, environment, population, live traffic updates, and parking. Causes, not symptoms.</p>
       </article>
       <article class="card step">
         <span class="num">Step 03 · Heuristics evaluation</span>
@@ -236,6 +253,76 @@
         <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Rewards that recognise going green</div>
       </div>
     </div>
+    <!-- Research evidence -->
+    <div class="ph wide fit" style="margin-top:16px">
+      <img src="assets/fishbone.png" alt="Fishbone diagram: root causes of UAE traffic congestion" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Fishbone diagram</b>
+        <span class="file">behance/assets/fishbone.png</span>
+        <span>Drop your fishbone canvas here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">Step 02 in the flesh: the team's fishbone. Six factor families, from tourists to parking, all feeding one problem: <b>traffic congestion</b>.</p>
+
+    <div class="ph wide fit">
+      <img src="assets/survey-tables-traffic-factors.png" alt="Survey data analysis table: factors contributing to traffic congestion" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Survey analysis table</b>
+        <span class="file">behance/assets/survey-tables-traffic-factors.png</span>
+        <span>Drop your colour-coded survey tables here with this exact filename.</span>
+      </div>
+    </div>
+
+    <div class="ph wide fit">
+      <img src="assets/survey-tables-commute-app.png" alt="Survey data analysis table: commute habits and app attitudes" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Survey analysis table</b>
+        <span class="file">behance/assets/survey-tables-commute-app.png</span>
+        <span>Drop your colour-coded survey tables here with this exact filename.</span>
+      </div>
+    </div>
+
+    <div class="ph wide fit">
+      <img src="assets/survey-tables-carpooling-obstacles.png" alt="Survey data analysis table: obstacles for carpooling" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Survey analysis table</b>
+        <span class="file">behance/assets/survey-tables-carpooling-obstacles.png</span>
+        <span>Drop your colour-coded survey tables here with this exact filename.</span>
+      </div>
+    </div>
+
+    <div class="ph wide fit">
+      <img src="assets/survey-tables-carpooling-encouragers.png" alt="Survey data analysis table: carpooling encouraging factors" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Survey analysis table</b>
+        <span class="file">behance/assets/survey-tables-carpooling-encouragers.png</span>
+        <span>Drop your colour-coded survey tables here with this exact filename.</span>
+      </div>
+    </div>
+
+    <p class="caption">The survey data analysis, respondent by respondent: colour-coded Excel clustering across traffic factors, commute habits, carpooling obstacles, and encouragers.</p>
+
+    <div class="ph wide fit">
+      <img src="assets/parking-decision-plots.png" alt="Survey data analysis plots: parking decision factors, willingness to pay, and parking app opinions" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Parking insight plots</b>
+        <span class="file">behance/assets/parking-decision-plots.png</span>
+        <span>Drop your parking decision plots here with this exact filename.</span>
+      </div>
+    </div>
+
+    <p class="caption">Parking attitudes from the same analysis: what drives the parking decision, willingness to pay for parking, and the appetite for an app that finds parking.</p>
+
+    <div class="ph wide fit">
+      <img src="assets/data-analysis-flow.png" alt="Data analysis flowchart: from survey export to the journey map" />
+      <div class="ph-fallback">
+        <b>YOUR IMAGE: Data analysis flow</b>
+        <span class="file">behance/assets/data-analysis-flow.png</span>
+        <span>Drop your data analysis flowchart here with this exact filename.</span>
+      </div>
+    </div>
+
+    <p class="caption">The full data analysis flow: cleaned survey data clustered on our hypotheses, behavioural variables mapped, then requirements, personas, stories, and the journey map.</p>
   </section>
 
   <!-- Findings to features -->
@@ -278,5 +365,11 @@
   </div>
 
 </div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
 </body>
 </html>

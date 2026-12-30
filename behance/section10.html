@@ -98,6 +98,11 @@
   .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
   .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
   .caption b{color:var(--maroon-dark)}
 
@@ -203,7 +208,7 @@
         <span class="what">Sustainable commuting pitch</span>
       </div>
     </div>
-    <div class="ph" style="margin-top:16px">
+    <div class="ph fit" style="margin-top:16px">
       <img src="assets/timeline-journey.png" alt="WayWeGo competition timeline" />
       <div class="ph-fallback">
         <b>YOUR IMAGE: Timeline: from idea to impact</b>
@@ -211,6 +216,7 @@
         <span>Drop your timeline graphic / competition photos here with this exact filename.</span>
       </div>
     </div>
+    <p class="caption">The official timeline we designed: from TieU workshops and the RTA Think Tank, through expert evaluation, DFF UEP, and ERPBSS, to the UOWD Innovation Fair.</p>
     <div class="closing">
       <h3>What it meant</h3>
       <p>What started as a project is now <b>a potential solution for sustainable commuting</b>, shaped at every stage by judges, mentors, and the Middlesex Innovation Hub. And we're not done pitching.</p>
