@@ -101,7 +101,8 @@
   .bstep b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
   .bstep span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
@@ -454,7 +455,7 @@
     <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/journey-map.png" alt="Ethan's Carpooling Journey, the full journey map canvas" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Full journey map</b>
+        <b>Full journey map</b>
         <span class="file">behance/assets/journey-map.png</span>
         <span>Drop your complete journey map canvas here with this exact filename.</span>
       </div>

@@ -95,7 +95,8 @@
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.wide{min-height:300px}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
@@ -208,7 +209,7 @@
     <div class="ph fit" style="margin-top:16px">
       <img src="assets/lowfi-sketches.png" alt="Low-fidelity sketches and wireframes" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Low-fi sketches</b>
+        <b>Low-fi sketches</b>
         <span class="file">behance/assets/lowfi-sketches.png</span>
         <span>Drop your paper sketches / wireframe photos here with this exact filename.</span>
       </div>
@@ -245,7 +246,7 @@
     <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/midfi-prototype-frames.png" alt="Mid-fidelity prototype frames" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Mid-fi prototype frames</b>
+        <b>Mid-fi prototype frames</b>
         <span class="file">behance/assets/midfi-prototype-frames.png</span>
         <span>Drop your Figma frame exports here with this exact filename.</span>
       </div>
@@ -288,7 +289,7 @@
     <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/hifi-app-screens.png" alt="High-fidelity implemented app screens" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: High-fi app screens</b>
+        <b>High-fi app screens</b>
         <span class="file">behance/assets/hifi-app-screens.png</span>
         <span>Drop your implemented-app screenshots here with this exact filename.</span>
       </div>

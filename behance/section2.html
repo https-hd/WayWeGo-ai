@@ -131,12 +131,57 @@
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.wide{min-height:300px}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
   .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
   .caption b{color:var(--maroon-dark)}
+
+  /* fishbone (native) */
+  .fish{padding:24px;position:relative}
+  .fish-canvas{position:relative;padding:0 190px 0 6px}
+  .fish-spine{position:absolute;left:0;right:172px;top:50%;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--soft2),var(--maroon));transform:translateY(-50%)}
+  .fish-spine::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border-left:12px solid var(--maroon);border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .fish-result{position:absolute;right:0;top:50%;transform:translateY(-50%);width:172px;background:var(--maroon-dark);color:#fff;border-radius:16px;padding:14px;text-align:center}
+  .fish-result b{display:block;font-size:15.5px;letter-spacing:-.01em;line-height:1.25}
+  .fish-result span{display:block;margin-top:6px;font-size:11px;color:rgba(255,255,255,.75);line-height:1.35}
+  .fish-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+  .fish-row.top{margin-bottom:58px}
+  .fish-row.bot{margin-top:58px}
+  .fam{position:relative;background:var(--soft);border:1px solid var(--soft2);border-radius:16px;padding:13px 15px}
+  .fish-row.top .fam::after{content:"";position:absolute;left:50%;bottom:-58px;width:3px;height:58px;background:linear-gradient(180deg,var(--soft2),var(--maroon));transform:translateX(-50%) skewX(14deg)}
+  .fish-row.bot .fam::before{content:"";position:absolute;left:50%;top:-58px;width:3px;height:58px;background:linear-gradient(0deg,var(--soft2),var(--maroon));transform:translateX(-50%) skewX(-14deg)}
+  .fam b{display:block;font-size:14.5px;color:var(--maroon-dark);letter-spacing:-.01em;margin-bottom:7px}
+  .fam ul{list-style:none}
+  .fam li{position:relative;padding-left:16px;font-size:12.5px;color:#5a4a4f;line-height:1.5}
+  .fam li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:2px;background:var(--maroon);opacity:.55}
+
+  /* data analysis flow (native) */
+  .dflow{padding:22px}
+  .dflow-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .dflow-head b{font-size:16px;color:var(--maroon-dark);letter-spacing:-.01em}
+  .dflow-steps{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr 24px 1.2fr;gap:10px;align-items:stretch}
+  .dstep{background:var(--soft);border:1px solid var(--soft2);border-radius:16px;padding:14px}
+  .dstep .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--maroon);color:#fff;font-size:13px;font-weight:800;margin-bottom:9px}
+  .dstep b{display:block;font-size:14.5px;color:var(--maroon-dark);letter-spacing:-.01em;margin-bottom:5px}
+  .dstep span{display:block;font-size:12.5px;color:#5a4a4f;line-height:1.5}
+  .darr{align-self:center;text-align:center;color:var(--maroon);font-weight:800}
+  .dflow-end{margin-top:16px;background:var(--green-soft);border:1px solid var(--green-line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--green)}
+  .dflow-end b{color:var(--green)}
+
+  @media (max-width:860px){
+    .fish-canvas{padding:0}
+    .fish-spine{display:none}
+    .fish-result{position:static;transform:none;width:auto;margin-top:14px}
+    .fish-row{grid-template-columns:1fr}
+    .fish-row.top{margin-bottom:12px}
+    .fish-row.bot{margin-top:12px}
+    .fish-row.top .fam::after,.fish-row.bot .fam::before{display:none}
+    .dflow-steps{grid-template-columns:1fr}
+    .darr{transform:rotate(90deg)}
+  }
 
 </style>
 </head>
@@ -254,20 +299,28 @@
       </div>
     </div>
     <!-- Research evidence -->
-    <div class="ph wide fit" style="margin-top:16px">
-      <img src="assets/fishbone.png" alt="Fishbone diagram: root causes of UAE traffic congestion" />
-      <div class="ph-fallback">
-        <b>YOUR IMAGE: Fishbone diagram</b>
-        <span class="file">behance/assets/fishbone.png</span>
-        <span>Drop your fishbone canvas here with this exact filename.</span>
+    <div class="fish card" style="margin-top:16px">
+      <div class="fish-canvas">
+        <div class="fish-spine"></div>
+        <div class="fish-result"><b>Traffic congestion</b><span>the one problem every cause feeds</span></div>
+        <div class="fish-row top">
+          <div class="fam"><b>Tourists</b><ul><li>area of tourist attractions</li><li>seasonal</li><li>events</li></ul></div>
+          <div class="fam"><b>Public transport</b><ul><li>bus</li><li>routes</li><li>tram / metro: no last mile</li><li>taxi</li></ul></div>
+          <div class="fam"><b>Environment</b><ul><li>weather conditions</li><li>natural disaster</li><li>wildlife and vegetation</li></ul></div>
+        </div>
+        <div class="fish-row bot">
+          <div class="fam"><b>Population</b><ul><li>longer travel distances</li><li>high car ownership</li><li>driving behaviour</li></ul></div>
+          <div class="fam"><b>Live traffic updates</b><ul><li>road works</li><li>accidents / road blocks</li><li>peak hours</li></ul></div>
+          <div class="fam"><b>Parking</b><ul><li>zoning and land</li><li>limited parking</li><li>high car ownership</li></ul></div>
+        </div>
       </div>
     </div>
-    <p class="caption">Step 02 in the flesh: the team's fishbone. Six factor families, from tourists to parking, all feeding one problem: <b>traffic congestion</b>.</p>
+    <p class="caption">The fishbone, redrawn in the case study's own style: <b>six factor families</b>, from tourists to parking, all feeding one problem: <b>traffic congestion</b>.</p>
 
     <div class="ph wide fit">
       <img src="assets/survey-tables-traffic-factors.png" alt="Survey data analysis table: factors contributing to traffic congestion" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Survey analysis table</b>
+        <b>Survey analysis table</b>
         <span class="file">behance/assets/survey-tables-traffic-factors.png</span>
         <span>Drop your colour-coded survey tables here with this exact filename.</span>
       </div>
@@ -276,7 +329,7 @@
     <div class="ph wide fit">
       <img src="assets/survey-tables-commute-app.png" alt="Survey data analysis table: commute habits and app attitudes" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Survey analysis table</b>
+        <b>Survey analysis table</b>
         <span class="file">behance/assets/survey-tables-commute-app.png</span>
         <span>Drop your colour-coded survey tables here with this exact filename.</span>
       </div>
@@ -285,7 +338,7 @@
     <div class="ph wide fit">
       <img src="assets/survey-tables-carpooling-obstacles.png" alt="Survey data analysis table: obstacles for carpooling" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Survey analysis table</b>
+        <b>Survey analysis table</b>
         <span class="file">behance/assets/survey-tables-carpooling-obstacles.png</span>
         <span>Drop your colour-coded survey tables here with this exact filename.</span>
       </div>
@@ -294,7 +347,7 @@
     <div class="ph wide fit">
       <img src="assets/survey-tables-carpooling-encouragers.png" alt="Survey data analysis table: carpooling encouraging factors" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Survey analysis table</b>
+        <b>Survey analysis table</b>
         <span class="file">behance/assets/survey-tables-carpooling-encouragers.png</span>
         <span>Drop your colour-coded survey tables here with this exact filename.</span>
       </div>
@@ -305,7 +358,7 @@
     <div class="ph wide fit">
       <img src="assets/parking-decision-plots.png" alt="Survey data analysis plots: parking decision factors, willingness to pay, and parking app opinions" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Parking insight plots</b>
+        <b>Parking insight plots</b>
         <span class="file">behance/assets/parking-decision-plots.png</span>
         <span>Drop your parking decision plots here with this exact filename.</span>
       </div>
@@ -313,16 +366,22 @@
 
     <p class="caption">Parking attitudes from the same analysis: what drives the parking decision, willingness to pay for parking, and the appetite for an app that finds parking.</p>
 
-    <div class="ph wide fit">
-      <img src="assets/data-analysis-flow.png" alt="Data analysis flowchart: from survey export to the journey map" />
-      <div class="ph-fallback">
-        <b>YOUR IMAGE: Data analysis flow</b>
-        <span class="file">behance/assets/data-analysis-flow.png</span>
-        <span>Drop your data analysis flowchart here with this exact filename.</span>
+    <div class="dflow card" style="margin-top:16px">
+      <div class="dflow-head"><span class="label">Data analysis</span><b>From raw responses to the journey map</b></div>
+      <div class="dflow-steps">
+        <div class="dstep"><span class="n">1</span><b>Clean &amp; code</b><span>Survey export cleaned, colour-coded column by column, clustered against our hypotheses.</span></div>
+        <div class="darr">→</div>
+        <div class="dstep"><span class="n">2</span><b>Interview findings</b><span>The 10 interviews discussed, then merged with the survey clusters.</span></div>
+        <div class="darr">→</div>
+        <div class="dstep"><span class="n">3</span><b>Behavioural variables</b><span>Variables identified and mapped into the relevant clusters.</span></div>
+        <div class="darr">→</div>
+        <div class="dstep"><span class="n">4</span><b>Requirements</b><span>Functional and non-functional requirements drawn from the research.</span></div>
+        <div class="darr">→</div>
+        <div class="dstep"><span class="n">5</span><b>Personas &amp; journey</b><span>Personas from useful clusters, primary and secondary chosen, user stories and scenarios written, journey map built.</span></div>
       </div>
+      <div class="dflow-end"><b>End of data analysis.</b> Requirements, personas, stories, and the journey map hand over to Section 03.</div>
     </div>
-
-    <p class="caption">The full data analysis flow: cleaned survey data clustered on our hypotheses, behavioural variables mapped, then requirements, personas, stories, and the journey map.</p>
+    <p class="caption">The data analysis flow, rebuilt on the page itself: five steps from cleaned survey data to requirements, personas, stories, and the journey map.</p>
   </section>
 
   <!-- Findings to features -->

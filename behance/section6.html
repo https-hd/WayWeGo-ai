@@ -144,7 +144,8 @@
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.wide{min-height:300px}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
@@ -261,7 +262,7 @@
     <div class="ph fit" style="margin-top:16px">
       <img src="assets/usability-session-photos.png" alt="Usability testing sessions" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Sessions in progress</b>
+        <b>Sessions in progress</b>
         <span class="file">behance/assets/usability-session-photos.png</span>
         <span>Drop your session photos / notes here with this exact filename.</span>
       </div>
@@ -327,10 +328,10 @@
       </div>
       <p class="sus-note">SUS covered ease of use, efficiency, confidence and learnability, scored Strongly Disagree → Strongly Agree.</p>
     </div>
-    <div class="ph wide" style="margin-top:16px">
+    <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/sus-results-chart.png" alt="SUS results chart" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: SUS results chart</b>
+        <b>SUS results chart</b>
         <span class="file">behance/assets/sus-results-chart.png</span>
         <span>Drop your SUS chart / questionnaire results here with this exact filename.</span>
       </div>
@@ -371,7 +372,7 @@
     <div class="ph wide fit">
       <img src="assets/usability-analysis-s2-s3.png" alt="Usability testing analysis tables, Scenarios 2 and 3" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Analysis tables, S2 + S3</b>
+        <b>Analysis tables, S2 + S3</b>
         <span class="file">behance/assets/usability-analysis-s2-s3.png</span>
         <span>Problems, participants, severity and redesign options for Scenarios 2 and 3.</span>
       </div>
@@ -380,7 +381,7 @@
     <div class="ph wide fit">
       <img src="assets/usability-analysis-s4-s5.png" alt="Usability testing analysis tables, Scenarios 4 and 5" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Analysis tables, S4 + S5</b>
+        <b>Analysis tables, S4 + S5</b>
         <span class="file">behance/assets/usability-analysis-s4-s5.png</span>
         <span>Problems, participants, severity and redesign options for Scenarios 4 and 5.</span>
       </div>

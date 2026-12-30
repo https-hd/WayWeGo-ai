@@ -99,7 +99,8 @@
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
@@ -211,7 +212,7 @@
     <div class="ph fit" style="margin-top:16px">
       <img src="assets/timeline-journey.png" alt="WayWeGo competition timeline" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Timeline: from idea to impact</b>
+        <b>Timeline: from idea to impact</b>
         <span class="file">behance/assets/timeline-journey.png</span>
         <span>Drop your timeline graphic / competition photos here with this exact filename.</span>
       </div>
@@ -220,7 +221,7 @@
     <div class="ph wide fit">
       <img src="assets/market-validation-timeline.png" alt="Market validation timeline slide" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Market validation timeline</b>
+        <b>Market validation timeline</b>
         <span class="file">behance/assets/market-validation-timeline.png</span>
         <span>Timeline slide: market validation from TieU to MDXelerator.</span>
       </div>
@@ -229,7 +230,7 @@
     <div class="ph wide fit">
       <img src="assets/legal-considerations.png" alt="Legal considerations timeline slide" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Legal considerations timeline</b>
+        <b>Legal considerations timeline</b>
         <span class="file">behance/assets/legal-considerations.png</span>
         <span>Timeline slide: the seven legal steps from copyrightable elements to license agreements.</span>
       </div>

@@ -112,7 +112,8 @@
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
@@ -254,10 +255,10 @@
       <h3>What you should know before tapping around</h3>
       <p>This is a <b>local-first product prototype</b>, not a production backend. Data lives in your browser; passwords, payments and chat are demo-only; driver document "scanning" is an upload + demo scan flow without real OCR; eco rewards are estimates. What is fully working: <b>every UX flow, the matching logic, and the reward mechanics</b>, the parts this case study is about.</p>
     </div>
-    <div class="ph" style="margin-top:16px">
+    <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/live-app-screens.png" alt="Live app screenshots" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Live app screens</b>
+        <b>Live app screens</b>
         <span class="file">behance/assets/live-app-screens.png</span>
         <span>Drop your app screenshots (Home, Search, Wallet, Impact) here with this exact filename.</span>
       </div>

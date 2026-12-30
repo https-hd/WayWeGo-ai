@@ -134,7 +134,8 @@
   .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
@@ -261,6 +262,7 @@
         <span>Every task broken into numbered steps, from the walkthrough board.</span>
       </div>
     </div>
+    <p class="caption">The walkthrough script: <b>every task broken into numbered steps</b>, exactly as the experts followed them.</p>
   </section>
 
   <!-- Flags -->
@@ -303,7 +305,7 @@
     <div class="ph fit" style="margin-top:16px">
       <img src="assets/walkthrough-evidence.png" alt="Cognitive walkthrough evidence" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Walkthrough evidence</b>
+        <b>Walkthrough evidence</b>
         <span class="file">behance/assets/walkthrough-evidence.png</span>
         <span>Drop your preparation template, task steps and analysis tables here with this exact filename.</span>
       </div>
@@ -312,7 +314,7 @@
     <div class="ph wide fit">
       <img src="assets/expert-walkthrough-photo.png" alt="The cognitive walkthrough session with the experts" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Walkthrough session photo</b>
+        <b>Walkthrough session photo</b>
         <span class="file">behance/assets/expert-walkthrough-photo.png</span>
         <span>Photo of the walkthrough session with the experts.</span>
       </div>
@@ -321,7 +323,7 @@
     <div class="ph wide fit">
       <img src="assets/task-analysis-overview.png" alt="Task analysis overview board" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Task analysis overview</b>
+        <b>Task analysis overview</b>
         <span class="file">behance/assets/task-analysis-overview.png</span>
         <span>Overview of the task analysis for all four walkthrough tasks.</span>
       </div>

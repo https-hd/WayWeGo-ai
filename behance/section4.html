@@ -89,7 +89,8 @@
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.wide{min-height:300px}
   .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
-  .ph.fit img{position:static;width:100%;height:auto;object-fit:contain}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
   .ph.fit .ph-fallback b{color:var(--maroon-dark)}
   .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
   .ph.fit .ph-fallback span{color:#8a6f76}
@@ -215,14 +216,6 @@
         <div class="need"><b>Answers:</b> coordination and live updates between riders and drivers.</div>
       </div>
     </div>
-    <div class="ph" style="margin-top:16px">
-      <img src="assets/features-brainstorm.png" alt="Feature generation brainstorm board" />
-      <div class="ph-fallback">
-        <b>YOUR IMAGE: Feature brainstorm</b>
-        <span class="file">behance/assets/features-brainstorm.png</span>
-        <span>Drop your feature-generation board (Miro / notes) here with this exact filename.</span>
-      </div>
-    </div>
     <p class="caption">Six features, eight hypotheses, zero passengers. <b>If a feature answered nothing, it didn't ship.</b></p>
   </section>
 
@@ -230,7 +223,7 @@
     <div class="ph wide fit">
       <img src="assets/features-brainstorm.png" alt="Feature brainstorm board from the design prototype phase" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: Features brainstorm</b>
+        <b>Features brainstorm</b>
         <span class="file">behance/assets/features-brainstorm.png</span>
         <span>Drop your brainstorm board here with this exact filename.</span>
       </div>
@@ -270,7 +263,7 @@
     <div class="ph wide fit" style="margin-top:16px">
       <img src="assets/ia-sitemap.png" alt="Information architecture sitemap" />
       <div class="ph-fallback">
-        <b>YOUR IMAGE: IA / sitemap</b>
+        <b>IA / sitemap</b>
         <span class="file">behance/assets/ia-sitemap.png</span>
         <span>Drop your full sitemap diagram here with this exact filename.</span>
       </div>
