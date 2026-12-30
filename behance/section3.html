@@ -57,7 +57,8 @@
   .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:26px}
   .id-card{width:100%;max-width:340px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(45,16,24,.12)}
   .id-top{display:flex;align-items:center;gap:14px}
-  .avatar{width:58px;height:58px;border-radius:50%;background:var(--soft);border:1px solid var(--soft2);display:grid;place-items:center;font-weight:800;font-size:19px;color:var(--maroon)}
+  .avatar{width:58px;height:58px;border-radius:50%;overflow:hidden;background:var(--soft);border:1px solid var(--soft2);display:grid;place-items:center;font-weight:800;font-size:19px;color:var(--maroon)}
+  .avatar img{width:100%;height:100%;object-fit:cover}
   .id-top b{display:block;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
   .id-top span{font-size:13px;color:var(--muted)}
   .id-rows{margin-top:16px;display:flex;flex-direction:column;gap:9px}
@@ -112,6 +113,34 @@
   .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
   .ph.wide{min-height:300px}
 
+  /* persona board (rebuilt from the real Miro data) */
+  .board{overflow:hidden;margin-top:16px}
+  .board-grid{display:grid;grid-template-columns:.92fr 1.2fr .98fr}
+  .bcol{padding:22px}
+  .bcol + .bcol{border-left:1px solid var(--line)}
+  .bphoto{width:100%;max-width:220px;border-radius:16px;border:1px solid var(--line);object-fit:cover;display:block}
+  .bquote{margin-top:14px;max-width:220px;background:var(--maroon-dark);color:#fff;border-radius:14px;padding:12px 14px;font-size:13.5px;font-style:italic;line-height:1.45;text-align:center}
+  .bmeta{margin-top:14px;max-width:220px;font-size:13px;color:#4a3a3f}
+  .bmeta div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .bmeta div:last-child{border-bottom:none}
+  .bmeta span{color:var(--muted)}
+  .btraits{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;max-width:230px}
+  .btraits span{font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--soft2);color:var(--maroon-dark);border-radius:999px;padding:5px 10px}
+  .bh{font-size:19px;letter-spacing:-.02em;color:var(--ink);margin-bottom:10px}
+  .bbio{font-size:13.5px;color:#4a3a3f;line-height:1.6}
+  .bslider{margin-top:10px;max-width:300px}
+  .bslider .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .bslider .track{position:relative;height:6px;border-radius:6px;background:var(--soft2);margin-bottom:14px}
+  .bslider .dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--maroon);border:3px solid #fff;box-shadow:0 2px 6px rgba(45,16,24,.25)}
+  .blist{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .blist li{display:flex;gap:9px;font-size:13.5px;color:#4a3a3f;line-height:1.5}
+  .blist li svg{flex:0 0 15px;width:15px;height:15px;margin-top:4px}
+  .bbar{margin-bottom:11px;max-width:320px}
+  .bbar .lab{font-size:12.5px;color:#4a3a3f;margin-bottom:4px}
+  .bbar .track{height:9px;border-radius:9px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+  .bbar .fill{height:100%;border-radius:9px;background:var(--maroon-dark)}
+  .bbar.g .fill{background:var(--green)}
+
   /* user stories */
   .stories{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .story{padding:20px 22px}
@@ -153,6 +182,9 @@
     .hero-copy{padding:30px 24px}
     .hero-art{border-radius:0 0 28px 28px}
     .persona,.stories,.journey{grid-template-columns:1fr}
+    .board-grid{grid-template-columns:1fr}
+    .bcol + .bcol{border-left:none;border-top:1px solid var(--line)}
+    .bphoto,.bquote,.bmeta,.btraits,.bslider,.bbar{max-width:none}
     .built{grid-template-columns:1fr 1fr}
     .section-head{flex-direction:column;align-items:flex-start}
     .section-head p{text-align:left}
@@ -188,18 +220,18 @@
       <figure class="hero-art">
         <div class="id-card">
           <div class="id-top">
-            <div class="avatar">EK</div>
+            <div class="avatar"><img src="assets/ethan-photo.png" alt="Ethan Kapoor" /></div>
             <div><b>Ethan Kapoor</b><span>The commuter we designed for</span></div>
           </div>
           <div class="id-rows">
-            <div><span>Age</span><b>21</b></div>
-            <div><span>Studies</span><b>Computer Science</b></div>
-            <div><span>Campus</span><b>Middlesex University Dubai</b></div>
-            <div><span>Lives</span><b>Sharjah · 35 km out</b></div>
-            <div><span>Drives</span><b>5 days a week</b></div>
+            <div><span>Age</span><b>20</b></div>
+            <div><span>Studies</span><b>Marketing (Honours)</b></div>
+            <div><span>Campus</span><b>Zayed University Dubai</b></div>
+            <div><span>Lives</span><b>Sharjah, UAE</b></div>
+            <div><span>Travels</span><b>Campus, 5 days a week</b></div>
           </div>
           <div class="id-tags">
-            <span>Phone-first</span><span>Plans Sundays</span><span>Part-time job</span>
+            <span>Budget conscious</span><span>Eco-friendly</span><span>Positive mindset</span>
           </div>
         </div>
       </figure>
@@ -215,42 +247,41 @@
     <div class="persona">
       <div class="card p-id">
         <div class="id-top">
-          <div class="avatar">EK</div>
-          <div><b>Ethan Kapoor</b><span>21 · Computer Science student</span></div>
+          <div class="avatar"><img src="assets/ethan-photo.png" alt="Ethan Kapoor" /></div>
+          <div><b>Ethan Kapoor</b><span>20 · Marketing Honours, Zayed University Dubai</span></div>
         </div>
         <div class="id-rows">
-          <div><span>University</span><b>Middlesex University Dubai</b></div>
-          <div><span>Lives in</span><b>Sharjah · 35 km to campus</b></div>
+          <div><span>University</span><b>Zayed University Dubai</b></div>
+          <div><span>Lives in</span><b>Sharjah, UAE</b></div>
           <div><span>Licence</span><b>Valid UAE driving licence</b></div>
         </div>
         <div class="p-quote">
           <b>In his words</b>
-          "I don't mind sharing my car. I mind arriving late or driving tired anyway."
+          "If carpooling is convenient, count me in!"
         </div>
       </div>
       <div class="card p-list">
         <h3>Goals</h3>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Get to campus on time, without the day starting inside a traffic jam</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Keep the monthly fuel budget alive</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Know who he rides with before booking</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Make the commute hours feel worth it</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Desires to carpool with people he can trust</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Aspires to be sustainable in how he travels</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Wants a convenient travel experience, door to door</li>
         </ul>
         <div class="mots">
           <h3>Motivations</h3>
           <div class="chips">
-            <span>Save money</span><span>Green that pays back</span><span>Good company</span><span>Control &amp; safety</span>
+            <span>Cost savings</span><span>Lower impact</span><span>Known profiles</span><span>Comfort &amp; safety</span><span>Convenience</span>
           </div>
         </div>
       </div>
       <div class="card p-list p-frust">
         <h3>Frustrations</h3>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Driving alone five days a week</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Paying the full petrol bill for a car with three empty seats</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Carpool WhatsApp groups with no roster and no backup plan</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Apps that move cars, not people</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Booking flows that ignore music, A/C and no-smoking needs</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Inconvenience at the pickup and drop-off locations</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Lack of flexibility in scheduling and timings</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Physical discomfort due to increased travel time</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Cost looming over every trip he plans</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Safety and comfort on his mind through the journey</li>
         </ul>
       </div>
     </div>
@@ -268,12 +299,48 @@
       <div class="card bstep"><span class="n">3</span><b>One archetype</b><span>goals, plans, frustrations held in common</span></div>
       <div class="card bstep"><span class="n">4</span><b>Design for him</b><span>if it works for Ethan, it scales</span></div>
     </div>
-    <div class="ph" style="margin-top:16px">
-      <img src="assets/ethan-persona-board.png" alt="Ethan persona board" />
-      <div class="ph-fallback">
-        <b>YOUR IMAGE: Persona board</b>
-        <span class="file">behance/assets/ethan-persona-board.png</span>
-        <span>Drop your Miro persona board here with this exact filename and it swaps in automatically.</span>
+    <div class="card board">
+      <div class="board-grid">
+        <div class="bcol">
+          <img class="bphoto" src="assets/ethan-photo.png" alt="Ethan Kapoor" />
+          <div class="bquote">"If carpooling is convenient, count me in!"</div>
+          <div class="bmeta">
+            <div><span>Age</span><b>20</b></div>
+            <div><span>Occupation</span><b>University student</b></div>
+            <div><span>Location</span><b>Sharjah, UAE</b></div>
+          </div>
+          <div class="btraits"><span>Budget conscious</span><span>Eco-friendly</span><span>Positive mindset</span><span>Convenient</span></div>
+        </div>
+        <div class="bcol">
+          <div class="bh">Bio</div>
+          <p class="bbio">Ethan is a Marketing Honours student at Zayed University Dubai, concerned about the environmental impact of his commute. He believes shared transport is a sustainable answer to traffic congestion, and he is open to the idea of carpooling. What holds him back is friction: inflexible timings, inconvenient pickup and drop-off points, and the physical discomfort of long rides. Cost plays a vital role in every travel decision he makes, while safety and comfort stay on his mind through the journey.</p>
+          <div class="bh" style="margin-top:20px">Personality</div>
+          <div class="bslider"><div class="row"><span>Introvert</span><span>Sociable</span></div><div class="track"><span class="dot" style="left:45%"></span></div></div>
+          <div class="bslider"><div class="row"><span>Sustainable</span><span>Non-sustainable</span></div><div class="track"><span class="dot" style="left:15%"></span></div></div>
+          <div class="bslider"><div class="row"><span>Cautious</span><span>Impulsive</span></div><div class="track"><span class="dot" style="left:52%"></span></div></div>
+          <div class="bslider"><div class="row"><span>Serious</span><span>Playful</span></div><div class="track"><span class="dot" style="left:15%"></span></div></div>
+        </div>
+        <div class="bcol">
+          <div class="bh">Goals</div>
+          <ul class="blist">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Desires to carpool with people he can trust</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Aspires to be sustainable in how he travels</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Wants a convenient travel experience, door to door</li>
+          </ul>
+          <div class="bh" style="margin-top:20px">Pain points</div>
+          <ul class="blist">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Inconvenience at the pickup and drop-off locations</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Lack of flexibility in scheduling and timings</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>Physical discomfort due to increased travel time</li>
+          </ul>
+          <div class="bh" style="margin-top:20px">Motivations</div>
+          <div class="bbar g"><div class="lab">Cost savings</div><div class="track"><div class="fill" style="width:92%"></div></div></div>
+          <div class="bbar g"><div class="lab">Reduce environmental impact</div><div class="track"><div class="fill" style="width:85%"></div></div></div>
+          <div class="bbar g"><div class="lab">Carpooling with known profiles</div><div class="track"><div class="fill" style="width:78%"></div></div></div>
+          <div class="bbar g"><div class="lab">Convenience of travel, error-free journeys</div><div class="track"><div class="fill" style="width:70%"></div></div></div>
+          <div class="bbar g"><div class="lab">Comfort and safety</div><div class="track"><div class="fill" style="width:60%"></div></div></div>
+          <div class="bbar"><div class="lab">Personal space and privacy</div><div class="track"><div class="fill" style="width:40%"></div></div></div>
+        </div>
       </div>
     </div>
     <p class="caption">Goal-directed design (Cooper): we didn't design for "users". <b>We designed for Ethan</b>, then checked it against every story.</p>
@@ -339,7 +406,7 @@
       <div class="card stage">
         <div class="head"><span class="st">Stage 01 · Sunday night</span><span class="mood a">Annoyed</span></div>
         <h3>The dread</h3>
-        <p class="does"><b>Does:</b> checks the week ahead: classes, tests, his Saturday shift. Knows the month's petrol bill is already screaming.</p>
+        <p class="does"><b>Does:</b> checks the week ahead: classes, tests, the daily commute. Knows the month's travel spend is already screaming.</p>
         <p class="gap"><b>He thinks</b>"There has to be a cheaper way to do this five times a week."</p>
         <div class="ans"><b>Our answer</b>WayWeGo lets him schedule the whole week in one pass.</div>
       </div>
