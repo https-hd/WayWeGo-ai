@@ -151,12 +151,9 @@
   /* fidelity stack: the app row */
   .fid.app .tag{background:var(--maroon-dark);color:#fff}
 
-  /* high-fi embed slot */
-  .embed-slot{margin:22px 0 10px;border:2px dashed var(--soft2);background:#fff;border-radius:22px;padding:38px 26px;text-align:center}
-  .embed-slot .es-icon{width:52px;height:52px;border-radius:16px;background:var(--soft);border:1px solid var(--soft2);display:grid;place-items:center;margin:0 auto 14px}
-  .embed-slot .es-icon svg{width:26px;height:26px}
-  .embed-slot b{display:block;font-size:16.5px;color:var(--maroon-dark);letter-spacing:-.01em}
-  .embed-slot span{display:block;margin-top:8px;font-size:13px;color:var(--muted);max-width:520px;margin-left:auto;margin-right:auto;line-height:1.55}
+  /* high-fi prototype embed */
+  .proto-frame{max-width:920px;margin:22px auto 6px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(45,16,24,.12)}
+  .proto-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 
   /* annotated app screens */
   .ann{padding:20px;margin:22px 0 10px}
@@ -279,13 +276,6 @@
         <div class="real"><b>Wallet</b><span>balance, top-up, payment methods</span></div>
         <div class="real"><b>Impact</b><span>CO₂ saved and eco-credit activity</span></div>
       </div>
-      <div class="proto-link">
-        <span class="fig"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="12" r="4.5" stroke="#8f2c3e" stroke-width="2"/><circle cx="15" cy="12" r="4.5" stroke="#b45309" stroke-width="2"/></svg></span>
-        <div>
-          <b>Interactive mid-fi prototype (Figma)</b><br />
-          <a href="https://www.figma.com/proto/Yy6GiGjt7mjARybH4nbQiL/Mid-Fidelity-V1?node-id=1417-1181&page-id=1417%3A583" target="_blank" rel="noreferrer">figma.com/proto/…/Mid-Fidelity-V1</a>
-        </div>
-      </div>
     </div>
     <div class="ph wide fit">
       <img src="assets/midfi-prototype-frames.png" alt="Mid-fidelity prototype frames" />
@@ -308,11 +298,10 @@
       <h3>What high fidelity means here</h3>
       <p class="big">The tested mid-fi design, polished into its final visual form: <b>the real palette, the real typography, every screen interactive</b>. Nothing about the structure changed after testing; fidelity only caught up with the design's intent. The prototype embedded below is the exact design the app implements.</p>
     </div>
-    <div class="embed-slot">
-      <div class="es-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6.5v11l9-5.5-9-5.5Z" stroke="#8f2c3e" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="9.5" stroke="#8f2c3e" stroke-width="2"/></svg></div>
-      <b>The interactive high-fi prototype plays right here.</b>
-      <span>Behance embed slot: the clickable Figma prototype is embedded at this exact spot, between the design story and the shipped app.</span>
+    <div class="proto-frame">
+      <iframe src="https://embed.figma.com/proto/Yy6GiGjt7mjARybH4nbQiL/Mid-Fidelity-V1?node-id=1417-1149&amp;page-id=1417%3A583&amp;starting-point-node-id=1417%3A1149&amp;embed-host=share" allowfullscreen loading="lazy" title="Interactive high-fi prototype"></iframe>
     </div>
+    <p class="caption">The high-fi prototype, playable right on the page: the final visual design, fully interactive. <b>The exact design the shipped app implements.</b></p>
   </section>
 
   <!-- The interactive app -->
@@ -350,9 +339,8 @@
     <div class="ann card">
       <div class="ann-title"><span class="label">Annotated · Home</span><b>One screen, five jobs</b></div>
       <div class="ann-stage">
-        <div class="co left" style="top:6%"><div class="co-chip">Greeting + daily eco streak</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <div class="co right" style="top:19%"><div class="co-chip">Carpooling insight banner</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <div class="co left" style="top:57%"><div class="co-chip">Wallet balance, one glance away</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co left" style="top:12%"><div class="co-chip">Greeting + daily eco streak</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co left" style="top:54%"><div class="co-chip">Wallet balance, one glance away</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co right" style="top:67%"><div class="co-chip">Upcoming trips, tap to manage</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co left" style="top:93%"><div class="co-chip">RIDE and DRIVE, one tap to start</div><div class="co-line"></div><div class="co-dot"></div></div>
         <img class="ann-phone" src="assets/app/app-home.png" alt="Home screen with feature callouts" />
@@ -364,8 +352,7 @@
       <div class="ann-stage">
         <div class="co right" style="top:27%"><div class="co-chip">Interactive route map with live context</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co left" style="top:64%"><div class="co-chip">Fare per seat, upfront: AED 25.00</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <div class="co right" style="top:80%"><div class="co-chip">Rating and verification, before you commit</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <div class="co left" style="top:71%"><div class="co-chip">Seats left, live: 2 of 4</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co right" style="top:71%"><div class="co-chip">Seats left, live: 2 of 4</div><div class="co-line"></div><div class="co-dot"></div></div>
         <img class="ann-phone" src="assets/app/app-ride-details.png" alt="Ride details screen with feature callouts" />
       </div>
     </div>
@@ -374,10 +361,22 @@
       <div class="ann-title"><span class="label">Annotated · Matches for you</span><b>The list that answers the search</b></div>
       <div class="ann-stage">
         <div class="co left" style="top:10%"><div class="co-chip">Ranked for your exact route and time</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <div class="co right" style="top:26%"><div class="co-chip">Ride date, seats and status, restated</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co right" style="top:24%"><div class="co-chip">Ride date, seats and status, restated</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co left" style="top:50%"><div class="co-chip">Driver, route and price per seat</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <div class="co right" style="top:63%"><div class="co-chip">Preference chips carried onto every result</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co right" style="top:58%"><div class="co-chip">Preference chips carried onto every result</div><div class="co-line"></div><div class="co-dot"></div></div>
         <img class="ann-phone" src="assets/app/app-matches.png" alt="Matches screen with feature callouts" />
+      </div>
+    </div>
+
+    <div class="ann card">
+      <div class="ann-title"><span class="label">Annotated · Eco impact</span><b>Going green, made visible</b></div>
+      <div class="ann-stage">
+        <div class="co left" style="top:11%"><div class="co-chip">Impact summary, one card</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co right" style="top:24%"><div class="co-chip">CO&#8322; saved, estimated from your rides</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co left" style="top:43%"><div class="co-chip">Eco credits, spendable on future rides</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co right" style="top:57%"><div class="co-chip">Eco XP quest, with level progress</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <div class="co left" style="top:78%"><div class="co-chip">Badges for milestones reached</div><div class="co-line"></div><div class="co-dot"></div></div>
+        <img class="ann-phone" src="assets/app/app-impact.png" alt="Eco impact screen with feature callouts" />
       </div>
     </div>
 
