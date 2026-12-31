@@ -139,6 +139,13 @@
   .ph{margin:22px 0 10px}
   .ph.fit{margin:20px 0 6px}
   .caption{margin-top:8px;margin-bottom:20px}
+  /* the eight hypotheses */
+  .hyps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .hyp{padding:15px 16px}
+  .hyp .h{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--maroon);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .hyp p{font-size:13px;color:#4a3a3f;line-height:1.5;margin:0}
+  .hyp p b{color:var(--maroon-dark)}
+  @media (max-width:860px){.hyps{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -182,6 +189,16 @@
     <div class="section-head">
       <div><span class="label">Feature Generation</span><h2>Every feature earns its place</h2></div>
       <p>Generated from the analysed research data. Each one answers a hypothesis, not a hunch.</p>
+    </div>
+    <div class="hyps">
+      <div class="card hyp"><span class="h">H1</span><p><b>Find rides easily.</b> Ride-sharing services that meet a student's requirements.</p></div>
+      <div class="card hyp"><span class="h">H2</span><p><b>Flexible transport.</b> Including scheduling rides in advance.</p></div>
+      <div class="card hyp"><span class="h">H3</span><p><b>Affordable commutes.</b> Cost-splitting, budget-matching, reward credits.</p></div>
+      <div class="card hyp"><span class="h">H4</span><p><b>Comfortable commutes.</b> Preferences, chosen co-riders, flexible payments.</p></div>
+      <div class="card hyp"><span class="h">H5</span><p><b>Drive your own car.</b> Register it, schedule drives, accept only riders you want.</p></div>
+      <div class="card hyp"><span class="h">H6</span><p><b>Stay updated.</b> Live traffic, chat with carpool buddies, notifications.</p></div>
+      <div class="card hyp"><span class="h">H7</span><p><b>Convenient matching.</b> Rides coordinated and matched by route and time.</p></div>
+      <div class="card hyp"><span class="h">H8</span><p><b>Reward sustainability.</b> Recognition based on carbon emissions saved.</p></div>
     </div>
     <div class="featcards">
       <div class="card fcard">
