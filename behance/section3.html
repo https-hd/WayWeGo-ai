@@ -201,6 +201,40 @@
   .ph{margin:22px 0 10px}
   .ph.fit{margin:20px 0 6px}
   .caption{margin-top:8px;margin-bottom:20px}
+
+  /* journey map (native experience arc) */
+  .jmap{margin:22px 0 10px;padding:24px}
+  .jm-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .jm-head b{font-size:16px;color:var(--maroon-dark);letter-spacing:-.01em}
+  .jm-stages{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:4px}
+  .jm-stage{border-radius:12px;padding:7px 10px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon-dark);background:var(--soft);border:1px solid var(--soft2);text-align:center}
+  .jm-stage.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .jm-arcwrap{position:relative;margin:2px 0 6px}
+  .jm-arcwrap svg{display:block;width:100%;height:118px}
+  .jm-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  .jm-moment{border-top:3px solid var(--maroon);padding-top:9px}
+  .jm-moment.green{border-top-color:var(--green)}
+  .jm-moment b{display:block;font-size:12.5px;color:var(--maroon-dark);letter-spacing:-.01em;line-height:1.3;margin-bottom:5px}
+  .jm-moment i{display:block;font-size:11.5px;color:#8a6f76;line-height:1.5}
+  .jm-moment i::before{content:"\201C";color:var(--maroon);font-weight:800}
+  .jm-moment i::after{content:"\201D";color:var(--maroon);font-weight:800}
+  .jm-insights{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .jm-insights .lbl{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .jm-insights span.chip{background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--maroon-dark);font-weight:600}
+  .jm-ops{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .jm-op{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  .jm-op .cat{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);background:#fdf6ec;border:1px solid #f5e3c8;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .jm-op p{font-size:12.5px;color:#5a4a4f;line-height:1.5;margin:0 0 9px}
+  .jm-op .became{font-size:12px;color:var(--green);font-weight:700;border-top:1px dashed var(--green-line);padding-top:8px}
+  .jm-op .became::before{content:"\2192  became ";color:var(--muted);font-weight:600}
+  @media (max-width:860px){
+    .jm-stages{grid-template-columns:1fr 1fr}
+    .jm-stage{grid-column:auto !important}
+    .jm-arcwrap{display:none}
+    .jm-grid{grid-template-columns:1fr 1fr}
+    .jm-moment{grid-column:auto !important}
+    .jm-ops{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -457,15 +491,71 @@
         <div class="ans"><b>Our answer</b>Eco impact made visible: carbon footprint saved, and reward points claimable as a free ride or other benefits.</div>
       </div>
     </div>
-    <div class="ph wide fit">
-      <img src="assets/journey-map.png" alt="Ethan's Carpooling Journey, the full journey map canvas" />
-      <div class="ph-fallback">
-        <b>Full journey map</b>
-        <span class="file">behance/assets/journey-map.png</span>
-        <span>Drop your complete journey map canvas here with this exact filename.</span>
+    <div class="jmap card">
+      <div class="jm-head"><span class="label green">Journey map</span><b>Ethan's day, from deciding to reflecting</b></div>
+      <div class="jm-stages">
+        <div class="jm-stage" style="grid-column:1 / span 1">Initiation</div>
+        <div class="jm-stage" style="grid-column:2 / span 2">Planning &amp; confirmation</div>
+        <div class="jm-stage green" style="grid-column:4 / span 3">Execution</div>
+        <div class="jm-stage green" style="grid-column:7 / span 2">Completion</div>
+      </div>
+      <div class="jm-arcwrap">
+        <svg viewBox="0 0 1000 118" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="jmfill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f9e0e2" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#fdf2f3" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M62.5,88 C105,93 145,96 187,96 C230,96 270,94 312,93 C355,92 400,80 437,64 C474,48 520,26 562,22 C604,18 650,58 687,68 C724,78 775,30 812,26 C849,22 900,24 937,22 L937,118 L62.5,118 Z" fill="url(#jmfill)" stroke="none"/>
+          <path d="M62.5,88 C105,93 145,96 187,96 C230,96 270,94 312,93 C355,92 400,80 437,64 C474,48 520,26 562,22 C604,18 650,58 687,68 C724,78 775,30 812,26 C849,22 900,24 937,22" fill="none" stroke="#8f2c3e" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#ffffff" stroke="#8f2c3e" stroke-width="2.5">
+            <circle cx="62.5" cy="88" r="8"/>
+            <circle cx="187" cy="96" r="8"/>
+            <circle cx="312" cy="93" r="8"/>
+            <circle cx="437" cy="64" r="8"/>
+            <circle cx="687" cy="68" r="8"/>
+            <circle cx="812" cy="26" r="8"/>
+            <circle cx="937" cy="22" r="8"/>
+          </g>
+          <circle cx="562" cy="22" r="9" fill="#b45309" stroke="#ffffff" stroke-width="2.5"/>
+          <text x="562" y="9" text-anchor="middle" font-size="13">&#9733;</text>
+          <text x="62.5" y="93" text-anchor="middle" font-size="12">&#128533;</text>
+          <text x="187" y="101" text-anchor="middle" font-size="12">&#128532;</text>
+          <text x="312" y="98" text-anchor="middle" font-size="12">&#128531;</text>
+          <text x="437" y="69" text-anchor="middle" font-size="12">&#128528;</text>
+          <text x="562" y="27" text-anchor="middle" font-size="12">&#128516;</text>
+          <text x="687" y="73" text-anchor="middle" font-size="12">&#128542;</text>
+          <text x="812" y="31" text-anchor="middle" font-size="12">&#128516;</text>
+          <text x="937" y="27" text-anchor="middle" font-size="12">&#128516;</text>
+        </svg>
+      </div>
+      <div class="jm-grid">
+        <div class="jm-moment"><b>Deciding to carpool</b><i>Considering different commuting options is confusing</i></div>
+        <div class="jm-moment"><b>Contacting friends</b><i>Coordinating schedules with commuting partners is so tiring</i></div>
+        <div class="jm-moment"><b>Planning routes &amp; timings</b><i>Pick up and drop offs need to be easy</i></div>
+        <div class="jm-moment"><b>Walking to the pickup</b><i>I get picked up 200m away, not even on the way to my drop off</i></div>
+        <div class="jm-moment green"><b>Enjoying the ride</b><i>I usually travel with my friends, we enjoy a lot</i></div>
+        <div class="jm-moment green"><b>Dropping off</b><i>My friend always drops me a little far from university</i></div>
+        <div class="jm-moment green"><b>Splitting costs</b><i>It feels good when I don't bear the entire traveling cost</i></div>
+        <div class="jm-moment green"><b>Reflecting on impact</b><i>I travel daily, contributing to reducing the vehicles on the road</i></div>
+      </div>
+      <div class="jm-insights">
+        <span class="lbl">What the map taught us</span>
+        <span class="chip">Finding people to carpool with is the first frustration</span>
+        <span class="chip">Matching timings and pickup points is the hardest part</span>
+        <span class="chip">The ride itself is loved: cheaper, greener, social</span>
+      </div>
+      <div class="jm-ops">
+        <div class="jm-op"><span class="cat">Market demand</span><p>One platform for every commute option, at timings users actually prefer.</p><div class="became">Search + Matches</div></div>
+        <div class="jm-op"><span class="cat">Finding partners</span><p>Partners matched on preferred travel route and final destination.</p><div class="became">Ranked matches</div></div>
+        <div class="jm-op"><span class="cat">Efficient routing</span><p>One route covering every pickup and drop-off, timed so everyone arrives on time.</p><div class="became">Interactive route map</div></div>
+        <div class="jm-op"><span class="cat">Walking rewards</span><p>Points for walking from your desired pickup spot to the shared one.</p><div class="became">Eco credits</div></div>
+        <div class="jm-op"><span class="cat">User preferences</span><p>Travel with people of similar preferences and personalities.</p><div class="became">Preferences &amp; profiles</div></div>
+        <div class="jm-op"><span class="cat">Expense splitting + visual rewards</span><p>A full expense breakdown from the driver, rewards for every shared mile and the carbon saved.</p><div class="became">Wallet + Impact dashboard</div></div>
       </div>
     </div>
-    <p class="caption">The full canvas from our board: a. scenario, b. research insights, c. experience, and d. opportunities. It showed where WayWeGo earns its place: <b>flexible commute options, finding partners, efficient routes, shared expenses, and rewards for the inconvenience</b>. Straight into the feature list.</p>
+    <p class="caption">The journey map, redrawn on the page itself: <b>eight moments across four stages</b>, Ethan's emotional arc in his own words, and the opportunities each moment earned. Nothing important lost, nothing decorative kept.</p>
   </section>
 
   <!-- Footer -->
