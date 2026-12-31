@@ -182,6 +182,7 @@
   .tm-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
   .tm-col{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
   ul.ol{padding:0;margin:0}
+  .tm-sub{font-size:11px;color:var(--muted);margin:-8px 0 12px}
   .tm-col h4{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px}
   .tm-col .ol li{position:relative;padding-left:34px;font-size:13.5px;color:#4a3a3f;line-height:1.55;margin-bottom:10px;list-style:none}
   .tm-col .ol li:last-child{margin-bottom:0}
@@ -328,31 +329,33 @@
       <div class="card sstep"><span class="n">4</span><b>Right participants</b><span>university students open to ride-sharing, riders and drivers both</span></div>
     </div>
     <div class="tmethod card">
-      <div class="tm-head"><span class="label">The method</span><b>How every session ran, and how notes became findings</b></div>
+      <div class="tm-head"><span class="label">The method</span><b>From the testing workbook, page for page</b></div>
       <div class="tm-grid">
         <div class="tm-col">
-          <h4>While observing</h4>
+          <h4>Conducting usability testing</h4>
+          <p class="tm-sub">Instructions on note-taking</p>
           <ul class="ol">
-            <li><span class="n">1</span><i>Build the template as a group:</i> scenarios and tasks as columns, so every member captures data for each objective.</li>
-            <li><span class="n">2</span><i>Notes after every session,</i> each member owning their own (2 tests per member). Always: (i) problems encountered, (ii) feedback or expressions, (iii) any other quantitative measure agreed as a group.</li>
+            <li><span class="n">1</span>Prepare the template as a group: scenarios and tasks as columns, so each member captures data for each objective.</li>
+            <li><span class="n">2</span>Capture notes after every session; each member owns their own (2 tests per member). Always: (i) problems encountered, (ii) feedback or expressions, (iii) any other quantitative measure agreed as a group.</li>
           </ul>
         </div>
         <div class="tm-col">
-          <h4>Turning notes into findings</h4>
+          <h4>Making sense of your findings</h4>
+          <p class="tm-sub">Instructions on analysing your data</p>
           <ul class="ol">
-            <li><span class="n">1</span>Synthesise the observations for every task individually.</li>
-            <li><span class="n">2</span>Compile problems per task, one row each, with how many participants hit it.</li>
-            <li><span class="n">3</span>Rate severity and priority as a group, agreed so every score can be justified.</li>
+            <li><span class="n">1</span>Synthesise the observations and data for every task individually.</li>
+            <li><span class="n">2</span>Compile the problems per task, one row each, with how many participants encountered it.</li>
+            <li><span class="n">3</span>Rate severity and priority; discuss and agree as a group so every score is justified.</li>
             <li><span class="n">4</span>Brainstorm all possible solutions; note design patterns already in use.</li>
-            <li><span class="n">5</span>Consolidate quantitative findings across sessions; mean, median or mode per metric.</li>
-            <li><span class="n">6</span>Write insights by comparing multiple sources of evidence.</li>
-            <li><span class="n">7</span>Visualise survey findings, question by question.</li>
-            <li><span class="n">8</span>Interpret the survey data: hypothesise, and state the source.</li>
+            <li><span class="n">5</span>Consolidate quantitative findings across sessions; which metrics need mean, median or mode.</li>
+            <li><span class="n">6</span>Capture insights by comparing multiple sources of information.</li>
+            <li><span class="n">7</span>Visualise survey findings question by question, with charts that communicate.</li>
+            <li><span class="n">8</span>Interpret the survey data: hypothesise, and describe the source.</li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="caption">Our testing method, from the workbook: <b>two note-taking rules</b> for every session, and the <b>eight-step pipeline</b> from raw notes to findings. The analysis table below follows it row for row.</p>
+    <p class="caption">The workbook's two pages: <b>how sessions were run</b>, and the <b>eight analysis steps</b> that turned notes into the findings below.</p>
   </section>
 
   <!-- Scenarios -->
@@ -426,14 +429,14 @@
       <div class="srow"><span class="lb">Used app confidently</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="val">80</span></div>
       <div class="srow worst"><span class="lb">Learning curve</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="val">40</span></div>
     </div>
-    <p class="caption">Agreement with the ten SUS statements, redrawn from the report's chart with <b>every value unchanged</b> (the original's y axis was mislabelled 20 to 100, corrected here). <b>Learning curve (40)</b> and <b>no technical help needed (60)</b> are the honest low points; app straightforwardness at 100.</p>
+    <p class="caption">Agreement with the ten SUS statements, every value unchanged from the report's chart. <b>Learning curve (40)</b> and <b>no technical help needed (60)</b> are the honest low points; app straightforwardness at 100.</p>
   </section>
 
   <!-- Struggles -->
   <section class="section">
     <div class="section-head">
       <div><span class="label">Analysis</span><h2>What users struggled with</h2></div>
-      <p>Notes compiled into analysis tables: each problem, how many hit it, how severe, and what to redesign.</p>
+      <p>From ten sessions of notes, straight to priorities.</p>
     </div>
     <div class="moment">
       <h3>A moment we kept</h3>
@@ -476,7 +479,7 @@
         <div class="ftr"><span class="id">T2-P1</span><span class="pb">Got confused with the transfer options</span><span class="pp">p1, p4, p9 &middot; <b>3/10</b></span><span class="sev l">Lowest</span></div>      </div>
       </div>
     </div>
-    <p class="caption">All <b>nineteen findings</b> from the five scenarios in one table, every row from the team's analysis boards with participant counts and the agreed priority. Redesign options for each row were brainstormed on the board and became the revised prototype's changes in Section 08.</p>
+    <p class="caption">All <b>nineteen findings</b> from the analysis boards, with participants and the agreed priority. The redesign options became Section 08's changes.</p>
 
   </section>
 
