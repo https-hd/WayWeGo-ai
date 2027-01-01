@@ -87,22 +87,31 @@
   .tl-main p{font-size:13.5px;color:#4a3a3f;line-height:1.5;margin:0}
   .tl-main .what{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--maroon-dark);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:4px 10px}
   .tl.green .tl-main .what{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
-  /* legal zigzag */
-  .legalv{padding:26px;margin:22px 0 10px}
-  .lg-head{display:flex;align-items:center;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+  /* legal roadmap: one line, notes above and below */
+  .legalv{padding:24px;margin:22px 0 10px}
+  .lg-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
   .lg-head b{font-size:18px;color:var(--maroon-dark);letter-spacing:-.01em}
-  .lg-done{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 16px}
-  .lg-done span{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);border:1px solid var(--green-line);color:#065f46;font-size:11.5px;font-weight:700;border-radius:999px;padding:7px 14px}
-  .lg-done svg{width:14px;height:14px;stroke:var(--green);fill:none;flex:0 0 14px}
-  .lg-wrap{position:relative;padding:10px 4px}
-  .lg-wrap::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:5px;border-radius:5px;background:#bcd9c7}
-  .lv-grid{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
-  .lvstep{display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;align-items:center;min-width:0}
-  .lvcap{background:linear-gradient(180deg,#a03a4c,var(--maroon));color:#fff;border-radius:26px 26px 9px 9px;padding:16px 10px;text-align:center;width:100%}
-  .lvstep.down .lvcap{border-radius:9px 9px 26px 26px}
-  .lvcap b{display:block;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;line-height:1.3}
-  .lvcap span{display:block;font-size:10.5px;color:#f3d3d8;margin-top:5px;line-height:1.4}
-  .lvchip{position:relative;z-index:1;background:#fff;border:1.5px solid var(--green-line);color:var(--green);font-size:10.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:5px 14px;text-transform:uppercase;box-shadow:0 0 0 6px #fff;white-space:nowrap}
+  .lg-count{margin-left:auto;display:flex;gap:8px}
+  .lg-count span{font-size:11px;font-weight:800;border-radius:999px;padding:6px 13px}
+  .lg-count .dn{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .lg-count .td{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .lgscroll{overflow-x:auto;padding-bottom:4px}
+  .lgline{position:relative;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:158px 44px 158px;column-gap:7px;min-width:980px}
+  .lgline::before{content:"";position:absolute;left:10px;right:10px;top:172px;height:5px;border-radius:5px;background:#bcd9c7}
+  .lnote{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;width:100%;min-width:0;box-sizing:border-box}
+  .lnote.up{grid-row:1;align-self:end}
+  .lnote.below{grid-row:3;align-self:start}
+  .lnote .st{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:800;letter-spacing:.09em;border-radius:999px;padding:3px 9px;margin-bottom:6px}
+  .lnote .st svg{width:10px;height:10px;stroke:#fff;fill:none}
+  .lnote.done{background:var(--green-soft);border-color:var(--green-line)}
+  .lnote.done .st{background:var(--green);color:#fff}
+  .lnote.done b{color:#065f46}
+  .lnote.todo .st{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .lnote b{display:block;font-size:10px;letter-spacing:.02em;text-transform:uppercase;line-height:1.3;color:var(--maroon-dark)}
+  .lnote span{display:block;font-size:9.5px;color:var(--muted);line-height:1.35;margin-top:3px}
+  .lnum{grid-row:2;align-self:center;justify-self:center;position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+  .lnum.done{background:var(--green);color:#fff}
+  .lnum.todo{background:#fff;border:3.5px solid var(--maroon);color:var(--maroon)}
 
   /* closing note */
   .closing{margin-top:18px;padding:26px 30px;border:1px solid var(--line);border-left:5px solid var(--maroon);border-radius:22px;background:linear-gradient(180deg,#fff,#fdf2f3)}
@@ -136,12 +145,7 @@
     .tl{grid-template-columns:1fr}
     .tl-side{flex-direction:row-reverse;align-items:center}
     .tlph{flex:1;min-height:84px}
-    .lg-wrap::before{display:none}
-    .lv-grid{grid-template-columns:repeat(4,1fr)}
-    .lvcap b{font-size:9.5px}
-    .lvcap span{font-size:8.5px}
-    .lvchip{font-size:9px;padding:3px 7px}
-    .lg-done span{font-size:10.5px}
+    .legalv{padding:16px}
     .hero h1{font-size:40px}
     .hero-grid{grid-template-columns:1fr}
     .hero-copy{padding:30px 24px}
@@ -234,25 +238,33 @@
       </div>
     </div>
     <div class="legalv card">
-      <div class="lg-head"><span class="label green">Legal roadmap</span><b>Already covered, and the seven steps ahead</b></div>
-      <div class="lg-done">
-        <span><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Code written &mdash; copyright protects it automatically</span>
-        <span><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>RTA Think Tank pitch presented</span>
-        <span><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Logo &amp; tagline ready to trademark</span>
+      <div class="lg-head"><span class="label green">Legal roadmap</span><b>From code to a legal launch, in order</b>
+        <div class="lg-count"><span class="dn">2 done</span><span class="td">7 to go</span></div>
       </div>
-      <div class="lg-wrap">
-        <div class="lv-grid">
-          <div class="lvstep up"><div class="lvcap"><b>Privacy &amp; data protection</b><span>consent for location and profile data, a privacy policy in the app</span></div><span class="lvchip">Step 1</span></div>
-          <div class="lvstep down"><span class="lvchip">Step 2</span><div class="lvcap"><b>Driver &amp; vehicle checks</b><span>licence, registration and insurance verified before every ride</span></div></div>
-          <div class="lvstep up"><div class="lvcap"><b>Insurance &amp; liability</b><span>passenger cover in shared trips, liability spelled out</span></div><span class="lvchip">Step 3</span></div>
-          <div class="lvstep down"><span class="lvchip">Step 4</span><div class="lvcap"><b>RTA permit &amp; collaboration</b><span>approval from RTA and the government to run the app in Dubai</span></div></div>
-          <div class="lvstep up"><div class="lvcap"><b>Pilot program</b><span>a limited trial run, collecting rider and driver feedback</span></div><span class="lvchip">Step 5</span></div>
-          <div class="lvstep down"><span class="lvchip">Step 6</span><div class="lvcap"><b>Trademark registration</b><span>register the logo and tagline once WayWeGo goes public</span></div></div>
-          <div class="lvstep up"><div class="lvcap"><b>User agreements</b><span>terms of use accepted by every rider and driver</span></div><span class="lvchip">Step 7</span></div>
+      <div class="lgscroll">
+        <div class="lgline">
+          <div class="lnote up done"><span class="st"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><b>Copyrightable elements</b><span>code, design &amp; content, protected automatically</span></div>
+          <div class="lnum done">1</div>
+          <div class="lnote below todo"><span class="st">To do</span><b>Privacy &amp; data protection</b><span>consent for location and profile data, a privacy policy in the app</span></div>
+          <div class="lnum todo">2</div>
+          <div class="lnote up todo"><span class="st">To do</span><b>Driver &amp; vehicle checks</b><span>licence, registration and insurance verified before every ride</span></div>
+          <div class="lnum todo">3</div>
+          <div class="lnote below done"><span class="st"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><b>Idea validation</b><span>presented to the RTA Think Tank</span></div>
+          <div class="lnum done">4</div>
+          <div class="lnote up todo"><span class="st">To do</span><b>Insurance &amp; liability</b><span>passenger cover in shared trips, liability spelled out</span></div>
+          <div class="lnum todo">5</div>
+          <div class="lnote below todo"><span class="st">To do</span><b>RTA permit &amp; collaboration</b><span>approval from RTA and the government to run the app in Dubai</span></div>
+          <div class="lnum todo">6</div>
+          <div class="lnote up todo"><span class="st">To do</span><b>User agreements</b><span>terms of use accepted by every rider and driver</span></div>
+          <div class="lnum todo">7</div>
+          <div class="lnote below todo"><span class="st">To do</span><b>Pilot program</b><span>a limited trial run, collecting rider and driver feedback</span></div>
+          <div class="lnum todo">8</div>
+          <div class="lnote up todo"><span class="st">To do</span><b>Trademark registration</b><span>register the logo and tagline once WayWeGo goes public</span></div>
+          <div class="lnum todo">9</div>
         </div>
       </div>
     </div>
-    <p class="caption">Already covered by the work so far, then the seven steps to run WayWeGo legally in Dubai.</p>
+    <p class="caption">Two steps already done, seven to go: the legal order from written code to a registered, permitted launch.</p>
 
     <div class="closing">
       <h3>What it meant</h3>
