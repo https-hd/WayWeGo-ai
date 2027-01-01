@@ -86,8 +86,23 @@
   .mech .m1 h3{color:var(--green)}
   .mech .m2 h3{color:var(--maroon)}
   .mech ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-  .mech li{display:flex;gap:10px;font-size:14.5px;color:#4a3a3f;line-height:1.5}
-  .mech li svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px}
+  /* impact page as icon tiles */
+  .impg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .impt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+  .impt.wide{grid-column:1/-1}
+  .impt .ic{width:30px;height:30px;border-radius:9px;background:var(--green-soft);display:grid;place-items:center}
+  .impt .ic svg{width:16px;height:16px;fill:none;stroke:var(--green)}
+  .impt b{font-size:12.5px;letter-spacing:-.01em;color:var(--maroon-dark);line-height:1.3}
+  .impt span{font-size:11px;color:var(--muted);line-height:1.4}
+  /* credits as a 3 step flow */
+  .cflow{display:flex;flex-direction:column}
+  .cstep{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+  .cstep .chip{flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+  .cstep .chip.g{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .cstep .chip.r{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .cstep p{margin:0;font-size:12.5px;color:#4a3a3f;line-height:1.35}
+  .carr{color:#9db8ab;font-weight:800;font-size:14px;line-height:1;padding:4px 0 4px 14px}
+  .cnote{font-size:10.5px;color:var(--muted);margin-top:8px}
   .bigfact{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .fact{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:center}
   .fact b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--maroon-dark)}
@@ -96,9 +111,17 @@
 
   /* concept -> shipped */
   .evolve{margin-top:18px;padding:24px 28px;border:1px solid var(--green-line);border-left:5px solid var(--green);border-radius:22px;background:linear-gradient(180deg,#fff,#ecfdf5)}
-  .evolve h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
-  .evolve p{font-size:15px;color:#3f4a44;line-height:1.55;max-width:780px}
-  .evolve p b{color:#065f46}
+  .evolve h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+  .evq{display:flex;align-items:stretch;gap:14px}
+  .evbox{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .evbox .tag{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:6px}
+  .evbox .tag.c{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .evbox .tag.s{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .evbox b{font-size:16.5px;color:#065f46;letter-spacing:-.01em;display:block;line-height:1.3}
+  .evbox span{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+  .evarr{align-self:center;font-size:20px;font-weight:800;color:var(--green);flex:0 0 auto}
+  .evline{font-size:12.5px;color:#3f4a44;margin-top:10px}
+  .evline b{color:#065f46}
 
   /* placeholders */
   .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:300px;border:1px solid #000}
@@ -128,6 +151,9 @@
     .hero-copy{padding:30px 24px}
     .hero-art{border-radius:0 0 28px 28px}
     .mech,.bigfact{grid-template-columns:1fr}
+    .impg{grid-template-columns:1fr 1fr}
+    .evq{flex-direction:column}
+    .evarr{transform:rotate(90deg);align-self:center}
     .section-head{flex-direction:column;align-items:flex-start}
     .section-head p{text-align:left}
     .topbar{flex-direction:column;align-items:flex-start}
@@ -206,22 +232,24 @@
     <div class="mech">
       <div class="card m m1">
         <h3>The Impact page: your contribution</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Total CO₂ saved across every completed carpool</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco XP levels: consistent carpooling levels you up</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Badges and ranks that mark your green milestones</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco-credit activity: earned, redeemed, restored</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Ride history: each trip's impact visible, not just felt</li>
-        </ul>
+        <div class="impg">
+          <div class="impt"><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.6A3.5 3.5 0 0 0 6.5 18h10.5z" stroke-width="2" stroke-linejoin="round"/></svg></span><b>CO₂ saved</b><span>total, across every completed carpool</span></div>
+          <div class="impt"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h6v6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Eco XP levels</b><span>consistent carpooling levels you up</span></div>
+          <div class="impt"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" stroke-width="2"/><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Badges &amp; ranks</b><span>your green milestones</span></div>
+          <div class="impt"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Credit activity</b><span>earned, redeemed, restored</span></div>
+          <div class="impt wide"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Ride history</b><span>each trip's impact visible, not just felt</span></div>
+        </div>
       </div>
       <div class="card m m2">
         <h3>Eco credits: green that pays back</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Earned automatically on every completed shared trip</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Redeemed against ride payments: credits become fares</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco XP rewards real estimated impact, not credit spending</li>
-          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Estimates use route distance, no inflated numbers</li>
-        </ul>
+        <div class="cflow">
+          <div class="cstep"><span class="chip g">Earn</span><p>credits land on every completed shared trip</p></div>
+          <div class="carr">&darr;</div>
+          <div class="cstep"><span class="chip r">Spend</span><p>credits offset ride payments, they become fares</p></div>
+          <div class="carr">&darr;</div>
+          <div class="cstep"><span class="chip g">Grow</span><p>XP rewards real impact, not credit spending</p></div>
+        </div>
+        <p class="cnote">Estimates come from route distance, no inflated numbers.</p>
         <div class="bigfact">
           <div class="fact g"><b>1 credit</b><span>per estimated kg of CO₂ saved</span></div>
           <div class="fact g"><b>0.12 kg</b><span>CO₂ estimated per shared kilometre</span></div>
@@ -231,7 +259,12 @@
     </div>
     <div class="evolve">
       <h3>Concept → shipped</h3>
-      <p>The original concept earned <b>points redeemed at 100 points = 1 AED</b>. The implemented app simplified the math so students feel it instantly: <b>1 eco credit per estimated kilogram of CO₂ saved, and 1 credit offsets AED 1</b> of a future ride payment. Same idea, carbon turned into currency, with numbers a commuter can do in their head.</p>
+      <div class="evq">
+        <div class="evbox"><span class="tag c">Concept</span><b>100 points = 1 AED</b><span>points redeemed against rides</span></div>
+        <div class="evarr">&rarr;</div>
+        <div class="evbox"><span class="tag s">Shipped</span><b>1 credit = 1 kg CO₂ = AED 1</b><span>one credit per estimated kilogram, spent on fares</span></div>
+      </div>
+      <p class="evline">Same idea: <b>carbon turned into currency</b>, with numbers a commuter can do in their head.</p>
     </div>
     <div class="ph fit">
       <img src="assets/eco-impact-screens.png" alt="Eco impact and rewards screens" />
