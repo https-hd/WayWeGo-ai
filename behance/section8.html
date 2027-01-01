@@ -128,8 +128,7 @@
     .changes{grid-template-columns:1fr}
     .principles{grid-template-columns:1fr}
     .dsc-row{grid-template-columns:1fr}
-    .dsc-link .darr{transform:rotate(-90deg)}
-    .dsn{max-width:280px}
+    .dsg{max-width:300px}
     .dsc .ip{max-width:280px}
     .dschain{display:none}
     .section-head{flex-direction:column;align-items:flex-start}
@@ -148,15 +147,17 @@
   .dsc-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
   .dsc-top .n{font-family:ui-monospace, Menlo, monospace;font-size:12px;font-weight:800;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:8px;padding:4px 10px}
   .dsc-top b{font-size:15.5px;color:var(--maroon-dark);letter-spacing:-.01em;flex:1;min-width:200px}
-  .dsc-row{display:grid;grid-template-columns:1fr 150px 1fr;gap:14px;align-items:center;justify-items:center}
+  .dsc-row{display:grid;grid-template-columns:1fr 252px 1fr;gap:14px;align-items:center;justify-items:center}
   .dsc .ip{max-width:250px}
-  .dsn{width:100%;max-width:250px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
-  .dsn img{width:100%;display:block}
-  .dsc-link{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:190px}
-  .dsc-link .tag{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .dsc-link .txt{font-size:12.5px;line-height:1.4;color:#4a3a3f;text-align:center}
-  .dsc-link .txt b{color:var(--maroon-dark)}
-  .dsc-link .darr{font-size:18px;font-weight:800;color:var(--maroon);line-height:1}
+  .dsg{width:100%;max-width:252px}
+  .dsg img{width:100%;display:block}
+  .dsc-link{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;width:100%;display:flex;flex-direction:column;gap:9px;box-sizing:border-box}
+  .dsc-link .row{display:flex;gap:9px;align-items:flex-start}
+  .dsc-link .chip{flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-top:2px;background:#fff;color:var(--muted);border:1px solid var(--line)}
+  .dsc-link .chip.a{background:var(--soft);color:var(--maroon);border-color:var(--soft2)}
+  .dsc-link .txt{font-size:12.5px;line-height:1.45;color:#4a3a3f}
+  .dsc-link .txt.b{color:var(--maroon-dark);font-weight:700}
+  .dsc-link .arr{color:var(--maroon);font-weight:800;font-size:15px;line-height:1;margin-left:2px}
   .dschain{display:flex;justify-content:center;padding:2px 0}
   /* iPhone 16 frames */
   .ip{position:relative;width:100%;aspect-ratio:393/852;background:#17171b;border-radius:46px;padding:8px;box-shadow:inset 0 0 0 2px #3d3d45,0 16px 34px rgba(30,12,18,.16);box-sizing:border-box}
@@ -286,8 +287,8 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">S2 &middot; T1</span><span class="who students">Students</span><b>Ride details, impossible to miss</b></div>
       <div class="dsc-row">
-        <div class="dsn"><img src="assets/figma-ride-details-screen.png" alt="Design of the ride details screen" /></div>
-        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">ride details buried at the bottom of the flow</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>route, fare and driver, all on one screen</b></span></div>
+        <div class="dsg"><img src="assets/figma-ride-details.png" alt="Design of the ride details screen" /></div>
+        <div class="dsc-link"><div class="row"><span class="chip">Design</span><span class="txt">route and buddies only, fare buried at the end of the flow</span></div><span class="arr">&darr;</span><div class="row"><span class="chip a">App</span><span class="txt b">map, fare and driver details together on one screen</span></div></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-ride-details.png" alt="Shipped app ride details screen" /></div></div>
       </div>
     </div>
@@ -295,8 +296,8 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">04</span><span class="who both">Both</span><b>Two worlds, not one toggle</b></div>
       <div class="dsc-row">
-        <div class="dsn"><img src="assets/figma-home-screen.png" alt="Design of the Home screen" /></div>
-        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">Ride and Drive as one toggle on the same screen</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>two separate buttons, wallet in the menu</b></span></div>
+        <div class="dsg"><img src="assets/figma-home.png" alt="Design of the Home screen" /></div>
+        <div class="dsc-link"><div class="row"><span class="chip">Design</span><span class="txt">Ride and Drive stacked as two cards on Home</span></div><span class="arr">&darr;</span><div class="row"><span class="chip a">App</span><span class="txt b">quick actions for both, wallet moved into the menu</span></div></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-home.png" alt="Shipped app Home screen" /></div></div>
       </div>
     </div>
@@ -304,8 +305,8 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">07</span><span class="who experts">Experts</span><b>Paying like it's this decade</b></div>
       <div class="dsc-row">
-        <div class="dsn"><img src="assets/figma-wallet-screen.png" alt="Design of the wallet top up screen" /></div>
-        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">type the full card details every time</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>card is saved, top up takes two taps</b></span></div>
+        <div class="dsg"><img src="assets/figma-wallet.png" alt="Design of the wallet top up screen" /></div>
+        <div class="dsc-link"><div class="row"><span class="chip">Design</span><span class="txt">type the full card number for every top up</span></div><span class="arr">&darr;</span><div class="row"><span class="chip a">App</span><span class="txt b">card stays saved, quick amount buttons</span></div></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-wallet.png" alt="Shipped app wallet screen" /></div></div>
       </div>
     </div>
@@ -313,8 +314,8 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">09-11</span><span class="who both">Both</span><b>Requests with a face</b></div>
       <div class="dsc-row">
-        <div class="dsn"><img src="assets/figma-requests-screen.png" alt="Design of the requests screen" /></div>
-        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">Accept / Decline hidden inside a pop-up</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>every request is a card: rider details, preference icons, both buttons</b></span></div>
+        <div class="dsg"><img src="assets/figma-requests.png" alt="Design of the requests screen" /></div>
+        <div class="dsc-link"><div class="row"><span class="chip">Design</span><span class="txt">one Accept button per rider, no decline option</span></div><span class="arr">&darr;</span><div class="row"><span class="chip a">App</span><span class="txt b">every request is a card with rider details, icons, Accept and Decline</span></div></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-requests.png" alt="Shipped app requests screen" /></div></div>
       </div>
     </div>
