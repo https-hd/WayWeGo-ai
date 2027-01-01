@@ -128,7 +128,8 @@
     .changes{grid-template-columns:1fr}
     .principles{grid-template-columns:1fr}
     .dsc-row{grid-template-columns:1fr}
-    .dsc-link svg{transform:rotate(90deg)}
+    .dsc-link .darr{transform:rotate(-90deg)}
+    .dsn{max-width:280px}
     .dsc .ip{max-width:280px}
     .dschain{display:none}
     .section-head{flex-direction:column;align-items:flex-start}
@@ -149,8 +150,13 @@
   .dsc-top b{font-size:15.5px;color:var(--maroon-dark);letter-spacing:-.01em;flex:1;min-width:200px}
   .dsc-row{display:grid;grid-template-columns:1fr 150px 1fr;gap:14px;align-items:center;justify-items:center}
   .dsc .ip{max-width:250px}
-  .dsc-link{display:flex;flex-direction:column;align-items:center;gap:9px}
-  .dsc-link .fx{font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4338ca,var(--maroon));border-radius:999px;padding:7px 13px;text-align:center;line-height:1.35}
+  .dsn{width:100%;max-width:250px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .dsn img{width:100%;display:block}
+  .dsc-link{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:190px}
+  .dsc-link .tag{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .dsc-link .txt{font-size:12.5px;line-height:1.4;color:#4a3a3f;text-align:center}
+  .dsc-link .txt b{color:var(--maroon-dark)}
+  .dsc-link .darr{font-size:18px;font-weight:800;color:var(--maroon);line-height:1}
   .dschain{display:flex;justify-content:center;padding:2px 0}
   /* iPhone 16 frames */
   .ip{position:relative;width:100%;aspect-ratio:393/852;background:#17171b;border-radius:46px;padding:8px;box-shadow:inset 0 0 0 2px #3d3d45,0 16px 34px rgba(30,12,18,.16);box-sizing:border-box}
@@ -280,8 +286,8 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">S2 &middot; T1</span><span class="who students">Students</span><b>Ride details, impossible to miss</b></div>
       <div class="dsc-row">
-        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-ride-details-screen.png" alt="Figma design of the ride details screen" /></div></div>
-        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><defs><linearGradient id="dsg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#8f2c3e"/></linearGradient></defs><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">8/10 couldn't find them &rarr; the full picture up front</span></div>
+        <div class="dsn"><img src="assets/figma-ride-details-screen.png" alt="Design of the ride details screen" /></div>
+        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">ride details buried at the bottom of the flow</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>route, fare and driver, all on one screen</b></span></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-ride-details.png" alt="Shipped app ride details screen" /></div></div>
       </div>
     </div>
@@ -289,8 +295,8 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">04</span><span class="who both">Both</span><b>Two worlds, not one toggle</b></div>
       <div class="dsc-row">
-        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-home-screen.png" alt="Figma design of the Home screen" /></div></div>
-        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">one Ride/Drive toggle &rarr; two separate widgets</span></div>
+        <div class="dsn"><img src="assets/figma-home-screen.png" alt="Design of the Home screen" /></div>
+        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">Ride and Drive as one toggle on the same screen</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>two separate buttons, wallet in the menu</b></span></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-home.png" alt="Shipped app Home screen" /></div></div>
       </div>
     </div>
@@ -298,8 +304,8 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">07</span><span class="who experts">Experts</span><b>Paying like it's this decade</b></div>
       <div class="dsc-row">
-        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-wallet-screen.png" alt="Figma design of the wallet top up screen" /></div></div>
-        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">long card form &rarr; saved card &amp; quick top-ups</span></div>
+        <div class="dsn"><img src="assets/figma-wallet-screen.png" alt="Design of the wallet top up screen" /></div>
+        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">type the full card details every time</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>card is saved, top up takes two taps</b></span></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-wallet.png" alt="Shipped app wallet screen" /></div></div>
       </div>
     </div>
@@ -307,12 +313,12 @@
     <div class="dsc card">
       <div class="dsc-top"><span class="n">09-11</span><span class="who both">Both</span><b>Requests with a face</b></div>
       <div class="dsc-row">
-        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-requests-screen.png" alt="Figma design of the requests screen" /></div></div>
-        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">pop-up &amp; text walls &rarr; buttons, faces &amp; icons</span></div>
+        <div class="dsn"><img src="assets/figma-requests-screen.png" alt="Design of the requests screen" /></div>
+        <div class="dsc-link"><span class="tag">In the design</span><span class="txt">Accept / Decline hidden inside a pop-up</span><span class="darr">&darr;</span><span class="tag">In the app</span><span class="txt"><b>every request is a card: rider details, preference icons, both buttons</b></span></div>
         <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-requests.png" alt="Shipped app requests screen" /></div></div>
       </div>
     </div>
-    <p class="caption">The Figma design and the shipped app, phone for phone: <b>each pair is one fix from the findings.</b></p>
+    <p class="caption">Design on the left, shipped app on the right. <b>Each card is one fix the testing pushed for.</b></p>
   </section>
 
   <!-- Pattern -->
