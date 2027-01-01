@@ -78,10 +78,10 @@
   .chg{padding:20px 22px}
   .chg .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .chg .n{font-size:15px;font-weight:800;color:var(--maroon)}
-  .chg .who{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
-  .chg .who.both{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
-  .chg .who.students{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
-  .chg .who.experts{background:#fff7ed;color:var(--amber);border:1px solid #fed7aa}
+  .chg .who,.dsc .who{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
+  .chg .who.both,.dsc .who.both{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .chg .who.students,.dsc .who.students{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .chg .who.experts,.dsc .who.experts{background:#fff7ed;color:var(--amber);border:1px solid #fed7aa}
   .chg b{display:block;font-size:15.5px;letter-spacing:-.015em;line-height:1.35;margin-bottom:8px}
   .chg .ba{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13.5px}
   .chg .was{color:var(--muted);text-decoration:line-through;text-decoration-color:#c98a93}
@@ -127,9 +127,10 @@
     .hero-art{border-radius:0 0 28px 28px}
     .changes{grid-template-columns:1fr}
     .principles{grid-template-columns:1fr}
-    .ds-pair{grid-template-columns:1fr}
-    .ds-arrow{transform:rotate(90deg)}
-    .ds-side img{height:auto;max-height:470px}
+    .dsc-row{grid-template-columns:1fr}
+    .dsc-link svg{transform:rotate(90deg)}
+    .dsc .ip{max-width:280px}
+    .dschain{display:none}
     .section-head{flex-direction:column;align-items:flex-start}
     .section-head p{text-align:left}
     .topbar{flex-direction:column;align-items:flex-start}
@@ -139,19 +140,25 @@
   .ph{margin:22px 0 10px}
   .ph.fit{margin:20px 0 6px}
   .caption{margin-top:8px;margin-bottom:20px}
-  /* designed vs shipped pairs */
-  .dsb{padding:20px;margin:22px 0 10px}
-  .ds-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-  .ds-head b{font-size:16px;color:var(--maroon-dark);letter-spacing:-.01em}
-  .ds-pair{display:grid;grid-template-columns:1fr 36px 1fr;gap:10px;align-items:center}
-  .ds-side{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0}
-  .ds-tag{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
-  .ds-tag.f{background:#eef2ff;color:#4338ca;border:1px solid #dbe3ff}
-  .ds-tag.a{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
-  .ds-side img{width:100%;height:470px;object-fit:contain;border-radius:10px;background:#fff}
-  .ds-arrow{color:#c98a94;font-size:20px;font-weight:800;text-align:center}
-  .ds-name{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 16px}
-  .ds-name b{color:var(--maroon-dark)}
+  /* designed vs shipped: one fix per card */
+  .ds-topline{display:flex;align-items:center;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+  .ds-topline b{font-size:16px;color:var(--maroon-dark);letter-spacing:-.01em}
+  .dsc{padding:20px;margin:0}
+  .dsc-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .dsc-top .n{font-family:ui-monospace, Menlo, monospace;font-size:12px;font-weight:800;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:8px;padding:4px 10px}
+  .dsc-top b{font-size:15.5px;color:var(--maroon-dark);letter-spacing:-.01em;flex:1;min-width:200px}
+  .dsc-row{display:grid;grid-template-columns:1fr 150px 1fr;gap:14px;align-items:center;justify-items:center}
+  .dsc .ip{max-width:250px}
+  .dsc-link{display:flex;flex-direction:column;align-items:center;gap:9px}
+  .dsc-link .fx{font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4338ca,var(--maroon));border-radius:999px;padding:7px 13px;text-align:center;line-height:1.35}
+  .dschain{display:flex;justify-content:center;padding:2px 0}
+  /* iPhone 16 frames */
+  .ip{position:relative;width:100%;aspect-ratio:393/852;background:#17171b;border-radius:46px;padding:8px;box-shadow:inset 0 0 0 2px #3d3d45,0 16px 34px rgba(30,12,18,.16);box-sizing:border-box}
+  .ip::before{content:"";position:absolute;left:-2px;top:150px;width:3px;height:62px;background:#2c2c33;border-radius:2px;box-shadow:0 82px 0 0 #2c2c33}
+  .ip::after{content:"";position:absolute;right:-2px;top:172px;width:3px;height:78px;background:#2c2c33;border-radius:2px}
+  .ip .isl{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:31%;height:20px;background:#0b0b0c;border-radius:999px;z-index:3}
+  .ip .scr{width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff}
+  .ip .scr img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -269,34 +276,43 @@
         <p>Expert A (T3): faster at a curb, no typing, no reading glasses needed.</p>
       </div>
     </div>
-    <div class="dsb card">
-      <div class="ds-head"><span class="label">Designed &rarr; shipped</span><b>The Figma screens, next to what shipped</b></div>
-      <div class="ds-pair">
-        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-home.png" alt="Figma design of the Home screen" /></div>
-        <div class="ds-arrow">&rarr;</div>
-        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-home.png" alt="Shipped app Home screen" /></div>
+    <div class="ds-topline"><span class="label">Designed &rarr; shipped</span><b>Four fixes, phone for phone</b></div>
+    <div class="dsc card">
+      <div class="dsc-top"><span class="n">S2 &middot; T1</span><span class="who students">Students</span><b>Ride details, impossible to miss</b></div>
+      <div class="dsc-row">
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-ride-details-screen.png" alt="Figma design of the ride details screen" /></div></div>
+        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><defs><linearGradient id="dsg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#8f2c3e"/></linearGradient></defs><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">8/10 couldn't find them &rarr; the full picture up front</span></div>
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-ride-details.png" alt="Shipped app ride details screen" /></div></div>
       </div>
-      <p class="ds-name"><b>Home</b> &middot; Ride and Drive as two separate widgets</p>
-      <div class="ds-pair">
-        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-requests.png" alt="Figma design of the Requests screen" /></div>
-        <div class="ds-arrow">&rarr;</div>
-        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-requests.png" alt="Shipped app Requests screen" /></div>
-      </div>
-      <p class="ds-name"><b>Requests</b> &middot; faces, preference icons, and buttons instead of a pop-up</p>
-      <div class="ds-pair">
-        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-wallet.png" alt="Figma design of the Wallet screen" /></div>
-        <div class="ds-arrow">&rarr;</div>
-        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-wallet.png" alt="Shipped app Wallet screen" /></div>
-      </div>
-      <p class="ds-name"><b>Wallet</b> &middot; balance, top up, transfer and history in one place</p>
-      <div class="ds-pair">
-        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-ride-details.png" alt="Figma design of the Ride details screen" /></div>
-        <div class="ds-arrow">&rarr;</div>
-        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-ride-details.png" alt="Shipped app Ride details screen" /></div>
-      </div>
-      <p class="ds-name"><b>Ride details</b> &middot; route map, carpool buddies, pickup and drop-off</p>
     </div>
-    <p class="caption">The Figma design next to the shipped app, four screens, side by side: <b>the design didn't get rebuilt, it got released.</b></p>
+    <div class="dschain"><svg width="20" height="44" viewBox="0 0 20 44"><path d="M10 0v34m0 0-6-6m6 6 6-6" stroke="#c98a94" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/></svg></div>
+    <div class="dsc card">
+      <div class="dsc-top"><span class="n">04</span><span class="who both">Both</span><b>Two worlds, not one toggle</b></div>
+      <div class="dsc-row">
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-home-screen.png" alt="Figma design of the Home screen" /></div></div>
+        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">one Ride/Drive toggle &rarr; two separate widgets</span></div>
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-home.png" alt="Shipped app Home screen" /></div></div>
+      </div>
+    </div>
+    <div class="dschain"><svg width="20" height="44" viewBox="0 0 20 44"><path d="M10 0v34m0 0-6-6m6 6 6-6" stroke="#c98a94" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/></svg></div>
+    <div class="dsc card">
+      <div class="dsc-top"><span class="n">07</span><span class="who experts">Experts</span><b>Paying like it's this decade</b></div>
+      <div class="dsc-row">
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-wallet-screen.png" alt="Figma design of the wallet top up screen" /></div></div>
+        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">long card form &rarr; saved card &amp; quick top-ups</span></div>
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-wallet.png" alt="Shipped app wallet screen" /></div></div>
+      </div>
+    </div>
+    <div class="dschain"><svg width="20" height="44" viewBox="0 0 20 44"><path d="M10 0v34m0 0-6-6m6 6 6-6" stroke="#c98a94" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/></svg></div>
+    <div class="dsc card">
+      <div class="dsc-top"><span class="n">09-11</span><span class="who both">Both</span><b>Requests with a face</b></div>
+      <div class="dsc-row">
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/figma-requests-screen.png" alt="Figma design of the requests screen" /></div></div>
+        <div class="dsc-link"><svg width="86" height="22" viewBox="0 0 86 22"><path d="M2 11h72m0 0-8-7m8 7-8 7" stroke="url(#dsg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fx">pop-up &amp; text walls &rarr; buttons, faces &amp; icons</span></div>
+        <div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-requests.png" alt="Shipped app requests screen" /></div></div>
+      </div>
+    </div>
+    <p class="caption">The Figma design and the shipped app, phone for phone: <b>each pair is one fix from the findings.</b></p>
   </section>
 
   <!-- Pattern -->

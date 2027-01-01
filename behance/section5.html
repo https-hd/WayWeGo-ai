@@ -148,6 +148,18 @@
   .ph{margin:22px 0 10px}
   .ph.fit{margin:20px 0 6px}
   .caption{margin-top:8px;margin-bottom:20px}
+  /* iPhone 16 frames */
+  .ip{position:relative;width:100%;aspect-ratio:393/852;background:#17171b;border-radius:46px;padding:8px;box-shadow:inset 0 0 0 2px #3d3d45,0 16px 34px rgba(30,12,18,.16);box-sizing:border-box}
+  .ip::before{content:"";position:absolute;left:-2px;top:150px;width:3px;height:62px;background:#2c2c33;border-radius:2px;box-shadow:0 82px 0 0 #2c2c33}
+  .ip::after{content:"";position:absolute;right:-2px;top:172px;width:3px;height:78px;background:#2c2c33;border-radius:2px}
+  .ip .isl{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:31%;height:20px;background:#0b0b0c;border-radius:999px;z-index:3}
+  .ip .scr{width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff}
+  .ip .scr img{width:100%;height:100%;object-fit:cover;display:block}
+  .appgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0 10px}
+  .appgrid.c3{grid-template-columns:repeat(3,1fr)}
+  .apc{display:flex;flex-direction:column;gap:9px;align-items:center;min-width:0}
+  .iplb{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  @media (max-width:860px){.appgrid{grid-template-columns:repeat(2,1fr)}}
   /* fidelity stack: the app row */
   .fid.app .tag{background:var(--maroon-dark);color:#fff}
 
@@ -160,7 +172,9 @@
   .ann-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .ann-title b{font-size:15.5px;color:var(--maroon-dark);letter-spacing:-.01em}
   .ann-stage{position:relative;height:742px;margin-top:10px}
-  .ann-phone{position:absolute;left:50%;top:14px;width:330px;transform:translateX(-50%);border-radius:26px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(45,16,24,.14);display:block;z-index:2}
+  .ann-fr{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:352px;padding:10px;background:#17171b;border-radius:50px;box-shadow:inset 0 0 0 2px #3d3d45,0 14px 34px rgba(45,16,24,.14);box-sizing:border-box;z-index:2}
+  .ann-fr .isl{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:88px;height:21px;background:#0b0b0c;border-radius:999px;z-index:3}
+  .ann-fr img{width:332px;display:block;border-radius:40px}
   .co{position:absolute;display:flex;align-items:center;gap:8px;z-index:3}
   .co.left{left:0;width:calc(50% - 165px)}
   .co.right{right:0;width:calc(50% - 165px);flex-direction:row-reverse}
@@ -170,7 +184,8 @@
   .co-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--maroon)}
   @media (max-width:860px){
     .ann-stage{height:auto;display:flex;flex-direction:column;gap:10px;padding:6px 0}
-    .ann-phone{position:static;transform:none;align-self:center;max-width:300px;width:100%}
+    .ann-fr{position:static;transform:none;align-self:center;width:322px}
+    .ann-fr img{width:302px}
     .co{position:static;width:auto;max-width:340px;align-self:center}
     .co.right{flex-direction:row}
     .co-line,.co-dot{display:none}
@@ -343,7 +358,7 @@
         <div class="co left" style="top:54%"><div class="co-chip">Wallet balance, one glance away</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co right" style="top:67%"><div class="co-chip">Upcoming trips, tap to manage</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co left" style="top:93%"><div class="co-chip">RIDE and DRIVE, one tap to start</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <img class="ann-phone" src="assets/app/app-home.png" alt="Home screen with feature callouts" />
+        <div class="ann-fr"><span class="isl"></span><img src="assets/app/app-home.png" alt="Home screen with feature callouts" /></div>
       </div>
     </div>
 
@@ -353,7 +368,7 @@
         <div class="co right" style="top:27%"><div class="co-chip">Interactive route map with live context</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co left" style="top:64%"><div class="co-chip">Fare per seat, upfront: AED 25.00</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co right" style="top:71%"><div class="co-chip">Seats left, live: 2 of 4</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <img class="ann-phone" src="assets/app/app-ride-details.png" alt="Ride details screen with feature callouts" />
+        <div class="ann-fr"><span class="isl"></span><img src="assets/app/app-ride-details.png" alt="Ride details screen with feature callouts" /></div>
       </div>
     </div>
 
@@ -364,7 +379,7 @@
         <div class="co right" style="top:24%"><div class="co-chip">Ride date, seats and status, restated</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co left" style="top:50%"><div class="co-chip">Driver, route and price per seat</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co right" style="top:58%"><div class="co-chip">Preference chips carried onto every result</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <img class="ann-phone" src="assets/app/app-matches.png" alt="Matches screen with feature callouts" />
+        <div class="ann-fr"><span class="isl"></span><img src="assets/app/app-matches.png" alt="Matches screen with feature callouts" /></div>
       </div>
     </div>
 
@@ -376,17 +391,19 @@
         <div class="co left" style="top:43%"><div class="co-chip">Eco credits, spendable on future rides</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co right" style="top:57%"><div class="co-chip">Eco XP quest, with level progress</div><div class="co-line"></div><div class="co-dot"></div></div>
         <div class="co left" style="top:78%"><div class="co-chip">Badges for milestones reached</div><div class="co-line"></div><div class="co-dot"></div></div>
-        <img class="ann-phone" src="assets/app/app-impact.png" alt="Eco impact screen with feature callouts" />
+        <div class="ann-fr"><span class="isl"></span><img src="assets/app/app-impact.png" alt="Eco impact screen with feature callouts" /></div>
       </div>
     </div>
 
-    <div class="ph wide fit">
-      <img src="assets/hifi-app-screens.png" alt="High-fidelity implemented app screens" />
-      <div class="ph-fallback">
-        <b>High-fi app screens</b>
-        <span class="file">behance/assets/hifi-app-screens.png</span>
-        <span>Drop your implemented-app screenshots here with this exact filename.</span>
-      </div>
+    <div class="appgrid">
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-home.png" alt="Shipped Home screen" /></div></div><span class="iplb">Home</span></div>
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-search.png" alt="Shipped Find a ride screen" /></div></div><span class="iplb">Find a ride</span></div>
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-matches.png" alt="Shipped Matches screen" /></div></div><span class="iplb">Matches</span></div>
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-requests.png" alt="Shipped Requests screen" /></div></div><span class="iplb">Requests</span></div>
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-ride-details.png" alt="Shipped Ride details screen" /></div></div><span class="iplb">Ride details</span></div>
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-wallet.png" alt="Shipped Wallet screen" /></div></div><span class="iplb">Wallet</span></div>
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-impact.png" alt="Shipped Eco impact screen" /></div></div><span class="iplb">Eco impact</span></div>
+      <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-driver-rides.png" alt="Shipped driver rides screen" /></div></div><span class="iplb">My drives</span></div>
     </div>
     <p class="caption">Eight screens from the shipped build: Home, search, matches, requests, ride details, wallet, eco impact, and driver ride management. <b>Tested at mid-fi, shipped as the app.</b></p>
   </section>
