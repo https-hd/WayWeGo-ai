@@ -95,10 +95,10 @@
   .lg-count span{font-size:11px;font-weight:800;border-radius:999px;padding:6px 13px}
   .lg-count .dn{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
   .lg-count .td{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
-  .lgscroll{overflow-x:auto;padding-bottom:4px}
-  .lgline{position:relative;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:158px 44px 158px;column-gap:7px;min-width:980px}
-  .lgline::before{content:"";position:absolute;left:10px;right:10px;top:172px;height:5px;border-radius:5px;background:#bcd9c7}
-  .lnote{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;width:100%;min-width:0;box-sizing:border-box}
+  .lgscroll{padding-bottom:4px}
+  .lgline{position:relative;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:132px 40px 132px;column-gap:7px}
+  .lgline::before{content:"";position:absolute;left:10px;right:10px;top:150px;height:5px;border-radius:5px;background:#bcd9c7}
+  .lnote{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;width:100%;height:100%;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
   .lnote.up{grid-row:1;align-self:end}
   .lnote.below{grid-row:3;align-self:start}
   .lnote .st{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:800;letter-spacing:.09em;border-radius:999px;padding:3px 9px;margin-bottom:6px}
@@ -146,6 +146,8 @@
     .tl-side{flex-direction:row-reverse;align-items:center}
     .tlph{flex:1;min-height:84px}
     .legalv{padding:16px}
+    .lgscroll{overflow-x:auto}
+    .lgline{min-width:900px}
     .hero h1{font-size:40px}
     .hero-grid{grid-template-columns:1fr}
     .hero-copy{padding:30px 24px}
@@ -243,24 +245,25 @@
       </div>
       <div class="lgscroll">
         <div class="lgline">
-          <div class="lnote up done"><span class="st"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><b>Copyrightable elements</b><span>code, design &amp; content, protected automatically</span></div>
-          <div class="lnum done">1</div>
-          <div class="lnote below todo"><span class="st">To do</span><b>Privacy &amp; data protection</b><span>consent for location and profile data, a privacy policy in the app</span></div>
-          <div class="lnum todo">2</div>
-          <div class="lnote up todo"><span class="st">To do</span><b>Driver &amp; vehicle checks</b><span>licence, registration and insurance verified before every ride</span></div>
-          <div class="lnum todo">3</div>
-          <div class="lnote below done"><span class="st"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><b>Idea validation</b><span>presented to the RTA Think Tank</span></div>
-          <div class="lnum done">4</div>
-          <div class="lnote up todo"><span class="st">To do</span><b>Insurance &amp; liability</b><span>passenger cover in shared trips, liability spelled out</span></div>
-          <div class="lnum todo">5</div>
-          <div class="lnote below todo"><span class="st">To do</span><b>RTA permit &amp; collaboration</b><span>approval from RTA and the government to run the app in Dubai</span></div>
-          <div class="lnum todo">6</div>
-          <div class="lnote up todo"><span class="st">To do</span><b>User agreements</b><span>terms of use accepted by every rider and driver</span></div>
-          <div class="lnum todo">7</div>
-          <div class="lnote below todo"><span class="st">To do</span><b>Pilot program</b><span>a limited trial run, collecting rider and driver feedback</span></div>
-          <div class="lnum todo">8</div>
-          <div class="lnote up todo"><span class="st">To do</span><b>Trademark registration</b><span>register the logo and tagline once WayWeGo goes public</span></div>
-          <div class="lnum todo">9</div>
+          <div class="lnote up done" style="grid-column:1"><span class="st"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><b>Copyrightable elements</b><span>code, design &amp; content, protected automatically</span></div>
+          <div class="lnum done" style="grid-column:1">1</div>
+          <div class="lnote below todo" style="grid-column:2"><span class="st">To do</span><b>Privacy &amp; data protection</b><span>consent for location data, a clear privacy policy</span></div>
+          <div class="lnum todo" style="grid-column:2">2</div>
+          <div class="lnote up todo" style="grid-column:3"><span class="st">To do</span><b>Driver &amp; vehicle checks</b><span>licence, registration and insurance verified</span></div>
+          <div class="lnum todo" style="grid-column:3">3</div>
+          <div class="lnote below done" style="grid-column:4"><span class="st"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><b>Idea validation</b><span>presented to the RTA Think Tank</span></div>
+          <div class="lnum done" style="grid-column:4">4</div>
+          <div class="lnote up todo" style="grid-column:5"><span class="st">To do</span><b>Insurance &amp; liability</b><span>passenger cover, liability spelled out</span></div>
+          <div class="lnum todo" style="grid-column:5">5</div>
+          <div class="lnote below todo" style="grid-column:6"><span class="st">To do</span><b>RTA permit &amp; collaboration</b><span>government approval to run the app in Dubai</span></div>
+          <div class="lnum todo" style="grid-column:6">6</div>
+          <div class="lnote up todo" style="grid-column:7"><span class="st">To do</span><b>User agreements</b><span>terms accepted by every rider and driver</span></div>
+          <div class="lnum todo" style="grid-column:7">7</div>
+          <div class="lnote below todo" style="grid-column:8"><span class="st">To do</span><b>Pilot program</b><span>a limited trial run with real feedback</span></div>
+          <div class="lnum todo" style="grid-column:8">8</div>
+          <div class="lnote up todo" style="grid-column:9"><span class="st">To do</span><b>Trademark registration</b><span>logo and tagline, once WayWeGo goes public</span></div>
+          <div class="lnum todo" style="grid-column:9">9</div>
+        </div>
         </div>
       </div>
     </div>
