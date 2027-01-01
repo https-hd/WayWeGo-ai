@@ -127,6 +127,9 @@
     .hero-art{border-radius:0 0 28px 28px}
     .changes{grid-template-columns:1fr}
     .principles{grid-template-columns:1fr}
+    .ds-pair{grid-template-columns:1fr}
+    .ds-arrow{transform:rotate(90deg)}
+    .ds-side img{height:auto;max-height:470px}
     .section-head{flex-direction:column;align-items:flex-start}
     .section-head p{text-align:left}
     .topbar{flex-direction:column;align-items:flex-start}
@@ -136,6 +139,19 @@
   .ph{margin:22px 0 10px}
   .ph.fit{margin:20px 0 6px}
   .caption{margin-top:8px;margin-bottom:20px}
+  /* designed vs shipped pairs */
+  .dsb{padding:20px;margin:22px 0 10px}
+  .ds-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .ds-head b{font-size:16px;color:var(--maroon-dark);letter-spacing:-.01em}
+  .ds-pair{display:grid;grid-template-columns:1fr 36px 1fr;gap:10px;align-items:center}
+  .ds-side{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0}
+  .ds-tag{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+  .ds-tag.f{background:#eef2ff;color:#4338ca;border:1px solid #dbe3ff}
+  .ds-tag.a{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .ds-side img{width:100%;height:470px;object-fit:contain;border-radius:10px;background:#fff}
+  .ds-arrow{color:#c98a94;font-size:20px;font-weight:800;text-align:center}
+  .ds-name{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 16px}
+  .ds-name b{color:var(--maroon-dark)}
 </style>
 </head>
 <body>
@@ -253,16 +269,34 @@
         <p>Expert A (T3): faster at a curb, no typing, no reading glasses needed.</p>
       </div>
     </div>
-    <div class="ph wide fit">
-      <img src="assets/revised-before-after.png" alt="Before and after screens of the revised prototype" />
-      <div class="ph-fallback">
-        <b>Before / After screens</b>
-        <span class="file">behance/assets/revised-before-after.png</span>
-        <span>Drop the same screens, before and after, here with this exact filename.</span>
+    <div class="dsb card">
+      <div class="ds-head"><span class="label">Designed &rarr; shipped</span><b>The Figma screens, next to what shipped</b></div>
+      <div class="ds-pair">
+        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-home.png" alt="Figma design of the Home screen" /></div>
+        <div class="ds-arrow">&rarr;</div>
+        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-home.png" alt="Shipped app Home screen" /></div>
       </div>
+      <p class="ds-name"><b>Home</b> &middot; Ride and Drive as two separate widgets</p>
+      <div class="ds-pair">
+        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-requests.png" alt="Figma design of the Requests screen" /></div>
+        <div class="ds-arrow">&rarr;</div>
+        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-requests.png" alt="Shipped app Requests screen" /></div>
+      </div>
+      <p class="ds-name"><b>Requests</b> &middot; faces, preference icons, and buttons instead of a pop-up</p>
+      <div class="ds-pair">
+        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-wallet.png" alt="Figma design of the Wallet screen" /></div>
+        <div class="ds-arrow">&rarr;</div>
+        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-wallet.png" alt="Shipped app Wallet screen" /></div>
+      </div>
+      <p class="ds-name"><b>Wallet</b> &middot; balance, top up, transfer and history in one place</p>
+      <div class="ds-pair">
+        <div class="ds-side"><span class="ds-tag f">Figma design</span><img src="assets/figma-ride-details.png" alt="Figma design of the Ride details screen" /></div>
+        <div class="ds-arrow">&rarr;</div>
+        <div class="ds-side"><span class="ds-tag a">Shipped app</span><img src="assets/app/app-ride-details.png" alt="Shipped app Ride details screen" /></div>
+      </div>
+      <p class="ds-name"><b>Ride details</b> &middot; route map, carpool buddies, pickup and drop-off</p>
     </div>
-    <p class="caption">Grey boards to shipped app: the requests review flow and the ride details screen, before and after.</p>
-    <p class="caption">The arrows tell the story: <b>pop-ups became states, text became pictures, extra steps disappeared.</b></p>
+    <p class="caption">The Figma design next to the shipped app, four screens, side by side: <b>the design didn't get rebuilt, it got released.</b></p>
   </section>
 
   <!-- Pattern -->
