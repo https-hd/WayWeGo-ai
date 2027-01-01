@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo · 08 Revised Prototype</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:26px}
+  .tally{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
+  .tally .row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px rgba(45,16,24,.08)}
+  .tally b{font-size:26px;letter-spacing:-.02em;color:var(--maroon)}
+  .tally div{flex:1}
+  .tally .row b{flex:0 0 auto}
+  .tally span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+  .tally .t{font-size:14px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+  .tally .green b{color:var(--green)}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* change cards */
+  .changes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .chg{padding:20px 22px}
+  .chg .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .chg .n{font-size:15px;font-weight:800;color:var(--maroon)}
+  .chg .who{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
+  .chg .who.both{background:var(--soft);color:var(--maroon);border:1px solid var(--soft2)}
+  .chg .who.students{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .chg .who.experts{background:#fff7ed;color:var(--amber);border:1px solid #fed7aa}
+  .chg b{display:block;font-size:15.5px;letter-spacing:-.015em;line-height:1.35;margin-bottom:8px}
+  .chg .ba{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13.5px}
+  .chg .was{color:var(--muted);text-decoration:line-through;text-decoration-color:#c98a93}
+  .chg .arr{color:var(--maroon);font-weight:800}
+  .chg .now{color:var(--maroon-dark);font-weight:700}
+  .chg p{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5}
+  .chg p b{display:inline;font-size:13px;color:var(--maroon-dark)}
+
+  /* placeholders */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:300px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .prin{padding:20px}
+  .prin .icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px}
+  .prin .icon svg{width:24px;height:24px}
+  .prin b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:4px}
+  .prin span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .changes{grid-template-columns:1fr}
+    .principles{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+
+  /* image and caption rhythm: small gap image to caption, clear gap before the next figure */
+  .ph{margin:22px 0 10px}
+  .ph.fit{margin:20px 0 6px}
+  .caption{margin-top:8px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Revised prototype · Before → After</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">08 &nbsp;·&nbsp; Revised Prototype</span>
+        <h1>Every flag became<br /><em>a fix.</em></h1>
+        <p>No defensiveness. Students and experts pointed at the same screens from different rooms, and twelve changes went straight back into the prototype.</p>
+        <div class="hero-meta">
+          <span>12 changes</span>
+          <span>Before → after</span>
+          <span>0 hunches</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="tally">
+          <div class="row"><b>10</b><div><span class="t">usability sessions</span><span>each one feeding the fix list</span></div></div>
+          <div class="row"><b>2</b><div><span class="t">expert walkthroughs</span><span>same screens, sharper lens</span></div></div>
+          <div class="row green"><b>12</b><div><span class="t">changes shipped</span><span>every one traceable to a flag</span></div></div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- The 12 changes -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">The Changes</span><h2>Twelve fixes, before → after</h2></div>
+      <p>Each tagged with who faced it: students, experts, or both agreeing.</p>
+    </div>
+    <div class="changes">
+      <div class="card chg">
+        <div class="top"><span class="n">01</span><span class="who both">Both</span></div>
+        <b>A button that admits its job</b>
+        <div class="ba"><span class="was">"Confirm"</span><span class="arr">→</span><span class="now">"Save My Preferences"</span></div>
+        <p>Users didn't know preferences were being saved (P1, P3 · S1T1; Expert A). The label now says <b>save as defaults</b>.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">02</span><span class="who experts">Experts</span></div>
+        <b>Where is your car, exactly?</b>
+        <div class="ba"><span class="was">No Emirate field</span><span class="arr">→</span><span class="now">Emirate added to car registration</span></div>
+        <p>Expert A: every similar platform asks it. Shown on the scanned-details confirmation too.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">03</span><span class="who experts">Experts</span></div>
+        <b>Sign up, then… sign in?</b>
+        <div class="ba"><span class="was">"Login" step</span><span class="arr">→</span><span class="now">"OK", straight to Home</span></div>
+        <p>Experts A &amp; B: why authenticate someone who just registered? Home, immediately.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">04</span><span class="who both">Both</span></div>
+        <b>Two worlds, not one toggle</b>
+        <div class="ba"><span class="was">Ride / Drive toggle</span><span class="arr">→</span><span class="now">Two separate widgets on Home</span></div>
+        <p>Four participants (P1, P6, P8, P9 · S1T3) plus both experts read it as a screen switch. Separate widgets, separate jobs.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">05</span><span class="who experts">Experts</span></div>
+        <b>The wallet moves house</b>
+        <div class="ba"><span class="was">On the Home screen</span><span class="arr">→</span><span class="now">One tap in the menu</span></div>
+        <p>Both experts looked in the hamburger menu first. Wallets live in menus, so it moved.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">06</span><span class="who both">Both</span></div>
+        <b>Toggle, don't edit</b>
+        <div class="ba"><span class="was">Edit button</span><span class="arr">→</span><span class="now">Chips switch directly</span></div>
+        <p>Seven of ten participants missed Edit entirely (p1, p2, p3, p4, p5, p7, p9), straight from the S1 analysis tables. The "wrong" way was faster, so it became the right way.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">07</span><span class="who experts">Experts</span></div>
+        <b>Paying like it's this decade</b>
+        <div class="ba"><span class="was">Long card forms</span><span class="arr">→</span><span class="now">Apple Pay + Google Pay, default card, last 4 digits</span></div>
+        <p>Experts A &amp; B: faster top-ups, and no full card number ever on screen.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">08</span><span class="who both">Both</span></div>
+        <b>Matches you can judge at a glance</b>
+        <div class="ba"><span class="was">Text list, declined rides shown</span><span class="arr">→</span><span class="now">Car photo, preference icons, map, declined hidden</span></div>
+        <p>Expert A wanted visual matches; Expert B wanted "Send" to confirm instantly. Both shipped.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">09</span><span class="who both">Both</span></div>
+        <b>A state, not a pop-up</b>
+        <div class="ba"><span class="was">"Request Sent" dialog</span><span class="arr">→</span><span class="now">Button switches state instantly</span></div>
+        <p>The pop-up demanded a second click and the button never changed (P3 · S3T4; P1 · S1T5; both experts). One tap, visible confirmation.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">10</span><span class="who both">Both</span></div>
+        <b>Requests with a face</b>
+        <div class="ba"><span class="was">Paragraphs of text</span><span class="arr">→</span><span class="now">Preference icons + car photo</span></div>
+        <p>P1, P3, P9, P10 skimmed past the text. Now the decision is visual.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">11</span><span class="who experts">Experts</span></div>
+        <b>Decisions deserve buttons</b>
+        <div class="ba"><span class="was">Accept / Decline pop-up</span><span class="arr">→</span><span class="now">Two separate buttons + colour change</span></div>
+        <p>Expert A wanted the overlay gone; Expert B wanted visible feedback. Both implemented.</p>
+      </div>
+      <div class="card chg">
+        <div class="top"><span class="n">12</span><span class="who experts">Experts</span></div>
+        <b>QR kills the OTP</b>
+        <div class="ba"><span class="was">Type a one-time code</span><span class="arr">→</span><span class="now">Rider shows QR, driver scans</span></div>
+        <p>Expert A (T3): faster at a curb, no typing, no reading glasses needed.</p>
+      </div>
+    </div>
+    <div class="ph wide fit">
+      <img src="assets/revised-before-after.png" alt="Before and after screens of the revised prototype" />
+      <div class="ph-fallback">
+        <b>Before / After screens</b>
+        <span class="file">behance/assets/revised-before-after.png</span>
+        <span>Drop the same screens, before and after, here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">Grey boards to shipped app: the requests review flow and the ride details screen, before and after.</p>
+    <p class="caption">The arrows tell the story: <b>pop-ups became states, text became pictures, extra steps disappeared.</b></p>
+  </section>
+
+  <!-- Pattern -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label green">The Pattern</span><h2>Three principles the fixes reveal</h2></div>
+      <p>Twelve changes look like a list. Read together, they're a philosophy.</p>
+    </div>
+    <div class="principles">
+      <div class="card prin">
+        <div class="icon" style="background:var(--soft)"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6" stroke="#8f2c3e" stroke-width="2"/><path d="m14.5 14.5 5 5" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <b>Show, don't ask</b><span>Pop-ups became states. Text became pictures. The interface now answers before the user has to.</span>
+      </div>
+      <div class="card prin">
+        <div class="icon" style="background:var(--soft)"><svg viewBox="0 0 24 24" fill="none"><path d="M13 3 5 13h5l-1 8 8-10h-5l1-8Z" stroke="#8f2c3e" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <b>Fewer taps everywhere</b><span>Sign-up lands on Home. Toggles toggle. QR replaces typing. Every removed step was a win.</span>
+      </div>
+      <div class="card prin">
+        <div class="icon" style="background:var(--green-soft)"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#047857" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#047857" stroke-width="2"/></svg></div>
+        <b>Trust lives in details</b><span>An Emirate field. Last 4 digits only. A QR. Small things that make strangers feel safe.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>Twelve changes, zero hunches.</strong><span>Next: the loop that pays you back, sustainability built into the product.</span></div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
+</body>
+</html>

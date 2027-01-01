@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo · 09 Sustainable Solution</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:26px}
+  .loop{width:100%;max-width:360px;display:flex;flex-direction:column;gap:0}
+  .loop .step{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 18px;box-shadow:0 8px 20px rgba(45,16,24,.08)}
+  .loop .step b{flex:1;font-size:14.5px;color:var(--ink);letter-spacing:-.01em}
+  .loop .step .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 38px}
+  .loop .step .ic svg{width:22px;height:22px}
+  .loop .down{align-self:center;color:var(--green);font-weight:800;font-size:15px;padding:3px 0}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* loop strip */
+  .loopstrip{margin-top:18px;border-radius:22px;background:linear-gradient(135deg,#4e1220,#761f31);color:#fff;padding:24px 22px;box-shadow:0 14px 34px rgba(78,18,32,.18);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .loopstrip .lstep{text-align:center;flex:1;min-width:130px}
+  .loopstrip .lstep b{display:block;font-size:16px;letter-spacing:-.01em}
+  .loopstrip .lstep span{font-size:11.5px;color:rgba(255,255,255,.65)}
+  .loopstrip .la{color:#6ee7b7;font-weight:800;font-size:18px;flex:0 0 auto}
+  .loopstrip .lhead{flex-basis:100%;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:4px}
+
+  /* mechanics */
+  .mech{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mech .m{padding:24px}
+  .mech h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .mech .m1 h3{color:var(--green)}
+  .mech .m2 h3{color:var(--maroon)}
+  .mech ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .mech li{display:flex;gap:10px;font-size:14.5px;color:#4a3a3f;line-height:1.5}
+  .mech li svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px}
+  .bigfact{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .fact{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:center}
+  .fact b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .fact span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+  .fact.g b{color:var(--green)}
+
+  /* concept -> shipped */
+  .evolve{margin-top:18px;padding:24px 28px;border:1px solid var(--green-line);border-left:5px solid var(--green);border-radius:22px;background:linear-gradient(180deg,#fff,#ecfdf5)}
+  .evolve h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+  .evolve p{font-size:15px;color:#3f4a44;line-height:1.55;max-width:780px}
+  .evolve p b{color:#065f46}
+
+  /* placeholders */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:300px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .mech,.bigfact{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+
+  /* image and caption rhythm: small gap image to caption, clear gap before the next figure */
+  .ph{margin:22px 0 10px}
+  .ph.fit{margin:20px 0 6px}
+  .caption{margin-top:8px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Sustainable solution · Eco credits</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">09 &nbsp;·&nbsp; Sustainable Solution</span>
+        <h1>Share. Save.<br /><em>Earn. Repeat.</em></h1>
+        <p>Sustainability isn't a slogan bolted onto WayWeGo. It's the product loop. Every shared trip saves carbon, carbon earns credits, and credits pay for the next ride.</p>
+        <div class="hero-meta">
+          <span>Impact page</span>
+          <span>Eco credits</span>
+          <span>Eco XP &amp; badges</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="loop">
+          <div class="step"><span class="ic" style="background:var(--soft)"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="11" rx="3" fill="#8f2c3e"/><path d="M8 8 12 3l4 5" stroke="#8f2c3e" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span><b>Share a ride</b></div>
+          <span class="down">↓</span>
+          <div class="step"><span class="ic" style="background:var(--soft)"><svg viewBox="0 0 24 24" fill="none"><path d="M17 6c-4 0-9 2-9 9 0 2 .6 3.6 1.5 4.6C10.7 17 13 15 17 14c-4 3-5.5 5-6 8 6 .5 11-3.5 11-9 0-4-2.5-7-5-7Z" fill="#047857"/></svg></span><b>Save CO₂</b></div>
+          <span class="down">↓</span>
+          <div class="step"><span class="ic" style="background:var(--green-soft)"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#047857" stroke-width="2"/><path d="M12 8v8M9.5 10h5M9.5 14h5" stroke="#047857" stroke-width="2" stroke-linecap="round"/></svg></span><b>Earn eco credits</b></div>
+          <span class="down">↓</span>
+          <div class="step"><span class="ic" style="background:var(--green-soft)"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17l4-8 4 5 3-6 5 9" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Ride for less</b></div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- The loop -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label green">The Loop</span><h2>The strategy is the loop itself</h2></div>
+      <p>Share a ride → save CO₂ → earn credits → ride for less → share again.</p>
+    </div>
+    <div class="loopstrip">
+      <span class="lhead">The sustainable product loop</span>
+      <div class="lstep"><b>Share</b><span>a ride with three empty seats</span></div>
+      <span class="la">→</span>
+      <div class="lstep"><b>Save</b><span>CO₂ every shared kilometre</span></div>
+      <span class="la">→</span>
+      <div class="lstep"><b>Earn</b><span>eco credits automatically</span></div>
+      <span class="la">→</span>
+      <div class="lstep"><b>Redeem</b><span>credits offset ride payments</span></div>
+      <span class="la">↻</span>
+    </div>
+  </section>
+
+  <!-- Mechanics -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">How It Works</span><h2>Impact you can see, credits you can spend</h2></div>
+      <p>Built as two connected surfaces in the app: the Impact page and the wallet.</p>
+    </div>
+    <div class="mech">
+      <div class="card m m1">
+        <h3>The Impact page: your contribution</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Total CO₂ saved across every completed carpool</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco XP levels: consistent carpooling levels you up</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Badges and ranks that mark your green milestones</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco-credit activity: earned, redeemed, restored</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Ride history: each trip's impact visible, not just felt</li>
+        </ul>
+      </div>
+      <div class="card m m2">
+        <h3>Eco credits: green that pays back</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Earned automatically on every completed shared trip</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Redeemed against ride payments: credits become fares</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco XP rewards real estimated impact, not credit spending</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Estimates use route distance, no inflated numbers</li>
+        </ul>
+        <div class="bigfact">
+          <div class="fact g"><b>1 credit</b><span>per estimated kg of CO₂ saved</span></div>
+          <div class="fact g"><b>0.12 kg</b><span>CO₂ estimated per shared kilometre</span></div>
+          <div class="fact"><b>1 credit</b><span>offsets AED 1 of a ride payment</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="evolve">
+      <h3>Concept → shipped</h3>
+      <p>The original concept earned <b>points redeemed at 100 points = 1 AED</b>. The implemented app simplified the math so students feel it instantly: <b>1 eco credit per estimated kilogram of CO₂ saved, and 1 credit offsets AED 1</b> of a future ride payment. Same idea, carbon turned into currency, with numbers a commuter can do in their head.</p>
+    </div>
+    <div class="ph fit">
+      <img src="assets/eco-impact-screens.png" alt="Eco impact and rewards screens" />
+      <div class="ph-fallback">
+        <b>Impact &amp; rewards screens</b>
+        <span class="file">behance/assets/eco-impact-screens.png</span>
+        <span>Drop your Impact / eco-credit screens here with this exact filename.</span>
+      </div>
+    </div>
+    <p class="caption">Your eco impact, live in the app: CO₂ saved, eco credits banked, and the Carbon Cruiser quest. The dashboard keeps the number one glance away.</p>
+    <p class="caption">The loop is the strategy: <b>every journey ends with a visible impact, and pays for the next one.</b></p>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>The loop that pays you back.</strong><span>Next: taking WayWeGo beyond the classroom and into competitions.</span></div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo · 02 Research</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:rgba(255,255,255,.96);display:grid;place-items:center;padding:24px}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px 13px;box-shadow:0 6px 16px rgba(45,16,24,.06)}
+  .mini svg{width:20px;height:20px;margin-bottom:9px}
+  .mini b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+  .mini span{font-size:12px;color:var(--muted)}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* research process */
+  .process{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{padding:22px;position:relative;overflow:hidden}
+  .step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--maroon)}
+  .step.green::before{background:var(--green)}
+  .step .num{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--maroon);text-transform:uppercase}
+  .step.green .num{color:var(--green)}
+  .step .icon{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center;margin:12px 0}
+  .step.green .icon{background:var(--green-soft)}
+  .step .icon svg{width:24px;height:24px}
+  .step h3{font-size:16.5px;letter-spacing:-.015em;margin-bottom:6px;line-height:1.3}
+  .step p{font-size:13.5px;color:#5a4a4f;line-height:1.55}
+
+  /* stats band */
+  .stats{margin-top:18px;border-radius:22px;background:linear-gradient(135deg,#4e1220,#761f31);color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:26px 16px;text-align:center;box-shadow:0 14px 34px rgba(78,18,32,.18)}
+  .stats b{display:block;font-size:32px;letter-spacing:-.02em}
+  .stats span{font-size:12.5px;color:rgba(255,255,255,.75)}
+
+  /* what we heard */
+  .quote{margin-top:18px;padding:26px 30px;border:1px solid var(--line);border-left:5px solid var(--maroon);border-radius:22px;background:linear-gradient(180deg,#fff,#fdf2f3)}
+  .quote h3{font-size:20px;letter-spacing:-.02em;line-height:1.4;max-width:680px;color:var(--maroon-dark)}
+  .heard{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin-top:18px}
+  .heard div{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#4a3a3f}
+  .heard svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px}
+
+  /* findings to features */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .feat{padding:18px}
+  .feat .src{font-size:12px;font-weight:700;color:var(--muted)}
+  .feat .arr{display:block;margin:4px 0;color:var(--maroon);font-weight:800;font-size:15px}
+  .feat b{display:block;font-size:15.5px;letter-spacing:-.01em;color:var(--maroon-dark);line-height:1.3}
+  .feat .tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px;background:var(--soft);color:var(--maroon)}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .process{grid-template-columns:1fr}
+    .features{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .heard{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+  /* evidence frames */
+  .ph{position:relative;border-radius:22px;overflow:hidden;background:#101010;display:grid;place-items:center;min-height:230px;border:1px solid #000}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .ph img.missing{display:none}
+  .ph-fallback{z-index:1;text-align:center;color:#fff;padding:26px}
+  .ph-fallback b{display:block;font-size:16.5px;letter-spacing:-.01em}
+  .ph-fallback .file{display:inline-block;margin-top:12px;font-family:ui-monospace, Menlo, monospace;font-size:12.5px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,.9)}
+  .ph-fallback span{display:block;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.55)}
+  .ph.wide{min-height:300px}
+  .ph.fit{min-height:0;display:block;background:#fff;border-color:var(--line)}
+  .ph.fit img{position:relative;z-index:2;width:100%;height:auto;object-fit:contain}
+  .ph.fit .ph-fallback{position:absolute;inset:0;z-index:0}
+  .ph.fit .ph-fallback b{color:var(--maroon-dark)}
+  .ph.fit .ph-fallback .file{background:var(--soft);border-color:var(--soft2);color:var(--maroon-dark)}
+  .ph.fit .ph-fallback span{color:#8a6f76}
+  .caption{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
+  .caption b{color:var(--maroon-dark)}
+
+  /* fishbone (native) */
+  .fish{padding:24px;position:relative}
+  .fish-canvas{position:relative;padding:0 190px 0 6px}
+  .fish-spine{position:absolute;left:0;right:172px;top:50%;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--soft2),var(--maroon));transform:translateY(-50%)}
+  .fish-spine::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border-left:12px solid var(--maroon);border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .fish-result{position:absolute;right:0;top:50%;transform:translateY(-50%);width:172px;background:var(--maroon-dark);color:#fff;border-radius:16px;padding:14px;text-align:center}
+  .fish-result b{display:block;font-size:15.5px;letter-spacing:-.01em;line-height:1.25}
+  .fish-result span{display:block;margin-top:6px;font-size:11px;color:rgba(255,255,255,.75);line-height:1.35}
+  .fish-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+  .fish-row.top{margin-bottom:58px}
+  .fish-row.bot{margin-top:58px}
+  .fam{position:relative;background:var(--soft);border:1px solid var(--soft2);border-radius:16px;padding:13px 15px}
+  .fish-row.top .fam::after{content:"";position:absolute;left:50%;bottom:-58px;width:3px;height:58px;background:linear-gradient(180deg,var(--soft2),var(--maroon));transform:translateX(-50%) skewX(14deg)}
+  .fish-row.bot .fam::before{content:"";position:absolute;left:50%;top:-58px;width:3px;height:58px;background:linear-gradient(0deg,var(--soft2),var(--maroon));transform:translateX(-50%) skewX(-14deg)}
+  .fam b{display:block;font-size:14.5px;color:var(--maroon-dark);letter-spacing:-.01em;margin-bottom:7px}
+  .fam ul{list-style:none}
+  .fam li{position:relative;padding-left:16px;font-size:12.5px;color:#5a4a4f;line-height:1.5}
+  .fam li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:2px;background:var(--maroon);opacity:.55}
+
+  /* data analysis flow (native flowchart) */
+  .dflow{padding:22px}
+  .df-canvas{position:relative;height:560px}
+  .df-svg{position:absolute;inset:0;width:100%;height:100%}
+  .dfbox{position:absolute;background:var(--soft);border:1px solid var(--soft2);border-radius:14px;display:grid;place-items:center;padding:8px 12px;font-size:12.5px;color:#5a4a4f;text-align:center;line-height:1.45}
+  .dfbox.hub{background:var(--maroon);border-color:var(--maroon);color:#fff;font-weight:700;font-size:14px;letter-spacing:-.01em}
+  .dfbox.fin{background:var(--maroon-dark);border-color:var(--maroon-dark);color:#fff;font-weight:700;font-size:14px;letter-spacing:-.01em}
+  .dfbox.fin span{display:block;font-weight:400;font-size:11px;color:rgba(255,255,255,.75);margin-top:3px}
+  .dv{display:none;text-align:center;color:var(--maroon);font-weight:800;font-size:16px;margin:6px 0}
+
+  @media (max-width:860px){
+    .fish-canvas{padding:0}
+    .fish-spine{display:none}
+    .fish-result{position:static;transform:none;width:auto;margin-top:14px}
+    .fish-row{grid-template-columns:1fr}
+    .fish-row.top{margin-bottom:12px}
+    .fish-row.bot{margin-top:12px}
+    .fish-row.top .fam::after,.fish-row.bot .fam::before{display:none}
+    .df-canvas{height:auto}
+    .df-svg{display:none}
+    .dfbox{position:static;width:100%;margin:6px 0}
+    .dv{display:block}
+  }
+
+
+  /* image and caption rhythm: small gap image to caption, clear gap before the next figure */
+  .ph{margin:22px 0 10px}
+  .ph.fit{margin:20px 0 6px}
+  .caption{margin-top:8px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Research · Listening first</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">02 &nbsp;·&nbsp; Research</span>
+        <h1>We didn't guess.<br /><em>We listened.</em></h1>
+        <p>Before designing a single screen, we ran six research steps, from a fishbone of congestion causes to surveys, interviews, and a heuristics review of existing apps.</p>
+        <div class="hero-meta">
+          <span>Microsoft Teams</span>
+          <span>Miro boards</span>
+          <span>SurveyMonkey</span>
+          <span>Excel</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="mini-grid">
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#8f2c3e" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round"/></svg>
+            <b>50-response survey</b><span>Quantitative data</span>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H9l-5 4V5Z" stroke="#8f2c3e" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round"/></svg>
+            <b>10 interviews</b><span>Qualitative depth</span>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#047857" stroke-width="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke="#047857" stroke-width="1.6"/></svg>
+            <b>Excel clustering</b><span>Patterns in data</span>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6" stroke="#047857" stroke-width="2"/><path d="m14.5 14.5 5 5" stroke="#047857" stroke-width="2" stroke-linecap="round"/></svg>
+            <b>App heuristics</b><span>Existing solutions</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Research process -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Research Process</span><h2>How the research ran</h2></div>
+      <p>Six steps, from a raw problem to design requirements.</p>
+    </div>
+    <div class="process">
+      <article class="card step">
+        <span class="num">Step 01 · Challenge brainstorm</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#8f2c3e" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#8f2c3e"/></svg></div>
+        <h3>Choosing the challenge</h3>
+        <p>Chose 1 of 5 design challenges, then formed a group of five with complementary skills: thinking, designing, analysing, UX/UI. Design analysis and UX/UI collaboration ran on Microsoft Teams and Miro boards.</p>
+      </article>
+      <article class="card step">
+        <span class="num">Step 02 · Fishbone diagram</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 18 4M9 4h9v9M9 9h4M6 13h4M13 13l5 5M13 18h6" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Mapping root causes</h3>
+        <p>Mapped the root causes of UAE traffic congestion across six factor families: tourists, public transport, environment, population, live traffic updates, and parking. Causes, not symptoms.</p>
+      </article>
+      <article class="card step">
+        <span class="num">Step 03 · Heuristics evaluation</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6" stroke="#8f2c3e" stroke-width="2"/><path d="m14.5 14.5 5 5" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Studying existing apps</h3>
+        <p>Evaluated existing transport apps: what works (booking, payments, ratings) and what's missing (comfort, schedule control, full sustainability rewards).</p>
+      </article>
+      <article class="card step green">
+        <span class="num">Step 04 · Survey: 50 responses</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#047857" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#047857" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Asking the many</h3>
+        <p>Research questions shared via SurveyMonkey and answered by international university students. Quantitative clustering in Excel revealed cost and preference patterns.</p>
+      </article>
+      <article class="card step green">
+        <span class="num">Step 05 · Interviews: 10 students</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H9l-5 4V5Z" stroke="#047857" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#047857" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Asking the few, deeply</h3>
+        <p>Scripted interviews with university students holding a valid UAE licence. Every session transcribed, then clustered using behavioural mapping.</p>
+      </article>
+      <article class="card step green">
+        <span class="num">Step 06 · Triangulation</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4 21 19H3L12 4Z" stroke="#047857" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="#047857"/></svg></div>
+        <h3>Where they agree</h3>
+        <p>Survey, interview, and heuristic findings analysed together (Denzin, 2015). Where all three agreed, they became design requirements.</p>
+      </article>
+    </div>
+
+    <!-- Stats band -->
+    <div class="stats">
+      <div><b>50</b><span>survey responses</span></div>
+      <div><b>10</b><span>student interviews</span></div>
+      <div><b>5 → 1</b><span>design challenges chosen</span></div>
+      <div><b>6</b><span>research steps</span></div>
+    </div>
+
+    <!-- What we heard -->
+    <div class="quote">
+      <span class="label">What we heard</span>
+      <h3>"Price gets students interested. Comfort, trust, and rewards make them switch."</h3>
+      <div class="heard">
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Comfort preferences: music, A/C, chatting, luggage, no smoking</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Choosing who they ride with, and transparent pricing</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Flexible, schedulable rides that match route and time</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Rewards that recognise going green</div>
+      </div>
+    </div>
+    <!-- Research evidence -->
+    <div class="fish card" style="margin-top:16px">
+      <div class="fish-canvas">
+        <div class="fish-spine"></div>
+        <div class="fish-result"><b>Traffic congestion</b><span>the one problem every cause feeds</span></div>
+        <div class="fish-row top">
+          <div class="fam"><b>Tourists</b><ul><li>area of tourist attractions</li><li>seasonal</li><li>events</li></ul></div>
+          <div class="fam"><b>Public transport</b><ul><li>bus</li><li>routes</li><li>tram / metro: no last mile</li><li>taxi</li></ul></div>
+          <div class="fam"><b>Environment</b><ul><li>weather conditions</li><li>natural disaster</li><li>wildlife and vegetation</li></ul></div>
+        </div>
+        <div class="fish-row bot">
+          <div class="fam"><b>Population</b><ul><li>longer travel distances</li><li>high car ownership</li><li>driving behaviour</li></ul></div>
+          <div class="fam"><b>Live traffic updates</b><ul><li>road works</li><li>accidents / road blocks</li><li>peak hours</li></ul></div>
+          <div class="fam"><b>Parking</b><ul><li>zoning and land</li><li>limited parking</li><li>high car ownership</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <p class="caption"><b>Six factor families</b>, from tourists to parking, all feeding one problem: <b>traffic congestion</b>.</p>
+
+    <div class="ph wide fit">
+      <img src="assets/survey-tables-all.png" alt="The four survey data analysis tables, sized evenly: traffic factors, commute habits and app attitudes, carpooling obstacles, and encouragers" />
+      <div class="ph-fallback">
+        <b>Survey analysis tables</b>
+        <span class="file">behance/assets/survey-tables-all.png</span>
+        <span>Drop your colour-coded survey tables here with this exact filename.</span>
+      </div>
+    </div>
+
+    <p class="caption">The survey data analysis, respondent by respondent: colour-coded Excel clustering across <b>traffic factors, commute habits, carpooling obstacles, and encouragers</b>.</p>
+
+    <div class="ph wide fit">
+      <img src="assets/parking-decision-plots.png" alt="Survey data analysis plots: parking decision factors, willingness to pay, and parking app opinions" />
+      <div class="ph-fallback">
+        <b>Parking insight plots</b>
+        <span class="file">behance/assets/parking-decision-plots.png</span>
+        <span>Drop your parking decision plots here with this exact filename.</span>
+      </div>
+    </div>
+
+    <p class="caption">Parking attitudes from the same analysis: what drives the parking decision, willingness to pay for parking, and the appetite for an app that finds parking.</p>
+
+    <div class="dflow card" style="margin-top:16px">
+      <div class="df-canvas">
+        <svg class="df-svg" viewBox="0 0 1030 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs><marker id="dfah" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10 z" fill="#8f2c3e"/></marker></defs>
+          <g fill="none" stroke="#8f2c3e" stroke-width="2.2" stroke-linecap="round">
+            <path d="M515,48 V79 H100 V106" marker-end="url(#dfah)"/>
+            <path d="M200,159 H220" marker-end="url(#dfah)"/>
+            <path d="M200,250 H212 V194 H220" marker-end="url(#dfah)"/>
+            <path d="M414,194 H430 V154 H440" marker-end="url(#dfah)"/>
+            <path d="M414,194 H430 V238 H440" marker-end="url(#dfah)"/>
+            <path d="M644,154 H656" marker-end="url(#dfah)"/>
+            <path d="M644,238 H656" marker-end="url(#dfah)"/>
+            <path d="M830,196 H840 V149 H846" marker-end="url(#dfah)"/>
+            <path d="M940,188 V196" marker-end="url(#dfah)"/>
+            <path d="M940,278 V286" marker-end="url(#dfah)"/>
+            <path d="M940,368 V376" marker-end="url(#dfah)"/>
+            <path d="M940,458 V516 H649" marker-end="url(#dfah)"/>
+          </g>
+        </svg>
+        <div class="dfbox hub" style="left:400px;top:0;width:230px;height:48px">Data Analysis</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:0;top:112px;width:200px;height:94px">Export Survey Data, Data Cleaning, and Colour Coding Columns</div>
+        <div class="dfbox" style="left:0;top:218px;width:200px;height:64px">Clustered data based on hypotheses</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:224px;top:158px;width:190px;height:72px">Discussed findings of the interviews</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:444px;top:118px;width:200px;height:72px">Identified behavioural variables and map them</div>
+        <div class="dfbox" style="left:444px;top:202px;width:200px;height:72px">Compare and place behavioural variables in the relevant clusters</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:660px;top:150px;width:170px;height:92px">Identified the Functional and Non-Functional requirements from the research conducted</div>
+        <div class="dv">↓</div>
+        <div class="dfbox" style="left:850px;top:110px;width:180px;height:78px">Created personas after identifying useful clusters</div>
+        <div class="dfbox" style="left:850px;top:200px;width:180px;height:78px">Decided primary and secondary persona</div>
+        <div class="dfbox" style="left:850px;top:290px;width:180px;height:78px">Created user stories and scenarios for primary persona</div>
+        <div class="dfbox" style="left:850px;top:380px;width:180px;height:78px">Created a user journey map for the primary persona</div>
+        <div class="dv">↓</div>
+        <div class="dfbox fin" style="left:385px;top:484px;width:260px;height:64px"><div>End of Data Analysis<span>personas, stories, and the journey map hand over to Section 03</span></div></div>
+      </div>
+    </div>
+    <p class="caption">The full data analysis flow, five steps from cleaned survey data to <b>personas, user stories, scenarios, and the journey map</b>.</p>
+  </section>
+
+  <!-- Findings to features -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">From Findings to Features</span><h2>Every insight became a feature</h2></div>
+      <p>Research never sat in a report. It turned into the app's core.</p>
+    </div>
+    <div class="features">
+      <div class="card feat">
+        <span class="src">Cost worries</span>
+        <span class="arr">↓</span>
+        <b>Wallet &amp; payments</b>
+        <span class="tag">Feature</span>
+      </div>
+      <div class="card feat">
+        <span class="src">Long, fixed commutes</span>
+        <span class="arr">↓</span>
+        <b>Route &amp; time matching</b>
+        <span class="tag">Feature</span>
+      </div>
+      <div class="card feat">
+        <span class="src">Traveling with strangers</span>
+        <span class="arr">↓</span>
+        <b>Preferences + profiles</b>
+        <span class="tag">Feature</span>
+      </div>
+      <div class="card feat">
+        <span class="src">No reason to go green</span>
+        <span class="arr">↓</span>
+        <b>Eco impact &amp; rewards</b>
+        <span class="tag">Feature</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>Research done. Requirements locked.</strong><span>Next: Persona, user stories &amp; journey map. Meet Ethan.</span></div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ph img').forEach(function(im){
+    im.addEventListener('error', function(){ im.classList.add('missing'); });
+    if (im.complete && im.naturalWidth === 0) im.classList.add('missing');
+  });
+</script>
+</body>
+</html>

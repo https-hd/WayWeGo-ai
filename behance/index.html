@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WayWeGo · 01 Project Overview</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --maroon:#8f2c3e; --maroon-dark:#4e1220; --maroon-deep:#651828;
+    --soft:#fdf2f3; --soft2:#f9e0e2; --bg:#f8f4f3; --card:#ffffff;
+    --ink:#2b2024; --muted:#806d73; --line:#eadbdc;
+    --green:#047857; --green-soft:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#b45309;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family: Inter, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--maroon);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-text{line-height:1.1}
+  .logo-text strong{display:block;font-size:18px;letter-spacing:-.02em;color:var(--maroon-dark)}
+  .logo-text span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--maroon-dark)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;
+    background:linear-gradient(135deg,#4e1220 0%,#761f31 55%,#8f2c3e 100%);
+    color:#fff;padding:0;box-shadow:0 20px 50px rgba(78,18,32,.22);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.4px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:0;align-items:stretch}
+  .hero-copy{padding:46px 8px 46px 44px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:#f0bfc4}
+  .hero p{font-size:17px;color:rgba(255,255,255,.88);max-width:480px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+  .hero-art{position:relative;background:linear-gradient(180deg,#f6eef0,#f1e6e8);display:block;padding:0;overflow:hidden}
+  .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:0;display:block}
+
+  /* generic section */
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+  .section-head h2{font-size:28px;letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);font-size:14.5px;max-width:420px;text-align:right}
+  .label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);background:var(--soft);border:1px solid var(--soft2);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+  .label.green{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(45,16,24,.05)}
+
+  /* intro */
+  .intro-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+  .intro-main{padding:28px}
+  .intro-main h3{font-size:21px;letter-spacing:-.02em;margin-bottom:10px}
+  .intro-main p{font-size:16px;color:#4a3a3f;margin-bottom:12px}
+  .intro-main p:last-child{margin-bottom:0}
+  .intro-main strong{color:var(--maroon-dark)}
+  .facts{padding:22px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#fff,#fdf2f3)}
+  .fact{display:flex;gap:12px;align-items:flex-start}
+  .fact-icon{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+  .fact-icon svg{width:22px;height:22px}
+  .fact b{display:block;font-size:15px}
+  .fact span{font-size:13.5px;color:var(--muted);line-height:1.45}
+
+  /* problems */
+  .problems{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .problem{padding:24px;position:relative;overflow:hidden}
+  .problem::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--maroon)}
+  .problem.green::before{background:var(--green)}
+  .problem .num{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .problem .icon{width:52px;height:52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin:14px 0 14px}
+  .problem.green .icon{background:var(--green-soft)}
+  .problem .icon svg{width:30px;height:30px}
+  .problem h3{font-size:19px;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
+  .problem p{font-size:14.5px;color:#5a4a4f}
+  .stat{display:inline-block;margin-top:14px;background:var(--maroon-dark);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700}
+  .problem.green .stat{background:var(--green)}
+  .stat small{display:block;font-weight:500;color:rgba(255,255,255,.75);font-size:11px;margin-top:2px}
+
+  /* compare strip */
+  .compare{margin-top:18px;padding:24px;background:linear-gradient(180deg,#fff,#fdf2f3);border:1px solid var(--line);border-radius:22px}
+  .compare h3{text-align:center;font-size:18px;letter-spacing:-.02em}
+  .compare p{text-align:center;color:var(--muted);font-size:14px;margin:6px auto 16px;max-width:560px}
+  .compare svg{width:100%;height:auto;display:block}
+  .compare-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:600;color:#5a4a4f}
+  .compare-legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+  /* objectives */
+  .objectives{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .obj{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+  .obj-num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .obj b{display:block;font-size:15px;letter-spacing:-.01em}
+  .obj span{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+  /* market + business */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .market{padding:24px}
+  .market h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+  .market p{font-size:14.5px;color:#5a4a4f}
+  .market .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+  .market .icon svg{width:30px;height:30px}
+  .market.now .icon{background:var(--soft)}
+  .market.next .icon{background:var(--green-soft)}
+  .tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
+  .market.now .tag{background:var(--maroon-dark);color:#fff}
+  .market.next .tag{background:var(--green);color:#fff}
+
+  .biz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .biz-card{padding:22px;text-align:center}
+  .biz-card .icon{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:var(--soft);display:grid;place-items:center}
+  .biz-card .icon svg{width:28px;height:28px}
+  .biz-card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+  .biz-card p{font-size:14px;color:var(--muted)}
+
+  /* footer */
+  .footer{margin-top:34px;border-radius:22px;background:var(--maroon-dark);color:#fff;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .footer strong{font-size:18px;letter-spacing:-.02em;display:block}
+  .footer span{font-size:14px;color:rgba(255,255,255,.8)}
+  .footer a{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+  @media (max-width:860px){
+    .hero h1{font-size:40px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy{padding:30px 24px}
+    .hero-art{border-radius:0 0 28px 28px}
+    .intro-grid,.two{grid-template-columns:1fr}
+    .problems,.biz{grid-template-columns:1fr}
+    .objectives{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start}
+    .section-head p{text-align:left}
+    .topbar{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">W</div>
+      <div class="logo-text"><strong>WayWeGo</strong><span>UI / UX Case Study</span></div>
+    </div>
+    <span class="pill"><i></i> Sustainable carpooling · UAE</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">01 &nbsp;·&nbsp; Project Overview</span>
+        <h1>Your sustainable<br /><em>commute,</em> shared.</h1>
+        <p>WayWeGo is a carpooling app for university students in the UAE. One app, two ways to travel: ride with someone, or drive and share your seats.</p>
+        <div class="hero-meta">
+          <span>Middlesex University Dubai</span>
+          <span>CST3180 · UX Design</span>
+          <span>7 emirates</span>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/section1-hero.png" alt="Illustration of three students sharing a carpool ride" />
+      </figure>
+    </div>
+  </header>
+
+  <!-- Introduction -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Introduction</span><h2>What is WayWeGo?</h2></div>
+      <p>Simple idea, real problem. Built for students who commute every day.</p>
+    </div>
+    <div class="intro-grid">
+      <div class="card intro-main">
+        <h3>A carpooling app made for UAE students</h3>
+        <p>WayWeGo helps university students commute across the UAE in a cheaper and greener way. Students who need a ride can <strong>find one that matches their route, time, and comfort</strong>. Students who have a car can <strong>offer empty seats</strong> and choose who rides with them.</p>
+        <p>Both sides use the same account, wallet, and rewards. Every shared trip saves money and reduces carbon emissions, and students earn credits for it.</p>
+        <p>WayWeGo started as a classroom project. It became a <strong>working app</strong> after research, user testing, expert feedback, and competition pitching.</p>
+      </div>
+      <div class="card facts">
+        <div class="fact">
+          <div class="fact-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="#8f2c3e"/></svg></div>
+          <div><b>Built for students first</b><span>Designed around real student commutes in Dubai and Sharjah.</span></div>
+        </div>
+        <div class="fact">
+          <div class="fact-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13" stroke="#8f2c3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><b>Researched, not guessed</b><span>50 surveys, 10 interviews, user testing, and expert review.</span></div>
+        </div>
+        <div class="fact">
+          <div class="fact-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><b>Sustainability built in</b><span>Every shared ride earns eco credits for future trips.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem statement -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Problem Statement</span><h2>Why students need a better commute</h2></div>
+      <p>Traffic in Dubai and Sharjah is not just a delay. It costs time, money, and health.</p>
+    </div>
+    <div class="problems">
+      <article class="card problem">
+        <span class="num">Problem 01</span>
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="26" width="14" height="10" rx="3" fill="#8f2c3e"/><rect x="24" y="26" width="14" height="10" rx="3" fill="#c8757f"/><circle cx="13" cy="39" r="3" fill="#2b2024"/><circle cx="31" cy="39" r="3" fill="#2b2024"/><path d="M10 18h6M14 15v6M30 14h6M33 11v6" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Daily traffic congestion</h3>
+        <p>Most drivers face traffic every day. Students lose hours on the road before class even starts.</p>
+        <span class="stat">71% of drivers<small>face daily congestion in the UAE</small></span>
+      </article>
+      <article class="card problem">
+        <span class="num">Problem 02</span>
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 42S10 33 10 21a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 12-14 21-14 21Z" fill="#8f2c3e"/><path d="M24 34v-8M24 26l-4-4M24 26l4-4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Health, environment &amp; economy</h3>
+        <p>More solo cars mean more pollution, more stress, and higher petrol costs for students.</p>
+        <span class="stat">Higher cost<small>for every solo trip</small></span>
+      </article>
+      <article class="card problem green">
+        <span class="num">Problem 03</span>
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><path d="M14 30a10 10 0 1 1 3-19 12 12 0 0 1 22 3 9 9 0 0 1-2 16H14Z" fill="#047857"/><path d="M20 30c4-6 8-9 12-10-1 5-4 9-9 11" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Increased carbon emissions</h3>
+        <p>When students drive alone, every trip adds emissions. Sharing a car cuts them instantly.</p>
+        <span class="stat">Less CO₂<small>when seats are shared</small></span>
+      </article>
+    </div>
+
+    <!-- Solo vs shared visual -->
+    <div class="compare">
+      <h3>Solo driving vs. shared driving</h3>
+      <p>The same three students. Very different cost, and very different impact.</p>
+      <svg viewBox="0 0 900 190" role="img" aria-label="Comparison: three solo cars versus one shared car">
+        <g>
+          <g transform="translate(40 70)"><rect x="0" y="18" width="120" height="34" rx="12" fill="#d7ccce"/><path d="M18 18 L30 2 h52 l14 16Z" fill="#b5a5a9"/><circle cx="28" cy="54" r="11" fill="#2b2024"/><circle cx="92" cy="54" r="11" fill="#2b2024"/><circle cx="60" cy="10" r="8" fill="#2b2024"/></g>
+          <g transform="translate(200 70)"><rect x="0" y="18" width="120" height="34" rx="12" fill="#d7ccce"/><path d="M18 18 L30 2 h52 l14 16Z" fill="#b5a5a9"/><circle cx="28" cy="54" r="11" fill="#2b2024"/><circle cx="92" cy="54" r="11" fill="#2b2024"/><circle cx="60" cy="10" r="8" fill="#2b2024"/></g>
+          <g transform="translate(360 70)"><rect x="0" y="18" width="120" height="34" rx="12" fill="#d7ccce"/><path d="M18 18 L30 2 h52 l14 16Z" fill="#b5a5a9"/><circle cx="28" cy="54" r="11" fill="#2b2024"/><circle cx="92" cy="54" r="11" fill="#2b2024"/><circle cx="60" cy="10" r="8" fill="#2b2024"/></g>
+          <text x="260" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#806d73">3 cars · 3 drivers · full petrol cost</text>
+          <text x="260" y="172" text-anchor="middle" font-size="13" fill="#806d73">More traffic · more emissions</text>
+        </g>
+        <g transform="translate(520 95)"><path d="M0 0 h52 M40 -10 L54 0 L40 10" stroke="#8f2c3e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(610 58)">
+          <rect x="0" y="28" width="210" height="52" rx="16" fill="#8f2c3e"/>
+          <path d="M28 28 L48 2 h104 l22 26Z" fill="#651828"/>
+          <circle cx="48" cy="84" r="15" fill="#2b2024"/><circle cx="162" cy="84" r="15" fill="#2b2024"/>
+          <circle cx="70" cy="16" r="9" fill="#2b2024"/><circle cx="105" cy="16" r="9" fill="#047857"/><circle cx="140" cy="16" r="9" fill="#b45309"/>
+          <text x="105" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#4e1220">1 car · 3 students</text>
+          <text x="105" y="150" text-anchor="middle" font-size="13" fill="#047857">Shared cost · less CO₂ · new friends</text>
+        </g>
+      </svg>
+      <div class="compare-legend">
+        <span><i class="dot" style="background:#b5a5a9"></i> Solo driving</span>
+        <span><i class="dot" style="background:#8f2c3e"></i> WayWeGo carpool</span>
+        <span><i class="dot" style="background:#047857"></i> Lower impact</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objectives -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Objectives</span><h2>What WayWeGo must do well</h2></div>
+      <p>Eight goals from research. Every screen and feature was tested against them.</p>
+    </div>
+    <div class="objectives">
+      <div class="card obj"><span class="obj-num">1</span><div><b>Easy to find a ride</b><span>Students can find rides that match their needs.</span></div></div>
+      <div class="card obj"><span class="obj-num">2</span><div><b>Flexible travel</b><span>Schedule rides in advance, on your own time.</span></div></div>
+      <div class="card obj"><span class="obj-num">3</span><div><b>Affordable commute</b><span>Split costs and use reward credits for future rides.</span></div></div>
+      <div class="card obj"><span class="obj-num">4</span><div><b>Comfortable commute</b><span>Set preferences and choose who you travel with.</span></div></div>
+      <div class="card obj"><span class="obj-num">5</span><div><b>Drive and earn</b><span>Register your car, post rides, accept riders you choose.</span></div></div>
+      <div class="card obj"><span class="obj-num">6</span><div><b>Stay updated</b><span>Live updates, chat, notifications, and requests.</span></div></div>
+      <div class="card obj"><span class="obj-num">7</span><div><b>Convenient matching</b><span>Rides matched by route and time.</span></div></div>
+      <div class="card obj"><span class="obj-num">8</span><div><b>Reward sustainability</b><span>Earn rewards based on carbon saved.</span></div></div>
+    </div>
+  </section>
+
+  <!-- Target market -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label green">Target Market</span><h2>Start with students. Grow to everyone.</h2></div>
+      <p>Students first, because they commute daily and give honest feedback.</p>
+    </div>
+    <div class="two">
+      <div class="card market now">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 8 4 18l20 10 20-10L24 8Z" fill="#8f2c3e"/><path d="M12 24v10c0 4 24 4 24 0V24" stroke="#8f2c3e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 20v12" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Initially: University students</h3>
+        <p>Students travelling from different places across the UAE. They face diverse commuting issues and are the best critics to test the idea.</p>
+        <span class="tag">Now</span>
+      </div>
+      <div class="card market next">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="14" width="32" height="24" rx="4" fill="#047857"/><path d="M18 14v-4a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4M8 26h32" stroke="#047857" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Future: Working professionals</h3>
+        <p>After a successful trial with students, expand to working professionals, then to the entire population of the UAE.</p>
+        <span class="tag">Future</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business model -->
+  <section class="section">
+    <div class="section-head">
+      <div><span class="label">Business Model</span><h2>Free to use. Fair to run.</h2></div>
+      <p>Simple model, built for students first.</p>
+    </div>
+    <div class="biz">
+      <div class="card biz-card">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 6v24M14 20l10 10 10-10" stroke="#8f2c3e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 38h32" stroke="#8f2c3e" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+        <h3>Free to download</h3>
+        <p>Available on Google Play and the App Store.</p>
+      </div>
+      <div class="card biz-card">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="#8f2c3e" stroke-width="3"/><path d="M24 16v8l6 4" stroke="#8f2c3e" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Small service charge</h3>
+        <p>A minimal percentage from each journey.</p>
+      </div>
+      <div class="card biz-card">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none"><path d="M8 34 14 16l7 10 3-6 3 6 7-10 6 18H8Z" fill="#8f2c3e"/></svg></div>
+        <h3>Premium subscriptions</h3>
+        <p>Extra features for power users.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>WayWeGo · Your seat is waiting.</strong><span>Next: Research, how we listened to students before designing anything.</span></div>
+    <a href="https://https-hd.github.io/WayWeGo-ai/" target="_blank" rel="noreferrer">Try the live app →</a>
+  </div>
+
+</div>
+</body>
+</html>
