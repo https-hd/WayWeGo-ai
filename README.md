@@ -11,7 +11,7 @@ npm install
 npm run dev -- --host 0.0.0.0
 ```
 
-Open the Vite preview. The app is also available through the Arena live preview.
+Open the Vite preview URL shown in the terminal.
 
 ## Download / install the app
 

@@ -8,7 +8,6 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
-    // Arena proxies the app through a generated preview hostname.
     allowedHosts: true,
   },
 })
