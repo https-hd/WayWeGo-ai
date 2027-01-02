@@ -152,8 +152,11 @@
   /* toolkit strip */
   .tools{margin-top:12px}
   .tools h3{margin-bottom:2px}
-  .tools img{display:block;width:100%;max-width:520px;margin:10px auto 0}
-  .tools-cap{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:10px}
+  .toolrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .tooltile{width:96px;padding:13px 0 9px;background:#fdf2f3;border:1px solid #eadbdc;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .tooltile img{height:44px;width:auto;display:block}
+  .tooltile span{font-size:10.5px;font-weight:700;color:#2b2024;letter-spacing:.02em}
+  .tools-cap{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:12px}
 </style>
 </head>
 <body>
@@ -217,8 +220,19 @@
     </div>
     <div class="card tools">
       <h3>The toolkit</h3>
-      <img src="assets/tools-used.png" alt="Tools used to build WayWeGo: Figma, Miro, Canva, Adobe Illustrator, Google Meet, Microsoft Teams, Google Docs, Google Forms and Excel" />
-      <p class="tools-cap">Design in <b>Figma</b> and <b>Illustrator</b>, mapping in <b>Miro</b>, quick visuals in <b>Canva</b>, calls in <b>Meet</b> and <b>Teams</b>, writing and surveys in <b>Docs</b> and <b>Forms</b>, numbers in <b>Excel</b>.</p>
+      <div class="toolrow">
+        <span class="tooltile"><img src="assets/tools/framer.png" alt="Framer" /><span>Framer</span></span>
+        <span class="tooltile"><img src="assets/tools/miro.png" alt="Miro" /><span>Miro</span></span>
+        <span class="tooltile"><img src="assets/tools/canva.png" alt="Canva" /><span>Canva</span></span>
+        <span class="tooltile"><img src="assets/tools/illustrator.png" alt="Adobe Illustrator" /><span>Illustrator</span></span>
+        <span class="tooltile"><img src="assets/tools/figma.png" alt="Figma" /><span>Figma</span></span>
+        <span class="tooltile"><img src="assets/tools/meet.png" alt="Google Meet" /><span>Meet</span></span>
+        <span class="tooltile"><img src="assets/tools/teams.png" alt="Microsoft Teams" /><span>Teams</span></span>
+        <span class="tooltile"><img src="assets/tools/docs.png" alt="Google Docs" /><span>Docs</span></span>
+        <span class="tooltile"><img src="assets/tools/forms.png" alt="Google Forms" /><span>Forms</span></span>
+        <span class="tooltile"><img src="assets/tools/excel.png" alt="Microsoft Excel" /><span>Excel</span></span>
+      </div>
+      <p class="tools-cap">Design in <b>Figma</b>, <b>Framer</b> and <b>Illustrator</b>, mapping in <b>Miro</b>, quick visuals in <b>Canva</b>, calls in <b>Meet</b> and <b>Teams</b>, writing and surveys in <b>Docs</b> and <b>Forms</b>, numbers in <b>Excel</b>.</p>
     </div>
   </section>
 
