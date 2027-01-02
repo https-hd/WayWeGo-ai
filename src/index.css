@@ -524,18 +524,3 @@ main.page-transition .rounded-3xl {
     align-items: flex-end;
   }
 }
-
-/* Optional iPhone 16 canvas for laptop/desktop browser previews. */
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  html[data-device-preview='iphone16'] #root,
-  html[data-device-preview='iphone16'] .splash-screen,
-  html[data-device-preview='iphone16'] .app-menu-overlay,
-  html[data-device-preview='iphone16'] .app-modal {
-    max-width: 393px;
-  }
-
-  html[data-device-preview='iphone16'] nav[aria-label='Main navigation'],
-  html[data-device-preview='iphone16'] .app-toast-stack {
-    max-width: 361px;
-  }
-}
