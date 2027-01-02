@@ -108,10 +108,10 @@
   .proto h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px}
   .proto .big{font-size:17px;letter-spacing:-.015em;color:var(--ink);line-height:1.5;max-width:720px}
   .proto .big b{color:var(--maroon-dark)}
-  .real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-  .real{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .real b{display:block;font-size:13.5px;color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
-  .real span{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .real-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .real{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .real b{display:block;font-size:12.5px;color:var(--ink);letter-spacing:-.01em;margin-bottom:2px}
+  .real span{font-size:11.5px;color:var(--muted);line-height:1.4}
   .proto-link{margin-top:18px;display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-wrap:wrap}
   .proto-link .fig{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
   .proto-link b{font-size:14px;color:var(--maroon-dark)}
@@ -223,6 +223,23 @@
   .ccard span{display:block;font-size:12px;color:#806d73;margin-top:3px}
   .ccard .prc{font-size:15px;font-weight:700;color:#8f2c3e}
   @media(max-width:860px){.ramp{grid-template-columns:repeat(5,1fr)}.typerow{flex-direction:column;gap:6px}.trmeta{flex-basis:auto}}
+
+  /* extracted sketches, grey screens and dialogs */
+  .stkcard{padding:20px}
+  .stkrow{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+  .stkrow+.stkrow{margin-top:12px}
+  .stk{height:225px;width:auto;border-radius:4px;box-shadow:0 3px 10px rgba(45,16,24,.16);display:block}
+  .mrowlab{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin:24px 0 9px}
+  .scrrow{display:flex;gap:12px;flex-wrap:wrap}
+  .sccell{display:flex;flex-direction:column}
+  .scr{display:block;height:238px;width:auto;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 16px rgba(45,16,24,.08)}
+  .sclab{font-size:9.5px;font-weight:700;color:var(--muted);text-align:center;margin-top:6px;letter-spacing:.02em}
+  .popwrap{background:#101010;border:1px solid #000;border-radius:22px;padding:20px 22px;margin-top:26px}
+  .popwrap h3{color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em}
+  .poprow{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+  .popcell{display:flex;flex-direction:column}
+  .popi{display:block;height:150px;width:auto;border-radius:6px}
+  .poplab{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.6);text-align:center;margin-top:6px}
 </style>
 </head>
 <body>
@@ -295,12 +312,22 @@
       <div><span class="label">Low Fidelity</span><h2>Paper first, before any pixel</h2></div>
       <p>Sketches and wireframes to try ideas quickly. Cheap to change, fast to throw away.</p>
     </div>
-    <div class="ph fit">
-      <img src="assets/lowfi-sketches.png" alt="Low-fidelity sketches and wireframes" />
-      <div class="ph-fallback">
-        <b>Low-fi sketches</b>
-        <span class="file">behance/assets/lowfi-sketches.png</span>
-        <span>Drop your paper sketches / wireframe photos here with this exact filename.</span>
+    <div class="card stkcard">
+      <div class="stkrow">
+        <img class="stk" src="assets/midfi-screens/lofi-01.png" alt="Home sketch, first variation" />
+        <img class="stk" src="assets/midfi-screens/lofi-02.png" alt="Home sketch, second variation" />
+        <img class="stk" src="assets/midfi-screens/lofi-03.png" alt="Home sketch, third variation" />
+        <img class="stk" src="assets/midfi-screens/lofi-04.png" alt="Home sketch, final variation" />
+        <img class="stk" src="assets/midfi-screens/lofi-05.png" alt="Wallet flow sketch 1" />
+        <img class="stk" src="assets/midfi-screens/lofi-06.png" alt="Wallet flow sketch 2" />
+      </div>
+      <div class="stkrow">
+        <img class="stk" src="assets/midfi-screens/lofi-07.png" alt="Upcoming rides flow sketch 1" />
+        <img class="stk" src="assets/midfi-screens/lofi-08.png" alt="Upcoming rides flow sketch 2" />
+        <img class="stk" src="assets/midfi-screens/lofi-09.png" alt="Rewards flow sketch 1" />
+        <img class="stk" src="assets/midfi-screens/lofi-10.png" alt="Rewards flow sketch 2" />
+        <img class="stk" src="assets/midfi-screens/lofi-11.png" alt="Chat flow sketch 1" />
+        <img class="stk" src="assets/midfi-screens/lofi-12.png" alt="Chat flow sketch 2" />
       </div>
     </div>
     <p class="caption">The real paper trail: four Home page variations from the first scribble (Drive, Ride, Rewards, CO₂ reduced) to the final sketch (wallet balance, requests, upcoming rides, carbon emissions gauge), plus the wallet, upcoming rides, rewards and chats flows.</p>
@@ -325,15 +352,62 @@
         <div class="real"><b>Impact</b><span>CO₂ saved and eco-credit activity</span></div>
       </div>
     </div>
-    <div class="ph wide fit">
-      <img src="assets/midfi-prototype-frames.png" alt="Mid-fidelity prototype frames" />
-      <div class="ph-fallback">
-        <b>Mid-fi prototype frames</b>
-        <span class="file">behance/assets/midfi-prototype-frames.png</span>
-        <span>Drop your Figma frame exports here with this exact filename.</span>
+      <div class="mrowlab">Driver flow</div>
+      <div class="scrrow">
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/drv-01.png" alt="Driver start page" /><span class="sclab">Start page</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/drv-02.png" alt="Driver end page" /><span class="sclab">End page</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/drv-03.png" alt="Driver schedule ride" /><span class="sclab">Schedule ride</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/drv-04.png" alt="Driver preferences" /><span class="sclab">Preferences</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/drv-05.png" alt="Driver preferences step two" /><span class="sclab">Preferences 2</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/drv-06.png" alt="Driver ride details" /><span class="sclab">Ride details</span></span>
       </div>
-    </div>
-    <p class="caption">The five boards, exactly as tested: driver posting, rider booking, registration with OTP verification, ride matching and confirmation, and during the ride: live traffic updates, OTP boarding, route map, ride end, fare breakdown.</p>
+      <div class="mrowlab">Rider booking flow</div>
+      <div class="scrrow">
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/book-01.png" alt="Rider pickup and drop" /><span class="sclab">Pickup & drop</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/book-02.png" alt="Rider schedule" /><span class="sclab">Schedule ride</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/book-03.png" alt="Rider preferences" /><span class="sclab">Preferences</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/book-04.png" alt="Rider payment options" /><span class="sclab">Payment options</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/book-05.png" alt="Rider add a card" /><span class="sclab">Add a card</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/book-06.png" alt="Matches for you" /><span class="sclab">Matches for you</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/book-07.png" alt="Ride preferences detail" /><span class="sclab">Ride preferences</span></span>
+      </div>
+      <div class="mrowlab">Registration flow</div>
+      <div class="scrrow">
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/reg-01.png" alt="Registration page" /><span class="sclab">Registration</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/reg-02.png" alt="Starting name" /><span class="sclab">Starting name</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/reg-03.png" alt="Verify name" /><span class="sclab">Verify name</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/reg-04.png" alt="Driver licence upload" /><span class="sclab">Driver licence</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/reg-05.png" alt="Car details" /><span class="sclab">Car details</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/reg-06.png" alt="Preferences page" /><span class="sclab">Preferences</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/reg-07.png" alt="Login" /><span class="sclab">Login</span></span>
+      </div>
+      <div class="mrowlab">Ride matching</div>
+      <div class="scrrow">
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/match-01.png" alt="Requests sent page" /><span class="sclab">Requests sent</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/match-02.png" alt="Requests received page" /><span class="sclab">Requests received</span></span>
+      </div>
+      <div class="mrowlab">During the ride</div>
+      <div class="scrrow">
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/ride-01.png" alt="Live traffic updates, rider" /><span class="sclab">Live traffic (rider)</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/ride-02.png" alt="Ride ending, rider" /><span class="sclab">Ride ending (rider)</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/ride-03.png" alt="Fare breakdown, rider" /><span class="sclab">Fare breakdown (rider)</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/ride-04.png" alt="Live traffic updates, driver" /><span class="sclab">Live traffic (driver)</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/ride-05.png" alt="Route map, driver" /><span class="sclab">Route map (driver)</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/ride-06.png" alt="Ride ending, driver" /><span class="sclab">Ride ending (driver)</span></span>
+        <span class="sccell"><img class="scr" src="assets/midfi-screens/ride-07.png" alt="Fare breakdown, driver" /><span class="sclab">Fare breakdown (driver)</span></span>
+      </div>
+      <div class="popwrap">
+        <h3>Every dialog, collected in one box</h3>
+        <div class="poprow">
+          <span class="popcell"><img class="popi" src="assets/midfi-screens/pop-ride-posted.png" alt="Ride posted successfully dialog" /><span class="poplab">Ride posted</span></span>
+          <span class="popcell"><img class="popi" src="assets/midfi-screens/pop-request-sent.png" alt="Request sent dialog" /><span class="poplab">Request sent</span></span>
+          <span class="popcell"><img class="popi" src="assets/midfi-screens/pop-card-added.png" alt="Card successfully added dialog" /><span class="poplab">Card added</span></span>
+          <span class="popcell"><img class="popi" src="assets/midfi-screens/pop-rider-confirmed.png" alt="Rider confirmed dialog" /><span class="poplab">Rider confirmed</span></span>
+          <span class="popcell"><img class="popi" src="assets/midfi-screens/pop-rider-declined.png" alt="Rider declined dialog" /><span class="poplab">Rider declined</span></span>
+          <span class="popcell"><img class="popi" src="assets/midfi-screens/pop-enter-otp.png" alt="Enter OTP overlay" /><span class="poplab">Enter OTP</span></span>
+        </div>
+      </div>
+    <p class="caption">All 29 grey screens from the five tested boards &mdash; one size, in flow order &mdash; with the six confirmation dialogs collected in a single box.</p>
   </section>
 
   <!-- High fidelity: the Figma prototype -->
