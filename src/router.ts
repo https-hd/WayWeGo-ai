@@ -7,7 +7,12 @@ export const navigate = (to: string): void => {
   } else {
     window.location.hash = next
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  const mockup = document.querySelector<HTMLElement>('.iphone-16-app')
+  if (mockup && mockup.clientHeight > 0) {
+    mockup.scrollTo({ top: 0, behavior: 'smooth' })
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 }
 
 export const useRoute = (): { path: string; query: URLSearchParams } => {

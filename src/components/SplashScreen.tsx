@@ -86,7 +86,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
         </div>
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-          <div className="mx-auto flex w-full items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+          <div className="splash-header mx-auto flex w-full items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
             <div className="splash-logo-header flex items-center gap-2.5">
               <LogoMark size={44} />
               <span className="text-lg font-bold tracking-tight text-white">WayWeGo</span>

@@ -34,7 +34,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
   return (
     <div className="min-h-screen min-h-[100dvh] bg-[#e9efe8]">
       <div className="relative mx-auto min-h-screen min-h-[100dvh] w-full bg-[#F6F7F2] shadow-sm">
-        <div className="flex items-center justify-between px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
+        <div className="app-header flex items-center justify-between px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <button type="button" onClick={() => go('/')} className="flex items-center gap-2.5 text-left" aria-label="WayWeGo home">
             <LogoMark size={44} />
             <span>

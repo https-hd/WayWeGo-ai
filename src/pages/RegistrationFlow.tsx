@@ -269,7 +269,7 @@ export function RegistrationFlow({ onCancel }: { onCancel: () => void }) {
     .map((item) => item.label)
 
   return (
-    <div className="min-h-screen bg-[#F6F7F2] px-4 py-5">
+    <div className="app-auth-page min-h-screen bg-[#F6F7F2] px-4 py-5">
       <div className="mx-auto w-full">
         <PageHeader
           title="Registration"

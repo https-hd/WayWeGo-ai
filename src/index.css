@@ -524,3 +524,162 @@ main.page-transition .rounded-3xl {
     align-items: flex-end;
   }
 }
+
+/*
+ * The supplied iPhone 16 image is the only desktop presentation. On smaller
+ * touch screens the wrappers are transparent so the app keeps its native layout.
+ */
+.device-mockup-stage,
+.iphone-16-mockup,
+.iphone-16-screen,
+.iphone-16-app-viewport,
+.iphone-16-app {
+  display: contents;
+}
+
+.iphone-16-frame,
+.iphone-16-safe-area {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    max-width: none;
+    margin: 0;
+  }
+
+  .device-mockup-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 24px;
+    overflow: hidden;
+    background: #f6f6f6;
+  }
+
+  .iphone-16-mockup {
+    display: block;
+    position: relative;
+    flex: 0 0 auto;
+    width: min(740px, calc(100vw - 48px), calc(100dvh - 48px));
+    aspect-ratio: 1;
+  }
+
+  .iphone-16-screen {
+    display: block;
+    position: absolute;
+    left: 28.5135135%;
+    top: 3.2432432%;
+    width: 43.1081081%;
+    height: 93.6486486%;
+    overflow: hidden;
+    border-radius: 17.2413793% / 7.9365079%;
+    background: var(--app-bg);
+  }
+
+  .iphone-16-app-viewport {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 393px;
+    height: 852px;
+    transform: scale(var(--iphone-scale, 0.8117));
+    transform-origin: top left;
+    container-type: size;
+  }
+
+  .iphone-16-app {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--app-bg);
+    scrollbar-width: none;
+  }
+
+  .iphone-16-safe-area {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 25;
+    width: 100%;
+    height: 60px;
+    pointer-events: none;
+    background: var(--app-bg);
+  }
+
+  .iphone-16-app::-webkit-scrollbar {
+    display: none;
+  }
+
+  .iphone-16-frame {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Fixed overlays are contained by the transformed app, not the browser. */
+  .iphone-16-app .app-menu-overlay,
+  .iphone-16-app .app-modal,
+  .iphone-16-app .app-toast-stack,
+  .iphone-16-app .splash-screen,
+  .iphone-16-app nav[aria-label='Main navigation'] {
+    max-width: none;
+  }
+
+  /* Replace browser viewport units with the phone screen's container units. */
+  .iphone-16-app [class~='min-h-screen'],
+  .iphone-16-app [class~='min-h-[100dvh]'] {
+    min-height: 100cqh;
+  }
+
+  .iphone-16-app [class~='h-[100dvh]'] {
+    height: 100cqh;
+  }
+
+  .iphone-16-app [class~='max-h-[42vh]'] {
+    max-height: 42cqh;
+  }
+
+  .iphone-16-app .splash-card {
+    height: 100cqh;
+    min-height: 0;
+  }
+
+  /* Keep controls clear of the hardware Dynamic Island (about 51 logical px). */
+  .iphone-16-app .app-header,
+  .iphone-16-app .splash-header,
+  .iphone-16-app .app-auth-page,
+  .iphone-16-app .app-menu-overlay aside {
+    padding-top: 60px;
+  }
+
+  .iphone-16-app header.sticky {
+    top: 60px;
+  }
+
+  .iphone-16-app .app-toast-stack {
+    top: 60px;
+  }
+}
