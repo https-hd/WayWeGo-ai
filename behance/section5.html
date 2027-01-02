@@ -190,6 +190,39 @@
     .co.right{flex-direction:row}
     .co-line,.co-dot{display:none}
   }
+
+  /* design system section */
+  @font-face{font-family:'Inter';src:url('../fonts/Inter-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+  @font-face{font-family:'Inter';src:url('../fonts/Inter-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+  .dscard{padding:26px}
+  .dscard h3.sub{margin-top:22px}
+  .ramp{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
+  .rsw{height:78px;border-radius:10px;border:1px solid rgba(45,16,24,.10);position:relative}
+  .rsw i{position:absolute;left:8px;top:8px;right:8px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.02em}
+  .rsw b{position:absolute;left:8px;bottom:7px;right:8px;font-size:9.5px;font-weight:600;opacity:.8}
+  .rsw.lt i,.rsw.lt b{color:#4E1220}
+  .rsw.dk i,.rsw.dk b{color:#fff}
+  .surfs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .stok{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--ink)}
+  .stok i{width:14px;height:14px;border-radius:4px;border:1px solid rgba(45,16,24,.14)}
+  .stok em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}
+  .darkband{margin-top:14px;background:#160f12;border-radius:14px;padding:13px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .darkband .stok{background:transparent;border-color:#3d262d;color:#f7edf0}
+  .darkband .stok em{color:#b9a2aa}
+  .darkband .stok i{border-color:rgba(255,255,255,.2)}
+  .darkband b{font-size:11px;font-weight:700;color:#f0aeb8;letter-spacing:.05em;text-transform:uppercase}
+  .typerow{display:flex;align-items:baseline;gap:18px;padding:11px 0;border-top:1px dashed var(--line)}
+  .typerow.f{border-top:0}
+  .trmeta{flex:0 0 170px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .trspec{color:var(--ink);line-height:1.15;min-width:0}
+  .comprow{display:flex;gap:26px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .cbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:16px;background:#8f2c3e;color:#fff;font-size:15px;font-weight:600}
+  .cchip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#F9E0E2;color:#651828;font-size:10px;font-weight:700;padding:5px 10px;letter-spacing:.02em}
+  .ccard{background:#fff;border:1px solid #eadbdc;border-radius:16px;box-shadow:0 8px 24px rgba(45,16,24,.055),0 2px 6px rgba(45,16,24,.035);padding:14px 16px;min-width:225px}
+  .ccard b{font-size:14px;color:#2b2024}
+  .ccard span{display:block;font-size:12px;color:#806d73;margin-top:3px}
+  .ccard .prc{font-size:15px;font-weight:700;color:#8f2c3e}
+  @media(max-width:860px){.ramp{grid-template-columns:repeat(5,1fr)}.typerow{flex-direction:column;gap:6px}.trmeta{flex-basis:auto}}
 </style>
 </head>
 <body>
@@ -406,6 +439,69 @@
       <div class="apc"><div class="ip"><span class="isl"></span><div class="scr"><img src="assets/app/app-driver-rides.png" alt="Shipped driver rides screen" /></div></div><span class="iplb">My drives</span></div>
     </div>
     <p class="caption">Eight screens from the shipped build: Home, search, matches, requests, ride details, wallet, eco impact, and driver ride management. <b>Tested at mid-fi, shipped as the app.</b></p>
+  </section>
+
+
+  <!-- The design system -->
+  <section class="section" id="ds">
+    <div class="section-head">
+      <div><span class="label green">Design System</span><h2>The system behind every screen</h2></div>
+      <p>One palette, one typeface, three components &mdash; the exact tokens the shipped code uses.</p>
+    </div>
+
+    <div class="card dscard">
+      <h3>Colour: one burgundy ramp, ten steps</h3>
+      <div class="ramp">
+        <div class="rsw lt" style="background:#FDF2F3"><i>50</i><b>FDF2F3</b></div>
+        <div class="rsw lt" style="background:#F9E0E2"><i>100</i><b>F9E0E2</b></div>
+        <div class="rsw lt" style="background:#F0BFC4"><i>200</i><b>F0BFC4</b></div>
+        <div class="rsw lt" style="background:#DF9AA2"><i>300</i><b>DF9AA2</b></div>
+        <div class="rsw dk" style="background:#C8757F"><i>400</i><b>C8757F</b></div>
+        <div class="rsw dk" style="background:#AD4555"><i>500</i><b>AD4555</b></div>
+        <div class="rsw dk" style="background:#8F2C3E"><i>600</i><b>8F2C3E</b></div>
+        <div class="rsw dk" style="background:#761F31"><i>700</i><b>761F31</b></div>
+        <div class="rsw dk" style="background:#651828"><i>800</i><b>651828</b></div>
+        <div class="rsw dk" style="background:#4E1220"><i>900</i><b>4E1220</b></div>
+      </div>
+      <h3 class="sub">Surfaces &amp; ink</h3>
+      <div class="surfs">
+        <span class="stok"><i style="background:#f8f4f3"></i>Background <em>#F8F4F3</em></span>
+        <span class="stok"><i style="background:#fff"></i>Cards <em>#FFFFFF</em></span>
+        <span class="stok"><i style="background:#f6eeed"></i>Muted fills <em>#F6EEED</em></span>
+        <span class="stok"><i style="background:#eadbdc"></i>Borders <em>#EADBDC</em></span>
+        <span class="stok"><i style="background:#2b2024"></i>Text <em>#2B2024</em></span>
+        <span class="stok"><i style="background:#806d73"></i>Secondary <em>#806D73</em></span>
+      </div>
+      <div class="darkband">
+        <b>Night mode</b>
+        <span class="stok"><i style="background:#160f12"></i>Background <em>#160F12</em></span>
+        <span class="stok"><i style="background:#211519"></i>Cards <em>#211519</em></span>
+        <span class="stok"><i style="background:#a83b50"></i>Brand <em>#A83B50</em></span>
+        <span class="stok"><i style="background:#f7edf0"></i>Text <em>#F7EDF0</em></span>
+      </div>
+    </div>
+    <p class="caption">Buttons and money use <b>600</b>; soft fills use 50&ndash;100. Colour stays monochrome on purpose: <b>burgundy means action</b>. At night the surfaces flip dark and the brand lightens to #A83B50.</p>
+
+    <div class="card dscard">
+      <h3>Type: Inter, six sizes, two weights</h3>
+      <div class="typerow f"><span class="trmeta">Display · 34 / 700</span><span class="trspec" style="font-size:34px;font-weight:700">AED 128.50</span></div>
+      <div class="typerow"><span class="trmeta">Title · 24 / 700</span><span class="trspec" style="font-size:24px;font-weight:700">Find a ride</span></div>
+      <div class="typerow"><span class="trmeta">Heading · 20 / 600</span><span class="trspec" style="font-size:20px;font-weight:600">Your matches today</span></div>
+      <div class="typerow"><span class="trmeta">Body · 14 / 400</span><span class="trspec" style="font-size:14px">Dubai Marina &rarr; Academic City · 4 seats</span></div>
+      <div class="typerow"><span class="trmeta">Caption · 12 / 400</span><span class="trspec" style="font-size:12px;color:var(--muted)">Seats update live as drivers accept</span></div>
+      <div class="typerow"><span class="trmeta">Chip · 10 / 700</span><span class="trspec"><span class="cchip">Quiet ride · 4.9★</span></span></div>
+    </div>
+    <p class="caption">The 34px bold is reserved for the numbers that matter: balances and stats. Everything else stays quiet.</p>
+
+    <div class="card dscard">
+      <h3>Components: one button, one chip, one card</h3>
+      <div class="comprow">
+        <span class="cbtn">Confirm ride</span>
+        <span class="cchip">Vibe match ✨</span>
+        <span class="ccard"><b>Dubai Marina → Academic City</b><span>Tomorrow · 8:30 AM · 2 seats left</span><span class="prc">AED 25.00 / seat</span></span>
+      </div>
+    </div>
+    <p class="caption">A 48px burgundy button, a soft pill chip, and a white card with one shared shadow &mdash; reassembled into every screen of the app.</p>
   </section>
 
   <!-- Footer -->
