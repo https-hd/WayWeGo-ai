@@ -27,7 +27,7 @@ export function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F7F2] px-4 py-6">
+    <div className="app-auth-page min-h-screen bg-[#F6F7F2] px-4 py-6">
       <div className="mx-auto w-full">
         <div className="relative mb-5 overflow-hidden rounded-[30px] bg-brand-900 text-white shadow-float">
           <img src="./images/waywego-hero.jpg" alt="A scenic road ready for a shared journey" className="h-48 w-full object-cover" />
