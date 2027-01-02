@@ -1,8 +1,12 @@
 # WayWeGo
 
-Sustainable carpooling app for university students commuting across the UAE, with locations in all seven emirates.
+WayWeGo is a sustainable carpooling product concept for university students commuting across the UAE, with locations in all seven emirates.
 
-This branch starts a local-first, mobile-friendly React + TypeScript implementation focused on UX and functionality. The visual system is intentionally lightweight and can be refined in a later design phase.
+The repository contains a local-first, mobile-friendly React + TypeScript interactive prototype focused on rider and driver journeys. It is a product prototype, not a production backend.
+
+## Project documentation
+
+See [Project overview](docs/project-overview.md) for the complete implementation inventory and the source-separated research, design, business-model, and publication notes. That document distinguishes code-verified behavior from document-stated claims and unresolved or conflicting information.
 
 ## Run
 
@@ -11,7 +15,7 @@ npm install
 npm run dev -- --host 0.0.0.0
 ```
 
-Open the Vite preview. The app is also available through the Arena live preview.
+Open the Vite preview URL shown in the terminal.
 
 ## Download / install the app
 
