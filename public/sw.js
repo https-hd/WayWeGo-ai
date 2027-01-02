@@ -1,5 +1,5 @@
 /* WayWeGo app-shell service worker. External map tiles are never cached here. */
-const CACHE_NAME = 'waywego-shell-v35'
+const CACHE_NAME = 'waywego-shell-v36'
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const APP_SHELL = [
   './images/waywego-intro.jpg',
   './images/waywego-home-bmw-friends-final.jpg',
   './images/waywego-hero.jpg',
+  './images/iphone-16-frame.png',
 ]
 
 async function precacheAppShell() {
