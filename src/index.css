@@ -568,7 +568,7 @@ main.page-transition .rounded-3xl {
     background: #f6f6f6;
   }
 
-  /* The cropped asset is 380 × 740. Its 718 px phone body is sized to 90dvh. */
+  /* Size the 718 px phone body to 90dvh within the 380 / 740 visible canvas. */
   .iphone-16-mockup {
     display: block;
     position: relative;
@@ -636,6 +636,9 @@ main.page-transition .rounded-3xl {
     z-index: 1000;
     width: 100%;
     height: 100%;
+    /* Crop only transparent side margins; never stretch the hardware. */
+    object-fit: cover;
+    object-position: center;
     pointer-events: none;
     user-select: none;
   }
