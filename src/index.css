@@ -563,25 +563,26 @@ main.page-transition .rounded-3xl {
     justify-content: center;
     width: 100%;
     min-height: 100dvh;
-    padding: 24px;
+    padding: 0;
     overflow: hidden;
     background: #f6f6f6;
   }
 
+  /* The cropped asset is 380 × 740. Its 718 px phone body is sized to 90dvh. */
   .iphone-16-mockup {
     display: block;
     position: relative;
     flex: 0 0 auto;
-    width: min(740px, calc(100vw - 48px), calc(100dvh - 48px));
-    aspect-ratio: 1;
+    width: min(100vw, 47.6323dvh);
+    aspect-ratio: 380 / 740;
   }
 
   .iphone-16-screen {
     display: block;
     position: absolute;
-    left: 28.5135135%;
+    left: 8.1578947%;
     top: 3.2432432%;
-    width: 43.1081081%;
+    width: 83.9473684%;
     height: 93.6486486%;
     overflow: hidden;
     border-radius: 17.2413793% / 7.9365079%;
