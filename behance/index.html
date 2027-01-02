@@ -150,13 +150,13 @@
     .topbar{flex-direction:column;align-items:flex-start}
   }
   /* toolkit strip */
-  .tools{margin-top:12px;padding:22px 26px 20px}
+  .tools{margin-top:12px;padding:24px 30px 22px}
   .tools h3{margin-bottom:2px;color:#8f2c3e}
-  .toolrow{display:flex;gap:44px;justify-content:center;align-items:flex-start}
-  .toolrow+.toolrow{margin-top:18px}
+  .toolgrid{display:grid;grid-template-columns:repeat(6,1fr);row-gap:20px;column-gap:6px;background:#fdf2f3;border-radius:18px;padding:22px 14px 18px;margin-top:14px}
   .toolcell{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .toolcell img{height:54px;width:66px;object-fit:contain;display:block}
-  .toolcell span{font-size:11px;font-weight:700;color:#8f2c3e;letter-spacing:.04em}
+  .toolcell img{height:52px;width:60px;object-fit:contain;display:block}
+  .toolcell span{font-size:10.5px;font-weight:700;color:#8f2c3e;letter-spacing:.03em}
+  @media(max-width:700px){.toolgrid{grid-template-columns:repeat(3,1fr)}.toolcell[style]{grid-column:auto !important}}
   .tools-cap{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6;margin-top:16px;padding-top:13px;border-top:1px solid #eadbdc}
 </style>
 </head>
@@ -221,19 +221,17 @@
     </div>
     <div class="card tools">
       <h3>The toolkit</h3>
-      <div class="toolrow">
+      <div class="toolgrid">
         <span class="toolcell"><img src="assets/tools/framer.png" alt="Framer" /><span>Framer</span></span>
         <span class="toolcell"><img src="assets/tools/miro.png" alt="Miro" /><span>Miro</span></span>
         <span class="toolcell"><img src="assets/tools/canva.png" alt="Canva" /><span>Canva</span></span>
         <span class="toolcell"><img src="assets/tools/illustrator.png" alt="Adobe Illustrator" /><span>Illustrator</span></span>
         <span class="toolcell"><img src="assets/tools/figma.png" alt="Figma" /><span>Figma</span></span>
         <span class="toolcell"><img src="assets/tools/meet.png" alt="Google Meet" /><span>Meet</span></span>
-      </div>
-      <div class="toolrow">
-        <span class="toolcell"><img src="assets/tools/teams.png" alt="Microsoft Teams" /><span>Teams</span></span>
-        <span class="toolcell"><img src="assets/tools/docs.png" alt="Google Docs" /><span>Docs</span></span>
-        <span class="toolcell"><img src="assets/tools/forms.png" alt="Google Forms" /><span>Forms</span></span>
-        <span class="toolcell"><img src="assets/tools/excel.png" alt="Microsoft Excel" /><span>Excel</span></span>
+        <span class="toolcell" style="grid-column:2"><img src="assets/tools/teams.png" alt="Microsoft Teams" /><span>Teams</span></span>
+        <span class="toolcell" style="grid-column:3"><img src="assets/tools/docs.png" alt="Google Docs" /><span>Docs</span></span>
+        <span class="toolcell" style="grid-column:4"><img src="assets/tools/forms.png" alt="Google Forms" /><span>Forms</span></span>
+        <span class="toolcell" style="grid-column:5"><img src="assets/tools/excel.png" alt="Microsoft Excel" /><span>Excel</span></span>
       </div>
       <p class="tools-cap">Design in <b>Figma</b>, <b>Framer</b> and <b>Illustrator</b>, mapping in <b>Miro</b>, quick visuals in <b>Canva</b>, calls in <b>Meet</b> and <b>Teams</b>, writing and surveys in <b>Docs</b> and <b>Forms</b>, numbers in <b>Excel</b>.</p>
     </div>
